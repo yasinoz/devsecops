@@ -212,3 +212,10 @@ sections:
         titles:
           en: Threat Modelling Workshop
           tr: Tehdit Modelleme Atölyesi
+      - slug: falco
+        order: 11
+        duration: 45
+        requires: [docker]
+        titles:
+          en: Runtime Security with Falco
+          tr: Falco ile Çalışma Zamanı Güvenliği

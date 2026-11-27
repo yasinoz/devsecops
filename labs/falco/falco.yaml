@@ -1,0 +1,24 @@
+# Falco yapilandirmasi - lab icin kasitli olarak MINIMAL tutuldu.
+#
+# Varsayilan Falco imaji kural setini falcoctl ile internetten cekiyor;
+# lab'in internete ve o adima bagimli olmamasi icin biz YALNIZCA kendi
+# rules.d klasorumuzu yukluyoruz. Boylece Falco acildiginda tam olarak
+# bizim yazdigimiz kurallari calistirir, baska hicbir sey yuklemez.
+rules_files:
+  - /etc/falco/rules.d
+
+# Modern eBPF suruculu motor: kernel modulu ya da ayri surucu indirmeden
+# calisir. Docker Desktop'in guncel cekirdeginde onerilen yontem budur.
+engine:
+  kind: modern_ebpf
+
+# Uyarilari terminale okunabilir metin olarak yaz (JSON degil).
+stdout_output:
+  enabled: true
+
+json_output: false
+log_level: info
+
+# Falco'nun kendi ic olaylarini da gorelim (kural yukleme, surucu durumu).
+log_stderr: true
+log_syslog: false

@@ -1,0 +1,26 @@
+services:
+
+  # Falco cekirdek syscall'larini izler ve supheli davranisa uyar.
+  #
+  # modern_ebpf: kernel modulu KURMADAN calisir, Docker Desktop'in guncel
+  # cekirdeginde (BTF'li, 5.8+) sorunsuz. privileged + /proc + /dev host
+  # baglamalari sart - Falco olaylari host'tan okuyup container'lara
+  # eslemek icin bunlara ihtiyac duyuyor. docker.sock ise olayi hangi
+  # container'in urettigini (ad/imaj) cozmek icin.
+  falco:
+    image: falcosecurity/falco:0.45.2
+    container_name: falco
+    privileged: true
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - /proc:/host/proc:ro
+      - /dev:/host/dev
+      - ./falco.yaml:/etc/falco/falco.yaml:ro
+      - ./rules.d:/etc/falco/rules.d:ro
+
+  # Icine kabuk acip komut calistiracagimiz zararsiz hedef container.
+  # Alpine secildi: 'apk' paket yoneticisi lab'in son gorevinde ise yariyor.
+  target:
+    image: alpine:3.24
+    container_name: falco-target
+    command: ["sleep", "infinity"]

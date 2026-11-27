@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-10-25",
+  "generated": "2026-11-28",
   "track": {
     "slug": "devsecops",
     "titles": {
@@ -758,16 +758,47 @@
             "en",
             "tr"
           ]
+        },
+        {
+          "slug": "falco",
+          "order": 11,
+          "titles": {
+            "en": "Runtime Security with Falco",
+            "tr": "Falco ile Çalışma Zamanı Güvenliği"
+          },
+          "duration": 45,
+          "requires": [
+            "docker"
+          ],
+          "status": "needs-review",
+          "path": "labs/falco",
+          "docs": {
+            "en": {
+              "readme": "labs/falco/README.md",
+              "hints": "labs/falco/hints.md",
+              "solution": "labs/falco/solution.md"
+            },
+            "tr": {
+              "readme": "labs/falco/README.tr.md",
+              "hints": "labs/falco/hints.tr.md",
+              "solution": "labs/falco/solution.tr.md"
+            }
+          },
+          "langs": [
+            "en",
+            "tr"
+          ]
         }
       ]
     }
   ],
   "stats": {
-    "total": 23,
-    "en": 23,
-    "tr": 23,
+    "total": 24,
+    "en": 24,
+    "tr": 24,
     "by_status": {
-      "updated": 23
+      "updated": 23,
+      "needs-review": 1
     }
   }
 }

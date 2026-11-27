@@ -86,6 +86,7 @@ Shifting security left - static analysis, scanning, golden images and policy enf
 | [Enforcing Workload Policies](labs/admission/README.md) | 60 min | docker, kubernetes |
 | [Container Security Controls](labs/container-security/README.md) | 50 min | docker, kubernetes |
 | [Threat Modelling Workshop](labs/threat-modelling/README.md) | 60 min | - |
+| [Runtime Security with Falco](labs/falco/README.md) | 45 min | docker |
 
 <!-- labs:end -->
 

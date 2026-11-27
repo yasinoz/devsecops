@@ -1,0 +1,21 @@
+# Lab baslangic kurali.
+#
+# Bu dosya BILEREK sade: Falco'nun varsayilan kural setindeki makrolara
+# (spawned_process, container gibi) DAYANMAZ. Yalnizca her zaman mevcut olan
+# yerlesik alanlari kullanir - execve syscall'i, cikis yonu (evt.dir=<) ve
+# container.id. Boylece varsayilan kurallar yuklenmeden de calisir.
+
+- required_engine_version: 0.37.0
+
+- rule: Shell opened in container
+  desc: Calisan bir container icinde etkilesimli kabuk baslatildigini yakalar
+  condition: >
+    evt.type = execve and evt.dir = < and
+    container.id != host and
+    proc.name in (bash, sh, ash, zsh, dash)
+  output: >
+    Container icinde kabuk acildi
+    (user=%user.name container=%container.name image=%container.image.repository
+    shell=%proc.name parent=%proc.pname cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, shell, lab]
