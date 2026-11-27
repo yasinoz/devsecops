@@ -219,3 +219,10 @@ sections:
         titles:
           en: Runtime Security with Falco
           tr: Falco ile Çalışma Zamanı Güvenliği
+      - slug: defectdojo
+        order: 12
+        duration: 60
+        requires: [docker]
+        titles:
+          en: Vulnerability Management with DefectDojo
+          tr: DefectDojo ile Güvenlik Açığı Yönetimi

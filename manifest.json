@@ -788,17 +788,47 @@
             "en",
             "tr"
           ]
+        },
+        {
+          "slug": "defectdojo",
+          "order": 12,
+          "titles": {
+            "en": "Vulnerability Management with DefectDojo",
+            "tr": "DefectDojo ile Güvenlik Açığı Yönetimi"
+          },
+          "duration": 60,
+          "requires": [
+            "docker"
+          ],
+          "status": "needs-review",
+          "path": "labs/defectdojo",
+          "docs": {
+            "en": {
+              "readme": "labs/defectdojo/README.md",
+              "hints": "labs/defectdojo/hints.md",
+              "solution": "labs/defectdojo/solution.md"
+            },
+            "tr": {
+              "readme": "labs/defectdojo/README.tr.md",
+              "hints": "labs/defectdojo/hints.tr.md",
+              "solution": "labs/defectdojo/solution.tr.md"
+            }
+          },
+          "langs": [
+            "en",
+            "tr"
+          ]
         }
       ]
     }
   ],
   "stats": {
-    "total": 24,
-    "en": 24,
-    "tr": 24,
+    "total": 25,
+    "en": 25,
+    "tr": 25,
     "by_status": {
       "updated": 23,
-      "needs-review": 1
+      "needs-review": 2
     }
   }
 }

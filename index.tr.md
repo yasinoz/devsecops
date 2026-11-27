@@ -88,6 +88,7 @@ Güvenliği öne almak — statik analiz, tarama, altın imajlar ve politika uyg
 | [Container Güvenlik Kontrolleri](labs/container-security/README.tr.md) | 50 dk | docker, kubernetes |
 | [Tehdit Modelleme Atölyesi](labs/threat-modelling/README.tr.md) | 60 dk | - |
 | [Falco ile Çalışma Zamanı Güvenliği](labs/falco/README.tr.md) | 45 dk | docker |
+| [DefectDojo ile Güvenlik Açığı Yönetimi](labs/defectdojo/README.tr.md) | 60 dk | docker |
 
 <!-- labs:end -->
 
