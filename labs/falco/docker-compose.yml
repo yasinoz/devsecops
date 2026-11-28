@@ -12,6 +12,9 @@ services:
     container_name: falco
     privileged: true
     volumes:
+      # Docker soketi: container plugin HOST_ROOT (/host) on ekiyle
+      # /host/var/run/docker.sock'ta arar; olaylari container ad/imajiyla
+      # eslestirmek icin soketi oraya bagliyoruz.
       - /var/run/docker.sock:/host/var/run/docker.sock
       - /proc:/host/proc:ro
       - /dev:/host/dev

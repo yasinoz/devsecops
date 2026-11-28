@@ -2,15 +2,15 @@
 #
 # Bu dosya BILEREK sade: Falco'nun varsayilan kural setindeki makrolara
 # (spawned_process, container gibi) DAYANMAZ. Yalnizca her zaman mevcut olan
-# yerlesik alanlari kullanir - execve syscall'i, cikis yonu (evt.dir=<) ve
-# container.id. Boylece varsayilan kurallar yuklenmeden de calisir.
+# yerlesik alanlari kullanir - execve syscall'i ve container.id. Boylece
+# varsayilan kurallar yuklenmeden de calisir.
 
 - required_engine_version: 0.37.0
 
 - rule: Shell opened in container
   desc: Calisan bir container icinde etkilesimli kabuk baslatildigini yakalar
   condition: >
-    evt.type = execve and evt.dir = < and
+    evt.type = execve and
     container.id != host and
     proc.name in (bash, sh, ash, zsh, dash)
   output: >

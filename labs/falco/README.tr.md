@@ -6,7 +6,7 @@ section: security
 order: 11
 duration: 45
 requires: [docker]
-status: needs-review
+status: updated
 ---
 # Falco ile Çalışma Zamanı Güvenliği
 
@@ -179,9 +179,9 @@ size söylemesidir. Kabuktan çıkmak için ikinci terminalde `exit` yazın.
 
 [Kural dosyasını](./rules.d/lab-rules.yaml) açın. Bir kuralın önemli dört parçası var:
 
-- `condition` - syscall alanları üzerindeki filtre. Bizimki şöyle diyor: bir `execve`
-  çağrısı, çıkışında (`evt.dir = <`), bir container içinde (`container.id != host`),
-  programın yaygın kabuklardan biri olduğu yerde.
+- `condition` - syscall alanları üzerindeki filtre. Bizimki şöyle diyor: bir container
+  içinde (`container.id != host`) bir `execve` çağrısı, programın yaygın kabuklardan
+  biri olduğu yerde.
 - `output` - olaydan doldurulan `%alanlar` ile mesaj.
 - `priority` - ne kadar yüksek sesli olduğu (`WARNING`, `ERROR`, ...). Uyarı ya da
   nöbet çağrısı verdiğiniz şey budur.

@@ -770,7 +770,7 @@
           "requires": [
             "docker"
           ],
-          "status": "needs-review",
+          "status": "updated",
           "path": "labs/falco",
           "docs": {
             "en": {
@@ -827,8 +827,8 @@
     "en": 25,
     "tr": 25,
     "by_status": {
-      "updated": 23,
-      "needs-review": 2
+      "updated": 24,
+      "needs-review": 1
     }
   }
 }

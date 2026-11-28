@@ -7,6 +7,36 @@
 rules_files:
   - /etc/falco/rules.d
 
+# container plugin: container.name / container.image gibi alanlar bu
+# eklentiyle gelir. Olmazsa kurallar yalnizca container.id (uzun hash)
+# gorebilir. Docker soketini okuyup olayi hangi container'in urettigini
+# ad/imajla eslestirir. .so imajin icinde hazir gelir.
+load_plugins: [container]
+plugins:
+  - name: container
+    library_path: libcontainer.so
+    init_config:
+      # Sema tum motorlarin bulunmasini istiyor; yalnizca docker acik.
+      engines:
+        bpm:
+          enabled: false
+        containerd:
+          enabled: false
+          sockets: [""]
+        cri:
+          enabled: false
+          sockets: [""]
+        docker:
+          enabled: true
+          sockets: ["/var/run/docker.sock"]
+        libvirt_lxc:
+          enabled: false
+        lxc:
+          enabled: false
+        podman:
+          enabled: false
+          sockets: [""]
+
 # Modern eBPF suruculu motor: kernel modulu ya da ayri surucu indirmeden
 # calisir. Docker Desktop'in guncel cekirdeginde onerilen yontem budur.
 engine:

@@ -8,7 +8,7 @@ içinde:
 - rule: Package manager run in container
   desc: A package manager was executed inside a running container at runtime
   condition: >
-    evt.type = execve and evt.dir = < and
+    evt.type = execve and
     container.id != host and
     proc.name in (apk, apt, apt-get, dpkg, yum, dnf, rpm)
   output: >

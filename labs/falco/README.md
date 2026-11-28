@@ -6,7 +6,7 @@ section: security
 order: 11
 duration: 45
 requires: [docker]
-status: needs-review
+status: updated
 ---
 # Runtime Security with Falco
 
@@ -151,7 +151,7 @@ The `container=falco-target` and `shell=sh` fields are Falco telling you exactly
 
 Open [the rule file](./rules.d/lab-rules.yaml). A rule has four parts that matter:
 
-- `condition` - the filter over syscall fields. Ours says: an `execve` call, on its way out (`evt.dir = <`), inside a container (`container.id != host`), where the program is one of the common shells.
+- `condition` - the filter over syscall fields. Ours says: an `execve` call inside a container (`container.id != host`), where the program is one of the common shells.
 - `output` - the message, with `%fields` filled in from the event.
 - `priority` - how loud it is (`WARNING`, `ERROR`, ...). This is what you alert or page on.
 - `tags` - labels for grouping and filtering rules.

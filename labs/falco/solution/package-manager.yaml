@@ -5,7 +5,7 @@
 - rule: Package manager run in container
   desc: Calisma zamaninda bir container icinde paket yoneticisi calistirildi
   condition: >
-    evt.type = execve and evt.dir = < and
+    evt.type = execve and
     container.id != host and
     proc.name in (apk, apt, apt-get, dpkg, yum, dnf, rpm)
   output: >
