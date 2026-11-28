@@ -800,7 +800,7 @@
           "requires": [
             "docker"
           ],
-          "status": "needs-review",
+          "status": "updated",
           "path": "labs/defectdojo",
           "docs": {
             "en": {
@@ -827,8 +827,7 @@
     "en": 25,
     "tr": 25,
     "by_status": {
-      "updated": 24,
-      "needs-review": 1
+      "updated": 25
     }
   }
 }

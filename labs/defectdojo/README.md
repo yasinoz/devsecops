@@ -6,7 +6,7 @@ section: security
 order: 12
 duration: 60
 requires: [docker]
-status: needs-review
+status: updated
 ---
 # Vulnerability Management with DefectDojo
 

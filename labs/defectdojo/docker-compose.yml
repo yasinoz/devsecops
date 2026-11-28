@@ -92,7 +92,9 @@ services:
       POSTGRES_USER: defectdojo
       POSTGRES_PASSWORD: defectdojo
     volumes:
-      - defectdojo_postgres:/var/lib/postgresql/data
+      # postgres 18+ verisini /var/lib/postgresql altindaki surum dizinine koyar;
+      # eski .../data mount'u 18 ile uyumsuz, konteyner acilmayi reddeder.
+      - defectdojo_postgres:/var/lib/postgresql
 
   valkey:
     image: valkey/valkey:9.1.2-alpine

@@ -8,3 +8,7 @@ labs/dast/rapor/
 # ZAP, -v ./labs/dast:/zap/wrk ile calistirildiginda otomasyon planini
 # lab klasorune yaziyor. Ogrencide de olusuyor; lab icerigi degil.
 labs/dast/zap.yaml
+
+# DefectDojo lab: ogrencinin uretecegi tarama ciktilari depoda tutulmaz
+labs/defectdojo/reports/*
+!labs/defectdojo/reports/.gitkeep
