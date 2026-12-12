@@ -11,13 +11,13 @@ upstream: labs/admission
 ---
 # Admission Control (Kabul Denetimi)
 
-Admission control, iş yüklerinin kümede çalışmasına izin verme — ya da
-engelleme — sürecidir. Bunu kendi kurallarınızı uygulamak için
+Admission control, iş yüklerinin kümede çalışmasına izin verme - ya da
+engelleme - sürecidir. Bunu kendi kurallarınızı uygulamak için
 kullanabilirsiniz. Onaylı bir registry'den imaj kullanmayan tüm container'ları
 engellemek, ya da belirtiminde kaynak limitleri bulunmayan Pod'ları engellemek
 isteyebilirsiniz.
 
-Bunu admission controller webhook'larıyla yapabilirsiniz — küme içinde çalışan
+Bunu admission controller webhook'larıyla yapabilirsiniz - küme içinde çalışan
 ve nesneler oluşturulduğunda kuralları uygulamak üzere API tarafından çağrılan
 HTTP sunucuları. Admission controller'lar sizin kendi mantığınızı
 kullanabileceği gibi [Open Policy Agent](https://www.openpolicyagent.org) gibi
@@ -26,7 +26,7 @@ standart bir aracı da kullanabilir.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Wiki'de yazan politikalar görmezden geliniyor. Giriş denetimi (admission control) onları API sunucusunda, iş yükü var olmadan önce uyguluyor — böylece "güvenilmeyen registry'den container çalışmaz" insanların hatırlaması gereken bir kural olmaktan çıkıp kümenin uyguladığı bir kurala dönüşüyor.
+Wiki'de yazan politikalar görmezden geliniyor. Giriş denetimi (admission control) onları API sunucusunda, iş yükü var olmadan önce uyguluyor - böylece "güvenilmeyen registry'den container çalışmaz" insanların hatırlaması gereken bir kural olmaktan çıkıp kümenin uyguladığı bir kurala dönüşüyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -115,14 +115,14 @@ yazabilir ve Kubernetes nesnelerine uygulanacak kurallar yapılandırabilirsiniz
   webhook sunucusundaki validate metodunu çağırıyor; sunucu, işlemin devam
   etmesine izin verilip verilmediğini döndürüyor
 
-- [şu MutatingWebhookConfiguration](./specs/mutating-webhook/mutatingWebhookConfiguration.yaml) —
+- [şu MutatingWebhookConfiguration](./specs/mutating-webhook/mutatingWebhookConfiguration.yaml) -
   Pod oluşturulduğunda veya güncellendiğinde devreye giriyor ve sunucudaki
   mutate uç noktasını çağırıyor; bu, Kubernetes işlemi yürütmeden önce
   belirtimi düzenleyip değişiklikleri geri gönderebilir.
 
-Kümede bir webhook sunucusu çalıştırabilirdik — bu örnekler bir demo NodeJS web
+Kümede bir webhook sunucusu çalıştırabilirdik - bu örnekler bir demo NodeJS web
 uygulamasıyla çalışıyor
-([GitHub'da kaynak kod](https://github.com/sixeyed/kiamol/tree/master/ch16/docker-images/admission-webhook/src)) —
+([GitHub'da kaynak kod](https://github.com/sixeyed/kiamol/tree/master/ch16/docker-images/admission-webhook/src)) -
 ama daha yaygın bir alternatif var.
 
 ## OPA Gatekeeper'ı çalıştırmak
@@ -135,14 +135,14 @@ OPA Gatekeeper, admission control'ü genel kural tanımlarıyla
 ([Rego](https://www.openpolicyagent.org/docs/latest/policy-language/) adında
 bir dille) uygulayan bir alternatif.
 
-Admission kurallarını — bir başka CNCF projesi olan — Gatekeeper ile
+Admission kurallarını - bir başka CNCF projesi olan - Gatekeeper ile
 dağıtacağız. Kubernetes'i yeni nesne tipleriyle genişletiyor ve kendi
 kurallarınızı saklamak ve uygulamak için o nesneleri kullanıyorsunuz.
 
 OPA Gatekeeper de karmaşık bir bileşen; onu yönetmenin yükünü kendi
 controller'larınızı çalıştırmanın sorunlarıyla takas ediyorsunuz:
 
-- [opa-gatekeeper/v3.23.1.yaml](./specs/opa-gatekeeper/v3.23.1.yaml) — admission
+- [opa-gatekeeper/v3.23.1.yaml](./specs/opa-gatekeeper/v3.23.1.yaml) - admission
   kurallarını tanımlamak için özel kaynaklar, controller için RBAC ve onu
   çalıştırmak için bir Service ile Deployment dağıtıyor
 
@@ -163,7 +163,7 @@ CustomResourceDefinition'lara bakın:
 kubectl get crd
 ```
 
-Birkaç tane göreceksiniz — asıl çalıştığımız ConstraintTemplate.
+Birkaç tane göreceksiniz - asıl çalıştığımız ConstraintTemplate.
 
 </details><br/>
 
@@ -181,10 +181,10 @@ Gatekeeper ile kural uygulamanın iki parçası var:
 
 Kural tanımı Rego genel politika diliyle yapılıyor:
 
-- [requiredLabels-template.yaml](./specs/opa-gatekeeper/templates/requiredLabels-template.yaml) —
+- [requiredLabels-template.yaml](./specs/opa-gatekeeper/templates/requiredLabels-template.yaml) -
   bir nesnede etiket zorunlu kılan basit (!) bir şablon tanımlıyor
 
-- [resourceLimits-template.yaml](./specs/opa-gatekeeper/templates/resourceLimits-template.yaml) —
+- [resourceLimits-template.yaml](./specs/opa-gatekeeper/templates/resourceLimits-template.yaml) -
   container nesnelerinde resources tanımlı olmasını zorunlu kılan daha karmaşık
   bir şablon tanımlıyor
 
@@ -219,11 +219,11 @@ Kubernetes kaynağı oluyor.
 
 Şablonları kullanan kısıtlar şunlar:
 
-- [requiredLabels.yaml](./specs/opa-gatekeeper/constraints/requiredLabels.yaml) —
+- [requiredLabels.yaml](./specs/opa-gatekeeper/constraints/requiredLabels.yaml) -
   Pod'larda `app` ve `version`, namespace'lerde ise
   `kubernetes.courselabs.co` etiketini zorunlu kılıyor
 
-- [resourceLimits.yaml](./specs/opa-gatekeeper/constraints/resourceLimits.yaml) —
+- [resourceLimits.yaml](./specs/opa-gatekeeper/constraints/resourceLimits.yaml) -
   `apod` namespace'indeki tüm Pod'lar için resources belirtilmesini zorunlu
   kılıyor
 
@@ -248,11 +248,11 @@ kubectl describe requiredlabels requiredlabels-ns
 ```
 
 Kuralın mevcut tüm ihlallerini göreceksiniz ve neyin gerektiği anlaşılır
-olmalı — her namespace üzerindeki etiket.
+olmalı - her namespace üzerindeki etiket.
 
 </details><br/>
 
-Rego kolay bir dil değil — ama politika tanımlamanın genel bir yolu. Trivy de
+Rego kolay bir dil değil - ama politika tanımlamanın genel bir yolu. Trivy de
 [hatalı yapılandırma kontrol kütüphanesi](https://github.com/aquasecurity/trivy-checks)
 için Rego kullanıyor (o kütüphane eskiden appshield adlı bir repoda
 duruyordu).
@@ -279,7 +279,7 @@ göreceksiniz.
 
 </details>
 
-Bazı politika hataları Kubectl ile oluşturduğunuz nesnelerde oluyor —
+Bazı politika hataları Kubectl ile oluşturduğunuz nesnelerde oluyor -
 dolayısıyla böyle net doğrulama hataları görüyorsunuz.
 
 Düzeltme [fix-1/01-namespace.yaml](./specs/pi/fix-1/01-namespace.yaml)
@@ -330,7 +330,7 @@ kubectl describe rs -n pi
 
 </details>
 
-OPA Gatekeeper politikası Pod'ların oluşturulmasını engelliyor — olaylarda
+OPA Gatekeeper politikası Pod'ların oluşturulmasını engelliyor - olaylarda
 sebebini söyleyen iki uyarı mesajı var:
 
 ```
@@ -340,13 +340,13 @@ Error creating: admission webhook "validation.gatekeeper.sh" denied the request:
 ```
 
 Ama bunu Kubectl'de görmüyorsunuz, çünkü Pod'ları doğrudan siz
-oluşturmuyorsunuz — bir Deployment oluşturuyorsunuz, o bir ReplicaSet
+oluşturmuyorsunuz - bir Deployment oluşturuyorsunuz, o bir ReplicaSet
 oluşturuyor, o da Pod'ları oluşturuyor.
 
 [fix-2/deployment.yaml](./specs/pi/fix-2/deployment.yaml) içindeki Pod şablonu
 gereken etiketleri ve kaynakları ekliyor.
 
-📋 fix-2 YAML'ını dağıtın — uygulama şimdi çalışıyor mu?
+📋 fix-2 YAML'ını dağıtın - uygulama şimdi çalışıyor mu?
 
 <details>
   <summary>Nasıl yapılacağını bilmiyor musunuz?</summary>
@@ -378,7 +378,7 @@ kubectl apply -f labs/admission/specs/apod
 ```
 
 Kaynaklar, yürürlükteki kısıtları karşılamadığı için başarısız olacak.
-Göreviniz belirtimleri düzeltip uygulamayı çalıştırmak — politikalarda hiçbir
+Göreviniz belirtimleri düzeltip uygulamayı çalıştırmak - politikalarda hiçbir
 değişiklik yapmadan :)
 
 > Takıldınız mı? [İpuçlarına](hints.tr.md) bakın veya
@@ -421,16 +421,16 @@ Lab'ın tüm namespace'lerini kaldırın; bu diğer tüm nesneleri de kaldırıy
 ```
 kubectl delete ns -l kubernetes.courselabs.co=admission
 
-# ve ada göre — politikalar devreye girmeden önce oluşturulmuş bir
+# ve ada göre - politikalar devreye girmeden önce oluşturulmuş bir
 # namespace etiketsiz kalır ve yukarıdaki komut onu görmez:
 kubectl delete ns pi apod --ignore-not-found
 
-# OPA Gatekeeper'ın kendi namespace'i — aşağıdaki CRD ve webhook
+# OPA Gatekeeper'ın kendi namespace'i - aşağıdaki CRD ve webhook
 # silmeleri onu kaldırmıyor, dört pod'u çalışmaya devam ediyor:
 kubectl delete ns gatekeeper-system --ignore-not-found
 ```
 
-> Etikete göre silme yalnızca etiketi taşıyan namespace'leri buluyor — ki bu
+> Etikete göre silme yalnızca etiketi taşıyan namespace'leri buluyor - ki bu
 > lab zaten o etiketi eklemenizi istiyor. `specs/apod`'u kısıtlar devreye
 > girmeden uyguladıysanız namespace etiketsiz oluşmuştur ve geride kalır.
 > Ada göre de silmek hiçbir şeye mal olmuyor ve kümeyi her hâlükârda temiz

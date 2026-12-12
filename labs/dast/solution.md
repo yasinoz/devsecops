@@ -47,7 +47,7 @@ Find the `10055` line in `labs/dast/kurallar.conf`:
 10055	IGNORE	(CSP)	CSP'yi kademeli siklastiriyoruz; form-action/frame-src bir sonraki surumde. Sahibi: portal ekibi, son tarih 2026-12-31.
 ```
 
-Change `IGNORE` to `WARN` and delete the justification — no justification is
+Change `IGNORE` to `WARN` and delete the justification - no justification is
 needed any more, the problem is fixed:
 
 ```
@@ -81,7 +81,7 @@ back on that date.
 
 In this lab we fixed the problem and removed the exception. What if we had not
 removed it? If the CSP were accidentally loosened later, `10055` would appear
-again — but because the rules file still said `IGNORE`, **nobody would see
+again - but because the rules file still said `IGNORE`, **nobody would see
 it**. The gate would look like it was standing there while in fact it was
 blind on that subject.
 

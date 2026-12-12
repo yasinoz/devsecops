@@ -111,7 +111,7 @@ $env:DOCKER_BUILDKIT=0
 
 > You'll see a warning: _"DEPRECATED: The legacy builder is deprecated and
 > will be removed in a future release."_ That's expected. BuildKit has been
-> the default since Docker 23 and the legacy builder is on its way out — we
+> the default since Docker 23 and the legacy builder is on its way out - we
 > use it here for one build only, to see the contrast.
 
 Here's a [simple multi-stage Dockerfile](./simple/Dockerfile):

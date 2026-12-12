@@ -70,7 +70,7 @@ Report Summary
 ```
 
 Zero findings. Then delete the `AWS-0104` entry from `istisna.yaml` and run
-the gate — exit code `0`, because the finding no longer appears at all. The
+the gate - exit code `0`, because the finding no longer appears at all. The
 exception is no longer needed.
 
 ## The log bucket logging itself
@@ -80,7 +80,7 @@ That satisfies the scanner and breaks the infinite chain of buckets, but there
 is a side you should know about:
 
 - it produces logs about logs, so the bucket grows by itself
-- anyone with access to the bucket can also delete their own trace — which was
+- anyone with access to the bucket can also delete their own trace - which was
   the entire point of the audit log
 
 Real setups send **logs to a separate account** instead; nobody in the

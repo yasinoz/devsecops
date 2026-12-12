@@ -30,7 +30,7 @@ Build'i açıp konsol çıktısını okuyun. _Test_ aşaması şu hatayla kırı
 Error: Could not find or load main class HelloWorkd
 ```
 
-`HelloWorkd`. Bu bir yazım hatası — sınıfın adı `HelloWorld`.
+`HelloWorkd`. Bu bir yazım hatası - sınıfın adı `HelloWorld`.
 
 `labs/jenkins/hello-world/Jenkinsfile` içindeki `java HelloWorkd` satırını
 `java HelloWorld` olacak şekilde düzeltin. Karşılaştırmak isterseniz düzeltilmiş
@@ -50,7 +50,7 @@ Jenkins'e dönün ve SCM yoklamasının build'i tetiklemesi için bir dakika kad
 bekleyin (ya da sabrınız yoksa _Build Now_ tıklayın).
 
 Bu kez geçiyor. Build sayfasında `HelloWorld.class` dosyasını içeren bir
-**Archived Artifacts** bölümü göreceksiniz — bu, Jenkinsfile'daki
+**Archived Artifacts** bölümü göreceksiniz - bu, Jenkinsfile'daki
 `post { success { ... } }` bloğundaki `archiveArtifacts` adımından geliyor.
 Arşivleme, workspace temizlendikten sonra build çıktısını saklamanın yoludur.
 

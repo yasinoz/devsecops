@@ -17,13 +17,13 @@ FROM mcr.microsoft.com/dotnet/runtime:10.0 AS app
 
 Trivy'nin bulduğu tüm sorunlar işletim sistemi araçlarında ve paketlerinde.
 Debian bazı çalışma ortamları için varsayılan işletim sistemi, çünkü en geniş
-uyumluluğa sahip — ama potansiyel sorunlu çok daha fazla paket içeriyor.
+uyumluluğa sahip - ama potansiyel sorunlu çok daha fazla paket içeriyor.
 
 Alpine işletim sistemi daha iyi bir seçenek, ama Alpine ile diğer Linux
 dağıtımları arasında bazı temel farklar olduğu için uygulamalarınızın doğru
 çalıştığını test etmeniz gerekiyor.
 
-Dockerfile'ı Alpine çalışma ortamı imajını kullanacak şekilde değiştirin —
+Dockerfile'ı Alpine çalışma ortamı imajını kullanacak şekilde değiştirin -
 [Dockerfile.solution](./hello-world-cs/Dockerfile.solution) dosyasındaki gibi:
 
 ```

@@ -11,7 +11,7 @@ being reachable from the internal network, and the logs sitting on the
 server's own disk.
 
 If you cannot find a row for a letter, do not force one. "There is no
-repudiation threat on this component" is a valid answer — but write down why.
+repudiation threat on this component" is a valid answer - but write down why.
 The difference between a letter left blank and "we looked, there is none" is
 enormous for whoever reads the model six months later.
 

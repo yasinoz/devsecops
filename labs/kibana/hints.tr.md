@@ -1,6 +1,6 @@
 # Lab İpuçları
 
-Log dosyasını kopyalayarak başlayın — Logstash pipeline'ı çalışacak.
+Log dosyasını kopyalayarak başlayın - Logstash pipeline'ı çalışacak.
 
 Yeni index'in adını bulmak için Kibana Console'dan API'yi sorgulayın; data
 view için kullanacağınız şey o.

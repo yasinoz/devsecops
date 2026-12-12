@@ -18,13 +18,13 @@ GET _cat/indices?v
 > index göreceksiniz.
 
 
-Bir data view oluşturun — tam index adını ya da `logstash-*` gibi bir joker
+Bir data view oluşturun - tam index adını ya da `logstash-*` gibi bir joker
 kullanabilirsiniz; timestamp alanı olarak `@timestamp` kullanın.
 
 ## Data view'ı sorgulamak
 
 _Discover_ sekmesine geçip yeni data view'ınızı seçin. Son sorgunuzdaki arama
-ve filtreler hâlâ orada — onları kaldırın, zaman aralığının 2021-07'yi
+ve filtreler hâlâ orada - onları kaldırın, zaman aralığının 2021-07'yi
 kapsadığından emin olun ve _Update_ tıklayın.
 
 Listeden `level` alanına tıklayın; o alan için en çok geçen sonuçları

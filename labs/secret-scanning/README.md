@@ -11,7 +11,7 @@ upstream: labs/secret-scanning
 ---
 # Secret Scanning
 
-Passwords, API keys, connection strings — we call these *secrets*, and they
+Passwords, API keys, connection strings - we call these *secrets*, and they
 should not live in source code. But they do. Someone in a hurry writes the key
 into a config file, thinks "I'll fix it later", and commits it.
 
@@ -92,14 +92,14 @@ instead, start Docker Desktop and wait until the whale icon stops animating.
 
 - [gitleaks repository and rule list](https://github.com/gitleaks/gitleaks)
 
-- [OWASP — Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- [OWASP - Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 
-- [NIST SSDF (SP 800-218) PW.4 and PW.9 — code integrity and configuration](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.4 and PW.9 - code integrity and configuration](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Creating the leaky repository
 
 To study a real leak we need a real history. The small image in the
-[demo folder](./demo/Dockerfile) produces one — a three-commit repository with
+[demo folder](./demo/Dockerfile) produces one - a three-commit repository with
 an AWS secret in the second commit and a "cleaned up" version in the third.
 
 Build the image first:
@@ -115,7 +115,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo sirli-depo
 ```
 
 The repository now lives in the `labs/secret-scanning/sirli-depo` folder. You
-can open it in your own editor — in this lab we will write a few files by
+can open it in your own editor - in this lab we will write a few files by
 hand, and all of them go in that folder.
 
 > ⚠️ **On Windows, run these commands in PowerShell.** Git Bash rewrites the
@@ -137,7 +137,7 @@ The last line of the output:
 INF no leaks found
 ```
 
-Clean. That is what the report says, so there is no problem — **is there?**
+Clean. That is what the report says, so there is no problem - **is there?**
 
 ## Scanning the history
 
@@ -164,7 +164,7 @@ Date:        2026-10-24T20:27:11Z
 Fingerprint: ea9ceaadc754e297f774db4855aab331ae473cbb:config.yml:generic-api-key:5
 ```
 
-> Your `Commit` and `Fingerprint` values will differ — the repository is built
+> Your `Commit` and `Fingerprint` values will differ - the repository is built
 > on your machine, so the commit ids change every time. We will use this
 > shortly, so keep the output open.
 
@@ -178,14 +178,14 @@ the secret, committed, and thought the job was done. The key is still there.
   <summary>Not sure how?</summary>
 
 You can read the repository's git history directly. You do not need git
-installed on your machine — we use the one inside the demo image:
+installed on your machine - we use the one inside the demo image:
 
 ```
 docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo --entrypoint git sirli-depo -C /depo log -p -- config.yml
 ```
 
 In the second commit's diff you will see the key in plain text. The third
-commit removes it, but that removal is itself part of the history — the old
+commit removes it, but that removal is itself part of the history - the old
 version is still readable from there.
 
 </details><br/>
@@ -199,19 +199,19 @@ an optional one.
 **The first step is always to rotate the key.** From the moment a secret
 enters a repository even once, it is burnt: you do not know who cloned it,
 whose CI cache kept it, or which backup it landed in. Cleaning the history
-does not invalidate the key — it only makes it harder to find.
+does not invalidate the key - it only makes it harder to find.
 
 So the order is:
 
 1. revoke the key at the provider and issue a new one
 2. put the new key in a secret store, not in code
-3. read the access logs — what was done with that key
+3. read the access logs - what was done with that key
 4. *then*, if you want to, rewrite the history
 
 ## The secret the scanner did not see
 
 There is a file called `docs/ornek.md` in the repository. Open it in your
-editor and look inside — `labs/secret-scanning/sirli-depo/docs/ornek.md`.
+editor and look inside - `labs/secret-scanning/sirli-depo/docs/ornek.md`.
 
 There are two AWS keys sitting there. Yet neither scan reported them. Why?
 
@@ -220,7 +220,7 @@ are the **example** keys from AWS's own documentation. Gitleaks' default
 configuration has an allowlist, and they are on it. The scanner is saying
 "every README on earth contains this key, it cannot be real".
 
-That is the right call — otherwise every documentation file would raise a
+That is the right call - otherwise every documentation file would raise a
 false alarm. But it also teaches you this:
 
 > **"The scanner said clean" and "there are no secrets" are not the same
@@ -235,7 +235,7 @@ format not being in the default rules.
 
 Gitleaks knows the key formats of **well-known** providers: GitHub, AWS,
 Stripe, Slack. It does not know your own format, something like
-`SPS-4K7M2Q9XB3TR6WZA` — if it happens to have high entropy it may trip the
+`SPS-4K7M2Q9XB3TR6WZA` - if it happens to have high entropy it may trip the
 `generic-api-key` rule, and if not it is invisible.
 
 For your own formats you have to write your own rule. The exercise at the end
@@ -257,7 +257,7 @@ ci:
   token: ghp_K3nR7pQ2vXz9LmW4bYdF6gJ8sC1aU5oI0rNt
 ```
 
-> That token is fake and connected to nothing — its shape resembles a real
+> That token is fake and connected to nothing - its shape resembles a real
 > one, which is all gitleaks needs in order to recognise it.
 
 Stage the file for commit:
@@ -279,7 +279,7 @@ WRN leaks found: 1
 ```
 
 This time the rule is `github-pat`, not `generic-api-key`. Gitleaks can tell
-from the token's shape which service it belongs to — which is far more useful
+from the token's shape which service it belongs to - which is far more useful
 for whoever reads the finding: they know which key to rotate.
 
 The important part: **the commit has not happened.** The secret never entered
@@ -298,7 +298,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo zricethezav/gitleaks:
 ```
 
 Type `echo $LASTEXITCODE` in Windows PowerShell, or `echo $?` on macOS or
-Linux — you will see `1`. With no leaks it returns `0`.
+Linux - you will see `1`. With no leaks it returns `0`.
 
 That is what lets you put the command in a `pre-commit` hook or a CI job: if
 it returns `1`, the commit or the build stops. What makes a gate a gate is not
@@ -317,7 +317,7 @@ Then delete `ci.yml` from the folder.
 ## Exceptions: silencing a finding you already know about
 
 Not every finding is a real secret. Test data, example configuration, a key
-that was rotated long ago — these come back at every scan, and after a while
+that was rotated long ago - these come back at every scan, and after a while
 nobody reads the report any more. Noise is the most common reason a gate gets
 switched off.
 
@@ -373,13 +373,13 @@ Delete the `.gitleaksignore` file before moving on.
 Gitleaks does not know your organisation's key format. Your turn to teach it.
 
 The order-processing service's own API keys start with `SPS-` followed by 16
-uppercase letters and digits — for example `SPS-4K7M2Q9XB3TR6WZA`. Put a key
+uppercase letters and digits - for example `SPS-4K7M2Q9XB3TR6WZA`. Put a key
 like that into the repository and make gitleaks catch it.
 
 What you need to do:
 
 - add a file containing a key in that format to the `sirli-depo` folder
-- scan first — see that the default rules **do not** catch it
+- scan first - see that the default rules **do not** catch it
 - write a `.gitleaks.toml` in the same folder defining your own rule
 - scan again, and see your own rule name in the finding's `RuleID` field
 
@@ -426,4 +426,4 @@ docker rmi sirli-depo
 
 The demo repository is in the `labs/secret-scanning/sirli-depo` folder. That
 folder is in `.gitignore`, so it does not pollute your repository; delete it
-or leave it as you prefer — running the lab again rebuilds it from scratch.
+or leave it as you prefer - running the lab again rebuilds it from scratch.

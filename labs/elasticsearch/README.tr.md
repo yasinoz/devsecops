@@ -11,7 +11,7 @@ upstream: labs/elasticsearch
 ---
 # Elasticsearch Çalıştırmak
 
-Elasticsearch bir döküman veritabanı — veri biçimi olarak JSON kullanıyor.
+Elasticsearch bir döküman veritabanı - veri biçimi olarak JSON kullanıyor.
 Dökümanlar *index* adı verilen koleksiyonlarda saklanıyor ve veri şeması esnek;
 yani bir index'teki tüm dökümanların aynı alanlara sahip olması gerekmiyor.
 
@@ -22,7 +22,7 @@ Elasticsearch'ü genel amaçlı bir veri deposu olarak kullanabilirsiniz, ama
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Metrikler bir şeyin ters gittiğini söyler; loglar ne olduğunu anlatır. Birkaç container'ı geçtiğinizde `docker logs` bir strateji olmaktan çıkıyor — logların, container'dan daha uzun yaşayan tek bir aranabilir yerde toplanması gerekiyor.
+Metrikler bir şeyin ters gittiğini söyler; loglar ne olduğunu anlatır. Birkaç container'ı geçtiğinizde `docker logs` bir strateji olmaktan çıkıyor - logların, container'dan daha uzun yaşayan tek bir aranabilir yerde toplanması gerekiyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -87,16 +87,16 @@ bırakana kadar bekleyin.
 
 - [Index API](https://www.elastic.co/guide/en/elasticsearch/reference/current/indices.html)
   ve [Document API](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs.html)
-  dökümantasyonu — veri saklamak için
-- [Search API dökümantasyonu](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-search.html) — veri sorgulamak için
-- [Query DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html) — veri sorgulama dili
+  dökümantasyonu - veri saklamak için
+- [Search API dökümantasyonu](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-search.html) - veri sorgulamak için
+- [Query DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html) - veri sorgulama dili
 
 
 ## Elasticsearch'ü çalıştırmak
 
 Elasticsearch bir Java uygulaması. Lisans tarafı hareketli oldu: Elastic 7.10
 sonrasında Apache 2.0'dan ayrıldı, sonra 2024'te SSPL ve Elastic License'ın
-yanına seçenek olarak AGPL v3'ü ekledi — yani kaynak kod yeniden OSI onaylı
+yanına seçenek olarak AGPL v3'ü ekledi - yani kaynak kod yeniden OSI onaylı
 açık kaynak. Biz Elastic'in kendi registry'sindeki resmi imajı kullanıyoruz.
 
 [compose.yml](./compose.yml), Elasticsearch'ü container içinde çalışacak
@@ -122,7 +122,7 @@ docker compose -f labs/elasticsearch/compose.yml logs elasticsearch
 > Bunlar yarı yapılandırılmış loglar
 
 
-HTTP istekleri yapmak için curl kullanacağız — Windows kullanıyorsanız doğru
+HTTP istekleri yapmak için curl kullanacağız - Windows kullanıyorsanız doğru
 curl sürümünü kullanmak için şu script'i çalıştırın:
 
 ```
@@ -167,7 +167,7 @@ API yanıtı şuna benziyor:
 }
 ```
 
-Sürüm, Compose dosyasındaki imaj etiketinden geliyor — `9.5.5`. Küme adı
+Sürüm, Compose dosyasındaki imaj etiketinden geliyor - `9.5.5`. Küme adı
 `docker-cluster`; bu, siz bir ad vermediğinizde resmi imajın kullandığı
 varsayılan.
 
@@ -183,10 +183,10 @@ için
 [istemci kütüphaneleri](https://www.elastic.co/guide/en/elasticsearch/client/community/current/index.html)
 var; yani Elasticsearch'ü uygulamanızla entegre edebilirsiniz.
 
-Bu alıştırmalarda REST API'yi kullanacağız — yeni bir index'e bir döküman
+Bu alıştırmalarda REST API'yi kullanacağız - yeni bir index'e bir döküman
 ekleyerek başlayın:
 
-- [fulfilment-requested.json](data/fulfilment-requested.json) — kaynak veri;
+- [fulfilment-requested.json](data/fulfilment-requested.json) - kaynak veri;
   demo fulfilment uygulamasının döküman işleyici loglarının basitleştirilmiş
   bir sürümü
 
@@ -221,7 +221,7 @@ API yanıtı şuna benziyor:
 }
 ```
 
-Index adı `logs` — index'leri önceden oluşturmanız gerekmiyor, döküman
+Index adı `logs` - index'leri önceden oluşturmanız gerekmiyor, döküman
 eklemeye çalıştığınızda Elasticsearch onları oluşturuyor.
 
 > Daha eski Elasticsearch kullandıysanız bu yanıtta bir `_type` alanı
@@ -232,7 +232,7 @@ Döküman ID'sini Elasticsearch üretti, çünkü istekte bir ID belirtmedik. Bu
 
 </details><br/>
 
-Dökümanı bir HTTP GET isteğiyle geri alabilirsiniz — **URL'de kendi döküman
+Dökümanı bir HTTP GET isteğiyle geri alabilirsiniz - **URL'de kendi döküman
 ID'nizi kullanmanız gerekiyor**:
 
 ```
@@ -241,7 +241,7 @@ curl localhost:9200/logs/_doc/<_id>?pretty
 
 > `?pretty` bayrağı yanıtı okunması kolay olacak şekilde biçimlendiriyor.
 
-Bu yapılandırılmış veri — log seviyesi, zaman damgası ve mesaj verisi ayrı
+Bu yapılandırılmış veri - log seviyesi, zaman damgası ve mesaj verisi ayrı
 alanlarda saklanıyor.
 
 📋 `labs/elasticsearch/data/fulfilment-completed.json` ve
@@ -285,7 +285,7 @@ Elasticsearch'teki en basit arama, index API'sinin `_search` uç noktasını
 curl 'localhost:9200/logs/_search?q=debug'
 ```
 
-> Log seviyesi `DEBUG` olan tek bir döküman buluyor — arama büyük/küçük harfe
+> Log seviyesi `DEBUG` olan tek bir döküman buluyor - arama büyük/küçük harfe
 > duyarlı değil.
 
 Bu temel arama tüm dökümanlardaki tüm alanlara bakıyor. Yanıt her döküman için
@@ -363,7 +363,7 @@ Index ve arama API'lerini biraz pratik etme zamanı. Index'e tek tek döküman
 yüklediniz, ama toplu yüklemek çok daha hızlı.
 
 [data/logs.json](../../data/logs.json) dosyasındaki tüm dökümanları toplu
-index'leyerek başlayın (_data dizininin repo kökünde olduğuna dikkat edin_) —
+index'leyerek başlayın (_data dizininin repo kökünde olduğuna dikkat edin_) -
 bunun için farklı bir
 [Document API](https://www.elastic.co/guide/en/elasticsearch/reference/current/docs.html)
 kullanmanız gerekecek.

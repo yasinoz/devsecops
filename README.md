@@ -1,10 +1,10 @@
 # DevSecOps Laboratuvarları / DevSecOps Labs
 
 DevOps ve DevSecOps pratikleri için uygulamalı, **iki dilli** laboratuvarlar.
-Her şey kendi makinenizde Docker ile çalışır — bulut hesabı gerekmez.
+Her şey kendi makinenizde Docker ile çalışır - bulut hesabı gerekmez.
 
 Hands-on, **bilingual** labs for DevOps and DevSecOps practices. Everything
-runs locally with Docker — no cloud account needed.
+runs locally with Docker - no cloud account needed.
 
 | | |
 |---|---|
@@ -28,13 +28,13 @@ limiti hızla dolduruyor.
 
 ## İçerik
 
-19 lab, üç bölüm — tamamı Türkçe ve İngilizce:
+19 lab, üç bölüm - tamamı Türkçe ve İngilizce:
 
-- **CI/CD Pipeline** (6) — Jenkins, container imajları, registry'ler, çok
+- **CI/CD Pipeline** (6) - Jenkins, container imajları, registry'ler, çok
   aşamalı build, Compose ile derleme, uçtan uca pipeline
-- **Gözlemlenebilirlik** (7) — Prometheus, metrik yayınlama, Grafana,
+- **Gözlemlenebilirlik** (7) - Prometheus, metrik yayınlama, Grafana,
   Elasticsearch, Kibana, dağıtık izleme, Jaeger
-- **Katmanlı Güvenlik** (6) — statik analiz, güvenlik taraması, altın imajlar,
+- **Katmanlı Güvenlik** (6) - statik analiz, güvenlik taraması, altın imajlar,
   ArgoCD ile GitOps, admission control, container güvenlik kontrolleri
 
 Son üç lab bir Kubernetes kümesi gerektirir; kurulum kılavuzunda seçenekler
@@ -71,11 +71,11 @@ türetilmiştir; CC BY-SA 4.0 kapsamında kullanılmış ve **aynı lisansla** y
 dağıtılmaktadır. Ayrıntı: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 Türkçe çeviri, modernizasyon ve lab altyapısı:
-[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) — `sudo2go`.
+[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) - `sudo2go`.
 
 Pratik çalışmanın bir kısmı diğer courselabs çalışmalarından uyarlanmıştır ve
 onların da güncellenmiş kopyaları mevcut:
 
-- [yasinoz/docker](https://github.com/yasinoz/docker) — 13 lab
-- [yasinoz/kubernetes](https://github.com/yasinoz/kubernetes) — 31 lab
-- [yasinoz/observability](https://github.com/yasinoz/observability) — 15 lab
+- [yasinoz/docker](https://github.com/yasinoz/docker) - 13 lab
+- [yasinoz/kubernetes](https://github.com/yasinoz/kubernetes) - 31 lab
+- [yasinoz/observability](https://github.com/yasinoz/observability) - 15 lab

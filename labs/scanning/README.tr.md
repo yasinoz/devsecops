@@ -17,7 +17,7 @@ kullanarak ikili dosyanın hangi uygulamadan olduğunu, uygulamanın hangi
 sürümde olduğunu ve o sürüm için CVE (Common Vulnerabilities and Exposures)
 bulunup bulunmadığını belirler.
 
-Container imajı taramak için birkaç araç var —
+Container imajı taramak için birkaç araç var -
 [Clair](https://quay.github.io/clair/) ve [Snyk](https://snyk.io) popüler
 seçenekler. Biz [Trivy](https://trivy.dev/latest/docs/) kullanacağız; ücretsiz,
 açık kaynak ve container içinde çalışıyor, dolayısıyla bir pipeline'a güzelce
@@ -35,7 +35,7 @@ de yapabiliyor.
 - bir container imajını tarayıp CVE raporunu okumak
 - işletim sistemi katmanının yanı sıra uygulama bağımlılıklarını da taramak
 - Dockerfile ve Kubernetes manifestlerini yanlış yapılandırmaya karşı taramak
-- hangi bulgulara göre hareket edeceğinize karar vermek — uzun bir liste plan değildir
+- hangi bulgulara göre hareket edeceğinize karar vermek - uzun bir liste plan değildir
 <!-- /outcomes:auto -->
 
 <!-- orientation:auto -->
@@ -105,7 +105,7 @@ Trivy bir komut satırı aracı, ama makinemize kurmamız gerekmiyor; Trivy'yi
 geliştiren Aqua Security'nin yayınladığı
 [Docker imajını](https://hub.docker.com/r/aquasec/trivy) kullanabiliriz.
 
-Bir Trivy container'ı çalıştırın — şu
+Bir Trivy container'ı çalıştırın - şu
 [Docker Compose dosyası](./docker-compose.yml) yerel repo klasörünüzü
 container dosya sistemine bağlıyor, böylece Trivy o dosyaları görebiliyor:
 
@@ -125,7 +125,7 @@ trivy image ghcr.io/yasinoz/sixeyed/whoami:24.07
 > İlk çalıştırmada Trivy güvenlik açığı veritabanını indirecek; bu bir iki
 > dakika sürebilir
 
-Bu imajda güvenlik açığı yok — çünkü `FROM scratch` ile derlenmiş ve içindeki
+Bu imajda güvenlik açığı yok - çünkü `FROM scratch` ile derlenmiş ve içindeki
 tek ikili dosyalar uygulama ile birkaç bağımlılık.
 
 📋 Docker Hub'daki `python:3.4-alpine` imajını tarayın. Nasıl görünüyor?
@@ -145,7 +145,7 @@ Burada bol miktarda sorun var; high ve critical seviyeler dahil. Bunlardan
 biri şu [buffer over-read güvenlik açığı](https://avd.aquasec.com/nvd/cve-2019-15903)
 ve kulağa hiç iyi gelmiyor.
 
-> Bu resmi bir imaj, ama Python 3.4'ün desteği 2019'da bitti — imaj on yıllık.
+> Bu resmi bir imaj, ama Python 3.4'ün desteği 2019'da bitti - imaj on yıllık.
 > Resmi imajlar yeni sürümler çıktığında Docker Hub'dan kaldırılmıyor, çünkü bu
 > insanların build'lerini bozardı; bağımlılıklarınızı güncel tutmak
 > registry'nin değil sizin sorumluluğunuz.
@@ -172,7 +172,7 @@ Trivy yerel Docker motorunuzu kullanabiliyor, dolayısıyla imaj
 trivy image courselabs/web:nginx-1.14
 ```
 
-Bol miktarda hata göreceksiniz — bendeki çalıştırmada o kadar çoktu ki
+Bol miktarda hata göreceksiniz - bendeki çalıştırmada o kadar çoktu ki
 terminal tamponunu aştı.
 
 Yalnızca kritik sorunları yazdırmak için şunu deneyin:
@@ -186,7 +186,7 @@ trivy image -s CRITICAL courselabs/web:nginx-1.14
 </details>
 
 > İmaj taramasını, imajlar derlendikten sonra pipeline'ınıza dahil etmek iyi
-> olur — işletim sistemi araçlarındaki sorunları da uygulamanızın kullandığı
+> olur - işletim sistemi araçlarındaki sorunları da uygulamanızın kullandığı
 > kütüphanelerdeki sorunları da bulur.
 
 ## Kütüphane Taraması
@@ -221,13 +221,13 @@ uygulaması içeren bir Kubernetes kitabı reposunu tarıyor:
 trivy repository https://github.com/sixeyed/kiamol
 ```
 
-Uygulama bağımlılıklarında bulgular göreceksiniz — hangileri olduğu ne zaman
+Uygulama bağımlılıklarında bulgular göreceksiniz - hangileri olduğu ne zaman
 çalıştırdığınıza bağlı, çünkü Trivy'nin veritabanı sürekli güncelleniyor ve
 repo da değişiyor. Zaten asıl nokta bu: bir tarama, bugün bilinenlerin anlık
 görüntüsüdür.
 
-> Pipeline'ınız kütüphane taramasını — ve kullandığınız açık kaynak projeler
-> için repo taramasını — build aşamasından **önce** içerebilir; böylece kritik
+> Pipeline'ınız kütüphane taramasını - ve kullandığınız açık kaynak projeler
+> için repo taramasını - build aşamasından **önce** içerebilir; böylece kritik
 > bir sorun varsa build hızlıca başarısız olur ve düzeltilebilir.
 
 ## Kod-olarak-Altyapı Taraması
@@ -252,7 +252,7 @@ trivy config /labs/scanning/kubernetes
 
 </details>
 
-Bir dizi öneri göreceksiniz — bunlar container imajlarınız ve dağıtım
+Bir dizi öneri göreceksiniz - bunlar container imajlarınız ve dağıtım
 manifestleriniz için en iyi pratikler.
 
 ## Lab
@@ -265,13 +265,13 @@ Olumsuz tarafı, geliştiricilerin bu akışı kullanmayacak olması; dolayısı
 sorunlar yalnızca build çalıştığında bulunuyor. Alternatif olarak taramayı çok
 aşamalı bir Dockerfile'da ayrı bir aşama olarak ekleyebilirsiniz:
 
-- [hello-world-cs/Dockerfile](./hello-world-cs/Dockerfile) — uygulama imajını
+- [hello-world-cs/Dockerfile](./hello-world-cs/Dockerfile) - uygulama imajını
   taramak için bir aşamayla .NET uygulaması derliyor; Trivy komutu HIGH
   önem derecesindeki sorunları arayacak ve varsa sıfır dışında bir çıkış kodu
   döndürecek şekilde ayarlanmış
 
 Build'i çalıştırıp Trivy testinin koştuğunu doğrulayın. İmaj alabiliyor
-musunuz? Başarısızlıklar varsa işletim sistemi araçlarıyla ilgili olabilir —
+musunuz? Başarısızlıklar varsa işletim sistemi araçlarıyla ilgili olabilir -
 o durumda Dockerfile'da tek bir değişiklikle düzeltebilirsiniz.
 
 > Takıldınız mı? [İpuçlarına](hints.tr.md) bakın veya

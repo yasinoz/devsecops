@@ -1,8 +1,8 @@
 # Lab İpuçları
 
-İlk düzeltme net olmalı — Kubectl çıktısı ne yapmanız gerektiğini açıklayacak.
+İlk düzeltme net olmalı - Kubectl çıktısı ne yapmanız gerektiğini açıklayacak.
 
-`kubectl apply` çalıştığında uygulamanın hâlâ çalışmadığını göreceksiniz —
+`kubectl apply` çalıştığında uygulamanın hâlâ çalışmadığını göreceksiniz -
 sebebini görmek için nesnelerin ayrıntılarına inmeniz gerekecek.
 
 Pi uygulamasının çalışmasını engelleyen kural kümesinin aynısı olduğunu

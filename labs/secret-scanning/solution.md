@@ -55,7 +55,7 @@ This is what the exercise is really teaching. If you write the configuration
 file without the `[extend]` section, gitleaks uses **only your rule** and
 drops every built-in one.
 
-To see the difference, keep a GitHub token in the repository as well — put
+To see the difference, keep a GitHub token in the repository as well - put
 `ci.yml` back:
 
 ```

@@ -10,7 +10,7 @@ docker run -d -P --name whoami2 whoami -port 5000
 
 ## Sorun giderme
 
-Uygulamanın kullandığı portu kontrol edebilirsiniz — ama çağırmaya
+Uygulamanın kullandığı portu kontrol edebilirsiniz - ama çağırmaya
 kalkarsanız yanıt alamazsınız:
 
 ```

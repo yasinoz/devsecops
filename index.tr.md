@@ -10,7 +10,7 @@ upstream: index.md
 # DevSecOps Laboratuvarları
 
 DevOps ve DevSecOps pratikleri için uygulamalı laboratuvarlar. Her şey kendi
-makinenizde Docker ile çalışır — bulut hesabı yok, kredi kartı yok.
+makinenizde Docker ile çalışır - bulut hesabı yok, kredi kartı yok.
 
 > 🇬🇧 [English version](index.md)
 
@@ -18,7 +18,7 @@ makinenizde Docker ile çalışır — bulut hesabı yok, kredi kartı yok.
 
 İlk lab'a başlamadan **önce** şunları yapın:
 
-1. **[Ortamınızı kurun](setup/README.tr.md)** — Docker, Git ve bir terminal.
+1. **[Ortamınızı kurun](setup/README.tr.md)** - Docker, Git ve bir terminal.
 2. **Lab dosyalarını indirin:**
 
    ```
@@ -35,7 +35,7 @@ makinenizde Docker ile çalışır — bulut hesabı yok, kredi kartı yok.
    docker login
    ```
 
-4. _Opsiyonel ama önerilir_ — repoyu gezmek ve dosyaları düzenlemek için
+4. _Opsiyonel ama önerilir_ - repoyu gezmek ve dosyaları düzenlemek için
    [Visual Studio Code](https://code.visualstudio.com).
 
 Son bölümdeki bazı lablar **Kubernetes kümesi** gerektirir. Kurulum kılavuzunda
@@ -59,7 +59,7 @@ Jenkins ile otomasyon, container imajları ve sürüm pipeline'ları.
 
 ## Gözlemlenebilirlik
 
-Metrikler, loglar ve dağıtık izler — sisteminizin ne yaptığını bilmek.
+Metrikler, loglar ve dağıtık izler - sisteminizin ne yaptığını bilmek.
 
 | Lab | Süre | Gerekir |
 |---|---|---|
@@ -73,7 +73,7 @@ Metrikler, loglar ve dağıtık izler — sisteminizin ne yaptığını bilmek.
 
 ## Katmanlı Güvenlik
 
-Güvenliği öne almak — statik analiz, tarama, altın imajlar ve politika uygulama.
+Güvenliği öne almak - statik analiz, tarama, altın imajlar ve politika uygulama.
 
 | Lab | Süre | Gerekir |
 |---|---|---|
@@ -96,14 +96,14 @@ Güvenliği öne almak — statik analiz, tarama, altın imajlar ve politika uyg
 
 Her lab aynı kalıbı izler:
 
-- **Kaynaklar** — gerçek dökümantasyona bağlantılar. İş yerinde lab'ı değil
+- **Kaynaklar** - gerçek dökümantasyona bağlantılar. İş yerinde lab'ı değil
   bunları kullanacaksınız.
-- **Anlatım** — adım adım yönlendirme. Komutlar kopyala-yapıştır çalışır.
-- 📋 **Görevler** — bunları kendiniz çözeceksiniz. Cevap hemen altındaki
+- **Anlatım** - adım adım yönlendirme. Komutlar kopyala-yapıştır çalışır.
+- 📋 **Görevler** - bunları kendiniz çözeceksiniz. Cevap hemen altındaki
   `Takıldınız mı?` bloğunda gizli; önce deneyin, sonra bakın.
-- **Lab** — anlatımı olmayan, daha zor bir alıştırma. `hints.tr.md` yol
+- **Lab** - anlatımı olmayan, daha zor bir alıştırma. `hints.tr.md` yol
   gösterir, `solution.tr.md` cevabı verir.
-- **Temizlik** — mutlaka çalıştırın; yoksa sonraki lab aynı portlar için
+- **Temizlik** - mutlaka çalıştırın; yoksa sonraki lab aynı portlar için
   kavga eder.
 
 ## Durum ve bilinen eksikler
@@ -113,7 +113,7 @@ doğrulandığı ve neyin hâlâ elle çalıştırılması gerektiği
 [MODERNIZASYON.md](MODERNIZASYON.md) dosyasında. Sitede `beta` işaretli lablar
 güncellendi ama uçtan uca çalıştırılmadı.
 
-Bozuk bir şey bulursanız issue açın — bu gerçekten faydalı, çünkü derste
+Bozuk bir şey bulursanız issue açın - bu gerçekten faydalı, çünkü derste
 patlayan bir lab, hiç olmayan lab'dan kötüdür.
 
 ## Emeği Geçenler
@@ -124,4 +124,4 @@ türetilmiştir; CC BY-SA 4.0 kapsamında kullanılmış ve yeniden dağıtılm�
 Ayrıntı: [ATTRIBUTION.md](ATTRIBUTION.md).
 
 Türkçe çeviri, modernizasyon ve lab altyapısı:
-[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) — `sudo2go`.
+[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) - `sudo2go`.

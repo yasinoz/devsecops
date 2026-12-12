@@ -12,7 +12,7 @@ upstream: labs/jenkins
 # Jenkins ile Otomasyon
 
 [Jenkins](https://jenkins.io) muhtemelen en yaygın kullanılan otomasyon
-sunucusu — en çok sevilen değil, en çok kullanılan. Uzun zamandır hayatta ve
+sunucusu - en çok sevilen değil, en çok kullanılan. Uzun zamandır hayatta ve
 asıl özelliği genişletilebilirliği: 1.800'den fazla yayınlanmış eklentiden
 oluşan bir çerçevesi var, bu sayede her tür uygulamayı derleyebiliyor ve her
 üçüncü parti sistemle entegre olabiliyor. Job tanımlamak için bir web arayüzü
@@ -22,7 +22,7 @@ Arayüz ve eklentiler aynı zamanda insanların Jenkins'ten hoşlanmama
 sebepleri. Eklentiler düzenli olarak güvenlik bildirimlerine konu oluyor,
 yani sık güncellenmeleri gerekiyor; ama otomatikleştirmeleri zahmetli.
 Emekli olması gereken tarihten çok sonra hâlâ ayakta tutulan Jenkins
-sunucuları görürsünüz — çünkü kimse tam o eklenti setini yeniden
+sunucuları görürsünüz - çünkü kimse tam o eklenti setini yeniden
 oluşturabileceğinden ve job tanımlarını yeni sunucuya aktarabileceğinden emin
 değildir.
 
@@ -32,7 +32,7 @@ kontrolünde.**
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Kod gönderildiğinde derlemeyi birinin çalıştırması gerekiyor ve bu bir insan olmamalı. Jenkins, mevcut bir kurumda karşınıza çıkma ihtimali en yüksek otomasyon sunucusu — çoğu zaman kimsenin yeniden kurmaya cesaret edemediği türden. İşleri kod olarak tanımlamayı bilmek, o sunucuyu değiştirilebilir kılan şey.
+Kod gönderildiğinde derlemeyi birinin çalıştırması gerekiyor ve bu bir insan olmamalı. Jenkins, mevcut bir kurumda karşınıza çıkma ihtimali en yüksek otomasyon sunucusu - çoğu zaman kimsenin yeniden kurmaya cesaret edemediği türden. İşleri kod olarak tanımlamayı bilmek, o sunucuyu değiştirilebilir kılan şey.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -137,7 +137,7 @@ http://localhost:3000 adresinden Gitea'ya girin: `student` / `student`.
 
 ### Jenkins'e giriş yapın
 
-http://localhost:8080 adresini açın. İlk açılışta bir dakika sürebilir —
+http://localhost:8080 adresini açın. İlk açılışta bir dakika sürebilir -
 Jenkins eklentilerini yüklüyor. Giriş bilgileri:
 
 - kullanıcı: `student`
@@ -149,7 +149,7 @@ sonra job listesini gösteriyor.
 
 ## Freestyle Job Oluşturmak
 
-Klasik bir Jenkins job'ıyla başlayalım — adımları web arayüzünde tek tek
+Klasik bir Jenkins job'ıyla başlayalım - adımları web arayüzünde tek tek
 kurduğunuz *freestyle* tipi:
 
 - ana ekranda _Create a job_ (job oluştur) tıklayın
@@ -184,7 +184,7 @@ bölüm son çalıştırmaları gösteriyor.
 _Build Now_ tıklayın. Bittiğinde çıktıya bakın:
 http://localhost:8080/job/lab-1/1/console
 
-📋 Job'ı bir kez daha çalıştırın — çıktı nasıl değişti?
+📋 Job'ı bir kez daha çalıştırın - çıktı nasıl değişti?
 
 <details>
   <summary>Takıldınız mı?</summary>
@@ -220,7 +220,7 @@ _Save_, sonra _Build Now_ tıklayın.
 </details><br/>
 
 Build **başarısız oluyor**. Shell komutları bir çıkış kodu döndürür: 0 başarı,
-sıfır dışındaki her şey hata demektir. `javac` ve `docker` çalışıyor — Docker
+sıfır dışındaki her şey hata demektir. `javac` ve `docker` çalışıyor - Docker
 komut satırı imajın içinde ve container'a host'un Docker socket'i bağlanmış
 durumda. Ama `kubectl get nodes` konuşacak bir küme bulamıyor, sıfır dışında
 bir kodla çıkıyor ve Jenkins adımı başarısız sayıyor.
@@ -236,8 +236,8 @@ Bu adımdan sonra başka adımlar olsaydı çalışmazlardı: job ilk hatada dur
 ## Pipeline'lar
 
 Pipeline'lar hâlihazırda kurulu olan `workflow-aggregator` eklentisinden
-geliyor. Bir pipeline job'ı, declarative sözdizimiyle yazılmış bir script'i —
-*Jenkinsfile*'ı — çalıştırır.
+geliyor. Bir pipeline job'ı, declarative sözdizimiyle yazılmış bir script'i -
+*Jenkinsfile*'ı - çalıştırır.
 
 > Bu lab'ın eski sürümü görsel pipeline editörü için *Blue Ocean* arayüzünü
 > kullanıyordu. Blue Ocean artık bakımlı değil; Jenkins bugün yerleşik Pipeline
@@ -274,7 +274,7 @@ _Save_, sonra _Build Now_ tıklayın.
 <details>
   <summary>Takıldınız mı?</summary>
 
-**Stage View** görüyorsunuz — her aşama için bir kolon içeren, her birinin ne
+**Stage View** görüyorsunuz - her aşama için bir kolon içeren, her birinin ne
 kadar sürdüğünü ve geçip geçmediğini gösteren bir tablo. Tek aşamayla etkileyici
 değil; aşama ekledikçe build'in zamanını nerede harcadığını ve nerede
 kırıldığını görmenin en hızlı yolu oluyor.
@@ -310,7 +310,7 @@ git remote add gitea http://localhost:3000/student/devsecops.git
 git push gitea main
 ```
 
-> Git istemciniz kimlik bilgisi soracak — `student` / `student` girin.
+> Git istemciniz kimlik bilgisi soracak - `student` / `student` girin.
 
 http://localhost:3000/student/devsecops adresine bakın, tüm lab içeriğini
 göreceksiniz. Kendi özel GitHub'ınız.

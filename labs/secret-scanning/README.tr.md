@@ -11,7 +11,7 @@ upstream: labs/secret-scanning
 ---
 # Sır Tarama
 
-Parola, API anahtarı, bağlantı dizgisi — bunlara *sır* diyoruz ve kaynak
+Parola, API anahtarı, bağlantı dizgisi - bunlara *sır* diyoruz ve kaynak
 kodunda durmamaları gerekiyor. Ama duruyorlar. Acelesi olan biri anahtarı
 yapılandırma dosyasına yazıyor, "sonra düzeltirim" diyor ve commit'liyor.
 
@@ -28,7 +28,7 @@ engelleyen kapıyı kuracağız.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Git'e giren bir sır silmekle gitmiyor — çalışma ağacı temizleniyor, geçmiş temizlenmiyor ve depoyu klonlamış olan herkeste zaten bir kopya var. Yani bu bir temizlik işi değil, anahtar döndürme işi; asıl çözüm de sırrın hiç commit'lenememesini sağlayan kapı.
+Git'e giren bir sır silmekle gitmiyor - çalışma ağacı temizleniyor, geçmiş temizlenmiyor ve depoyu klonlamış olan herkeste zaten bir kopya var. Yani bu bir temizlik işi değil, anahtar döndürme işi; asıl çözüm de sırrın hiç commit'lenememesini sağlayan kapı.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -93,14 +93,14 @@ bırakana kadar bekleyin.
 
 - [gitleaks deposu ve kural listesi](https://github.com/gitleaks/gitleaks)
 
-- [OWASP — Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- [OWASP - Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 
-- [NIST SSDF (SP 800-218) PW.4 ve PW.9 — kod bütünlüğü ve yapılandırma](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.4 ve PW.9 - kod bütünlüğü ve yapılandırma](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Sırlı depoyu kurmak
 
 Gerçek bir sızıntıyı incelemek için gerçek bir geçmişe ihtiyacımız var.
-[demo klasöründeki](./demo/Dockerfile) küçük imaj onu üretiyor — üç commit'lik
+[demo klasöründeki](./demo/Dockerfile) küçük imaj onu üretiyor - üç commit'lik
 bir depo, ikincisinde bir AWS sırrı, üçüncüsünde "temizlenmiş" hâli.
 
 Önce imajı derleyin:
@@ -116,7 +116,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo sirli-depo
 ```
 
 Depo `labs/secret-scanning/sirli-depo` klasöründe oluştu. Oraya kendi
-editörünüzle bakabilirsiniz — bu labda birkaç dosyayı elle yazacağız ve
+editörünüzle bakabilirsiniz - bu labda birkaç dosyayı elle yazacağız ve
 hepsini o klasörde yazacağız.
 
 > ⚠️ **Windows kullanıyorsanız komutları PowerShell'de çalıştırın.** Git Bash
@@ -139,7 +139,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo zricethezav/gitleaks:
 INF no leaks found
 ```
 
-Temiz. Rapor böyle diyor, yani sorun yok — **öyle mi?**
+Temiz. Rapor böyle diyor, yani sorun yok - **öyle mi?**
 
 ## Geçmişi taramak
 
@@ -166,7 +166,7 @@ Date:        2026-10-24T20:27:11Z
 Fingerprint: ea9ceaadc754e297f774db4855aab331ae473cbb:config.yml:generic-api-key:5
 ```
 
-> Sizdeki `Commit` ve `Fingerprint` değerleri farklı olacak — depo sizin
+> Sizdeki `Commit` ve `Fingerprint` değerleri farklı olacak - depo sizin
 > makinenizde üretildiği için commit kimlikleri her seferinde değişiyor.
 > Bunu birazdan kullanacağız, o yüzden çıktıyı açık tutun.
 
@@ -187,7 +187,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo --entrypoint git sirl
 ```
 
 İkinci commit'in farkında anahtarı düz metin olarak göreceksiniz. Üçüncü
-commit onu siliyor ama silme işlemi de geçmişin bir parçası — eski hâli
+commit onu siliyor ama silme işlemi de geçmişin bir parçası - eski hâli
 oradan okunabiliyor.
 
 </details><br/>
@@ -201,18 +201,18 @@ de isteğe bağlı olanı.
 **Birinci adım her zaman anahtarı döndürmektir (rotate).** Sır, en az bir
 kez bir depoya girdiği andan itibaren yanmıştır: kim klonladı, kimin CI
 önbelleğinde kaldı, hangi yedeğe gitti bilinmiyor. Geçmişi temizlemek
-anahtarı geçersiz kılmıyor — yalnızca bulmayı zorlaştırıyor.
+anahtarı geçersiz kılmıyor - yalnızca bulmayı zorlaştırıyor.
 
 Yani sıra şu:
 
 1. anahtarı sağlayıcıda iptal edip yenisini üret
 2. yeni anahtarı bir sır kasasına koy, koda değil
-3. erişim kayıtlarına bak — o anahtarla ne yapılmış
+3. erişim kayıtlarına bak - o anahtarla ne yapılmış
 4. *sonra*, istenirse geçmişi yeniden yaz
 
 ## Tarayıcının görmediği sır
 
-Depoda `docs/ornek.md` adında bir dosya var. Editörünüzle açıp içine bakın —
+Depoda `docs/ornek.md` adında bir dosya var. Editörünüzle açıp içine bakın -
 `labs/secret-scanning/sirli-depo/docs/ornek.md`.
 
 İki tane AWS anahtarı duruyor. Ama her iki tarama da onları hiç
@@ -223,7 +223,7 @@ AWS'nin kendi dökümanlarındaki **örnek** anahtarlar. Gitleaks'in varsayılan
 yapılandırmasında bir izin listesi (allowlist) var ve bunlar orada. Tarayıcı
 "bu anahtarı dünyadaki her README içeriyor, gerçek olamaz" diyor.
 
-Bu doğru bir karar — aksi hâlde her dökümantasyon dosyası yanlış alarm
+Bu doğru bir karar - aksi hâlde her dökümantasyon dosyası yanlış alarm
 üretirdi. Ama şunu da öğretiyor:
 
 > **"Tarayıcı temiz dedi" ile "sır yok" aynı şey değil.** Her tarayıcının bir
@@ -238,7 +238,7 @@ varsayılan kurallarda olmadığını düşünün.
 
 Gitleaks GitHub, AWS, Stripe, Slack gibi **bilinen** sağlayıcıların anahtar
 biçimlerini tanıyor. Sizin `SPS-4K7M2Q9XB3TR6WZA` gibi kendi ürettiğiniz
-anahtar biçiminizi tanımıyor — yüksek entropili olursa `generic-api-key`
+anahtar biçiminizi tanımıyor - yüksek entropili olursa `generic-api-key`
 kuralına takılabilir, olmazsa hiç görünmez.
 
 Kendi biçimleriniz için kendi kuralınızı yazmanız gerekiyor. Bu labın
@@ -260,7 +260,7 @@ ci:
   token: ghp_K3nR7pQ2vXz9LmW4bYdF6gJ8sC1aU5oI0rNt
 ```
 
-> Bu jeton sahte, hiçbir yere bağlı değil — biçimi gerçeğine benziyor,
+> Bu jeton sahte, hiçbir yere bağlı değil - biçimi gerçeğine benziyor,
 > gitleaks'in tanıması için o yeterli.
 
 Dosyayı commit'e hazırlayın:
@@ -282,7 +282,7 @@ WRN leaks found: 1
 ```
 
 Bu sefer kural `generic-api-key` değil `github-pat`. Gitleaks jetonun
-biçiminden hangi servise ait olduğunu biliyor — bu, bulguyu okuyan kişi için
+biçiminden hangi servise ait olduğunu biliyor - bu, bulguyu okuyan kişi için
 çok daha kullanışlı: hangi anahtarı döndüreceğini biliyor.
 
 Önemli olan tarafı: **commit henüz atılmadı.** Sır geçmişe hiç girmedi.
@@ -300,7 +300,7 @@ docker run --rm -v ./labs/secret-scanning/sirli-depo:/depo zricethezav/gitleaks:
 ```
 
 Windows PowerShell'de `echo $LASTEXITCODE`, macOS veya Linux'ta `echo $?`
-yazın — `1` göreceksiniz. Sızıntı yoksa `0` döner.
+yazın - `1` göreceksiniz. Sızıntı yoksa `0` döner.
 
 Bu, komutu bir `pre-commit` kancasına veya CI işine koyabilmenizi sağlıyor:
 kod `1` dönerse commit ya da build durur. Kapıyı kapı yapan şey rapor değil,
@@ -319,7 +319,7 @@ Sonra `ci.yml` dosyasını klasörden silin.
 ## İstisna: bildiğiniz bir bulguyu susturmak
 
 Her bulgu gerçek sır olmuyor. Test verisi, örnek yapılandırma, çoktan
-döndürülmüş bir anahtar — bunlar her taramada tekrar tekrar karşınıza çıkar ve
+döndürülmüş bir anahtar - bunlar her taramada tekrar tekrar karşınıza çıkar ve
 bir süre sonra kimse raporu okumaz olur. Gürültü, kapıyı kapatan en yaygın
 sebep.
 
@@ -375,14 +375,14 @@ Devam etmeden önce `.gitleaksignore` dosyasını silin.
 Gitleaks sizin kurumunuzun anahtar biçimini bilmiyor. Sıra onu öğretmekte.
 
 Siparişi işleyen servisin kendi API anahtarları `SPS-` ile başlıyor ve
-ardından 16 karakter büyük harf ve rakam geliyor — örneğin
+ardından 16 karakter büyük harf ve rakam geliyor - örneğin
 `SPS-4K7M2Q9XB3TR6WZA`. Depoya böyle bir anahtar koyun ve gitleaks'in onu
 yakalamasını sağlayın.
 
 Yapmanız gerekenler:
 
 - `sirli-depo` klasörüne bu biçimde bir anahtar içeren bir dosya ekleyin
-- önce tarayın — varsayılan kurallarla **yakalanmadığını** görün
+- önce tarayın - varsayılan kurallarla **yakalanmadığını** görün
 - aynı klasörde bir `.gitleaks.toml` yazıp kendi kuralınızı tanımlayın
 - tekrar tarayın, bulgunun `RuleID` alanında kendi kural adınızı görün
 
@@ -429,4 +429,4 @@ docker rmi sirli-depo
 
 Demo deposu `labs/secret-scanning/sirli-depo` klasöründe duruyor. Bu klasör
 `.gitignore` içinde, yani deponuza karışmıyor; isterseniz silebilirsiniz,
-isterseniz bırakın — labı tekrar çalıştırdığınızda zaten sıfırdan üretiliyor.
+isterseniz bırakın - labı tekrar çalıştırdığınızda zaten sıfırdan üretiliyor.

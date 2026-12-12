@@ -12,7 +12,7 @@ upstream: labs/jenkins
 # Automation with Jenkins
 
 [Jenkins](https://jenkins.io) is probably the most widely used automation
-server around — widely used rather than widely loved. It has been going a long
+server around - widely used rather than widely loved. It has been going a long
 time and its main feature is extensibility: a plugin framework with more than
 1,800 published plugins, so it can build any kind of application and integrate
 with any third-party system. There's a web UI for defining jobs, and those job
@@ -132,7 +132,7 @@ Browse to Gitea at http://localhost:3000 and sign in with `student` / `student`.
 
 ### Sign in to Jenkins
 
-Browse to http://localhost:8080. It may take a minute on first start — Jenkins
+Browse to http://localhost:8080. It may take a minute on first start - Jenkins
 is loading its plugins. Sign in with:
 
 - username: `student`
@@ -144,7 +144,7 @@ you have some.
 
 ## Creating a Freestyle Job
 
-Let's start with a classic Jenkins job — the *freestyle* type, where you build
+Let's start with a classic Jenkins job - the *freestyle* type, where you build
 the steps up in the web UI:
 
 - click _Create a job_ on the home screen
@@ -170,7 +170,7 @@ echo "This is build number: $BUILD_NUMBER of job: $JOB_NAME"
 
 > Jenkins sets [a bunch of environment variables](http://localhost:8080/env-vars.html/)
 > when it runs a job, and your steps can read them. This script prints the build
-> number — which increments every run — and the job name.
+> number - which increments every run - and the job name.
 
 You're now on the job page. The left nav lets you reconfigure it; the middle
 shows recent runs.
@@ -178,7 +178,7 @@ shows recent runs.
 Click _Build Now_. When it finishes, check the output at
 http://localhost:8080/job/lab-1/1/console
 
-📋 Run the job again — how is the output different?
+📋 Run the job again - how is the output different?
 
 <details>
   <summary>Not sure?</summary>
@@ -214,7 +214,7 @@ Click _Save_, then _Build Now_.
 </details><br/>
 
 The build **fails**. Shell commands return an exit code: 0 means success,
-anything else means failure. `javac` and `docker` work — the Docker CLI is in
+anything else means failure. `javac` and `docker` work - the Docker CLI is in
 the image and the container has the host's Docker socket mounted. But
 `kubectl get nodes` has no cluster to talk to, so it exits non-zero, and
 Jenkins marks the step as failed.
@@ -230,7 +230,7 @@ the first failure.
 ## Pipelines
 
 Pipelines come from the `workflow-aggregator` plugin, which is already
-installed. A pipeline job runs a script — a *Jenkinsfile* — written in a
+installed. A pipeline job runs a script - a *Jenkinsfile* - written in a
 declarative syntax.
 
 > Older versions of this lab used the *Blue Ocean* UI for a visual pipeline
@@ -268,7 +268,7 @@ Click _Save_, then _Build Now_.
 <details>
   <summary>Not sure?</summary>
 
-You get a **Stage View** — a grid with one column per stage, showing how long
+You get a **Stage View** - a grid with one column per stage, showing how long
 each one took and whether it passed. With a single stage it isn't impressive;
 add stages and it becomes the fastest way to see where a build spends its time
 and where it breaks.
@@ -303,7 +303,7 @@ git remote add gitea http://localhost:3000/student/devsecops.git
 git push gitea main
 ```
 
-> Your Git client will ask for credentials — use `student` / `student`.
+> Your Git client will ask for credentials - use `student` / `student`.
 
 Check http://localhost:3000/student/devsecops and you'll see all the lab
 content. It's your own private GitHub.

@@ -23,7 +23,7 @@ gelir, böylece herkes aynı sürümleri kullanır.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Derleme araçları ve derleyiciler üretimde işi olmayan şeyler. Çok aşamalı derleme, tek bir Dockerfile'ın uygulamayı derleyip araç zincirini çöpe atmasını sağlıyor; sevk edilen şey yalnızca çalışma ortamı oluyor. Boyut farkı süs değil — sevk ettiğiniz her araç, saldırganın kullanabileceği bir araç.
+Derleme araçları ve derleyiciler üretimde işi olmayan şeyler. Çok aşamalı derleme, tek bir Dockerfile'ın uygulamayı derleyip araç zincirini çöpe atmasını sağlıyor; sevk edilen şey yalnızca çalışma ortamı oluyor. Boyut farkı süs değil - sevk ettiğiniz her araç, saldırganın kullanabileceği bir araç.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -119,7 +119,7 @@ $env:DOCKER_BUILDKIT=0
 
 > Bir uyarı göreceksiniz: _"DEPRECATED: The legacy builder is deprecated and
 > will be removed in a future release."_ Bu beklenen bir durum. Docker 23'ten
-> beri varsayılan BuildKit ve eski derleyici kaldırılma yolunda — burada
+> beri varsayılan BuildKit ve eski derleyici kaldırılma yolunda - burada
 > yalnızca tek bir build için, karşıtlığı görmek üzere kullanıyoruz.
 
 Şöyle bir [basit çok aşamalı Dockerfile](./simple/Dockerfile):
@@ -171,14 +171,14 @@ export DOCKER_BUILDKIT=1
 $env:DOCKER_BUILDKIT=1
 ```
 
-Şimdi aynı Dockerfile için build'i tekrarlayın — bu kez Docker BuildKit
+Şimdi aynı Dockerfile için build'i tekrarlayın - bu kez Docker BuildKit
 kullanacak:
 
 ```
 docker build -t simple:buildkit ./labs/multi-stage/simple/
 ```
 
-> Farklı aşamalardan gelen çıktıyı aynı anda göreceksiniz — ve dikkatli
+> Farklı aşamalardan gelen çıktıyı aynı anda göreceksiniz - ve dikkatli
 > bakarsanız test aşamasının atlandığını fark edeceksiniz.
 
 📋 Yeni imajdan bir container çalıştırın. Çıktı aynı mı? İmaj ayrıntılarını
@@ -208,7 +208,7 @@ docker build -t simple:test --target test ./labs/multi-stage/simple/
 - `--target` hedef aşamayı belirtir; Docker, adı verilen aşamaya kadar olan
   (ve o aşama dahil) tüm aşamaları derler
 
-> Bu imaj, test aşamasının çıktısıdır — son aşamanın *değil*.
+> Bu imaj, test aşamasının çıktısıdır - son aşamanın *değil*.
 
 📋 Test build'inden bir container çalıştırıp build.txt dosyasının içeriğini
 yazdırın.
@@ -240,13 +240,13 @@ Kullandığınız imajlar ve çalıştırdığınız komutlar her dil için fark
 bulabilirsiniz:
 
 - Java uygulamalarını derlemek için [maven](https://hub.docker.com/_/maven) ve
-  [gradle](https://hub.docker.com/_/gradle) — çalışma ortamı imajı olarak
+  [gradle](https://hub.docker.com/_/gradle) - çalışma ortamı imajı olarak
   [eclipse-temurin](https://hub.docker.com/_/eclipse-temurin) (Docker Hub'ın
   `openjdk` imajı kullanımdan kaldırıldı)
-- [python](https://hub.docker.com/_/python) — bağımlılıklar için Pip kurulu gelir
-- Node.js uygulamaları için [node](https://hub.docker.com/_/node) — NPM
+- [python](https://hub.docker.com/_/python) - bağımlılıklar için Pip kurulu gelir
+- Node.js uygulamaları için [node](https://hub.docker.com/_/node) - NPM
   içerdiği için build aşamasında paket kurabilirsiniz
-- Go uygulamaları için [golang](https://hub.docker.com/_/golang) — çalışma
+- Go uygulamaları için [golang](https://hub.docker.com/_/golang) - çalışma
   ortamına ihtiyaç duymadıkları için son imaj
   [scratch](https://hub.docker.com/_/scratch)'ten başlayabilir
 - .NET uygulamaları için
@@ -323,7 +323,7 @@ curl localhost:<port>
 
 > Sunucu yalnızca ortam ve istek hakkında birkaç ayrıntı yazdırıyor.
 
-Container minimal bir imajdan çalışıyor — imajda uygulamanın çalışması için
+Container minimal bir imajdan çalışıyor - imajda uygulamanın çalışması için
 gerekli olmayan hiçbir şey yok.
 
 Bu, uygulamanın saldırı yüzeyini küçültmeye yardım ediyor. Container içinde
@@ -340,7 +340,7 @@ başlatabilmek için daha çok iş yapması gerekir.
 ## Lab
 
 Uygulamaların standart HTTP portlarını dinlemek için özel Linux izinlerine
-ihtiyacı var — container içinde bile.
+ihtiyacı var - container içinde bile.
 
 whoami uygulaması dinlediği portu yapılandırmak için bir seçenek sunuyor;
 böylece standart olmayan bir port kullanıp potansiyel olarak daha sıkı

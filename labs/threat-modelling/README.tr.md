@@ -43,13 +43,13 @@ Süre: yaklaşık 60 dakika.
 
 ## Bu lab ne işe yarıyor
 
-Bu eğitimdeki diğer güvenlik etkinliklerinin hepsi var olan bir şeyi inceliyor. Bu, henüz inşa edilmemiş olanı inceliyor — bir kusurun bir sürüme değil bir cümleye mal olduğu tek nokta. Ayrıca eğitimin baştan beri ürettiği soruyu yanıtlıyor: container'a geçmek hangi tehditleri kaldırıyor, hangilerini taşıyor, hangilerini yaratıyor.
+Bu eğitimdeki diğer güvenlik etkinliklerinin hepsi var olan bir şeyi inceliyor. Bu, henüz inşa edilmemiş olanı inceliyor - bir kusurun bir sürüme değil bir cümleye mal olduğu tek nokta. Ayrıca eğitimin baştan beri ürettiği soruyu yanıtlıyor: container'a geçmek hangi tehditleri kaldırıyor, hangilerini taşıyor, hangilerini yaratıyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
 - bir sistemi çizip güvenin gerçekte nerede el değiştirdiğini işaretlemek
 - tehditleri hayal gücünden değil kontrol listesinden üretmek
-- her tehdit için karar vermek: azalt, kaldır, devret veya kabul et — yazılı
+- her tehdit için karar vermek: azalt, kaldır, devret veya kabul et - yazılı
 - container'ın hangi tehdidi kaldırdığını, hangisini taşıdığını söylemek
 <!-- /outcomes:auto -->
 
@@ -91,20 +91,20 @@ portları ve container adlarını paylaşıyor; birinden kalan artık diğerini 
 
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 
-- [Microsoft — STRIDE ile tehdit modelleme](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
+- [Microsoft - STRIDE ile tehdit modelleme](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
 
-- [NIST SSDF (SP 800-218) PW.1 — tasarımda güvenlik gereksinimleri](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.1 - tasarımda güvenlik gereksinimleri](https://csrc.nist.gov/pubs/sp/800/218/final)
 
-- [OWASP ASVS — V1 Architecture, Design and Threat Modeling](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP ASVS - V1 Architecture, Design and Threat Modeling](https://owasp.org/www-project-application-security-verification-standard/)
 
 ## Dört soru
 
 Tehdit modelleme karmaşık görünüyor ama özü dört sorudan ibaret:
 
-1. **Ne inşa ediyoruz?** — sistemin şeması, parçaları, aralarındaki akış
-2. **Ne ters gidebilir?** — tehditler
-3. **Ne yapacağız?** — her tehdit için bir karar
-4. **İyi iş çıkardık mı?** — modelin kendisini gözden geçirmek
+1. **Ne inşa ediyoruz?** - sistemin şeması, parçaları, aralarındaki akış
+2. **Ne ters gidebilir?** - tehditler
+3. **Ne yapacağız?** - her tehdit için bir karar
+4. **İyi iş çıkardık mı?** - modelin kendisini gözden geçirmek
 
 Çoğu ekip ikinciyi yapmaya çalışıp birinciyi atlıyor ve dağılıyor. Sırayı
 bozmayın.
@@ -112,7 +112,7 @@ bozmayın.
 ## 1. Ne inşa ediyoruz
 
 Modelleyeceğimiz sistem şu: eğitimdeki laboratuvarlarda gördüğünüz sipariş
-servisinin kurumsal hâli. Önce bugünkü kurulumuyla çalışacağız — httpd,
+servisinin kurumsal hâli. Önce bugünkü kurulumuyla çalışacağız - httpd,
 uygulama sunucusu, SQL sunucusu.
 
 ```
@@ -187,7 +187,7 @@ aynı verinin şifresiz yedeği başka bir ekibin yönettiği depolamada duruyor
 
 ## 2. Ne ters gidebilir: STRIDE
 
-Tehdit üretmek için hayal gücüne güvenmek işe yaramıyor — herkes kendi
+Tehdit üretmek için hayal gücüne güvenmek işe yaramıyor - herkes kendi
 bildiği saldırıyı söylüyor ve liste oradan ileri gitmiyor. STRIDE bunun
 yerine **kontrol listesi** veriyor. Her bileşen için altı soruyu sırayla
 soruyorsunuz:
@@ -215,17 +215,17 @@ soruyorsunuz:
 Bu altı satır on dakikada çıktı ve hiçbirini bulmak için araç gerekmedi.
 
 📋 Şimdi siz `sql-01` için aynı tabloyu doldurun. Sistem tanımındaki
-ayrıntılara dikkat edin — özellikle parolanın nerede durduğuna.
+ayrıntılara dikkat edin - özellikle parolanın nerede durduğuna.
 
 <details>
   <summary>Cevap</summary>
 
 | Harf | `sql-01` için |
 |---|---|
-| **S** | `siparis_app` parolası `app-01` üzerinde düz metin. app-01'e erişen herkes uygulamanın kimliğiyle veritabanına bağlanabilir — veritabanı açısından bu meşru bir bağlantı. |
+| **S** | `siparis_app` parolası `app-01` üzerinde düz metin. app-01'e erişen herkes uygulamanın kimliğiyle veritabanına bağlanabilir - veritabanı açısından bu meşru bir bağlantı. |
 | **T** | Aynı hesabın yazma yetkisi var; sipariş kayıtları değiştirilebilir. Uygulamanın `DDL` yetkisi varsa şema da. |
 | **R** | Veritabanı denetim kaydı açık mı? Açık değilse "bu kaydı kim değiştirdi" sorusunun cevabı yok. |
-| **I** | Müşteri verisi burada. Yedekler **şifresiz** — veriyi almanın en kolay yolu canlı veritabanı değil, gece yedeği. |
+| **I** | Müşteri verisi burada. Yedekler **şifresiz** - veriyi almanın en kolay yolu canlı veritabanı değil, gece yedeği. |
 | **D** | Tek örnek, yük devretme yok. Ayrıca iç ağdaki herhangi bir makine 1433'e bağlanabildiği için bağlantı havuzunu tüketmek mümkün. |
 | **E** | Uygulama hesabı `db_owner` ise SQL enjeksiyonu doğrudan veritabanı yöneticisi yetkisine dönüşüyor. |
 
@@ -239,13 +239,13 @@ ama tehditler bileşenler arasında yaşıyor.
 
 Her tehdit için dört seçenek var. "Düzelt" bunlardan yalnızca biri:
 
-- **Azalt (mitigate)** — kontrolü ekle. Parolayı kasaya taşı, hesabı
+- **Azalt (mitigate)** - kontrolü ekle. Parolayı kasaya taşı, hesabı
   kısıtla, yedekleri şifrele.
-- **Ortadan kaldır (eliminate)** — özelliği veya yolu sil. Veritabanına iç
+- **Ortadan kaldır (eliminate)** - özelliği veya yolu sil. Veritabanına iç
   ağın tamamından erişimi kapat, yalnızca app-01'e izin ver.
-- **Devret (transfer)** — riski başkasına geçir. Ödeme verisini hiç tutma,
+- **Devret (transfer)** - riski başkasına geçir. Ödeme verisini hiç tutma,
   sağlayıcıya bırak.
-- **Kabul et (accept)** — bilinçli olarak yaşa. **Yazılı**, sahibi ve tarihi
+- **Kabul et (accept)** - bilinçli olarak yaşa. **Yazılı**, sahibi ve tarihi
   belli.
 
 Son seçenek DAST ve IaC laboratuvarlarındaki istisna satırlarının ta
@@ -312,18 +312,18 @@ hangileri **yeni**?
 
 **Kaybolanlar:**
 
-- httpd'nin `root` başlaması — imaj belirli bir kullanıcıyla çalışıyor ve
+- httpd'nin `root` başlaması - imaj belirli bir kullanıcıyla çalışıyor ve
   bunu Pod Security Standards zorluyor
-- "sunucuya girip yapılandırmayı değiştirme" — container'ın dosya sistemi
+- "sunucuya girip yapılandırmayı değiştirme" - container'ın dosya sistemi
   salt okunur ve yeniden başlatıldığında imajdan geliyor; değişiklik kalıcı
   olmuyor
-- "yama bakım penceresinde elle yapılıyor" — yama imajın yeniden
+- "yama bakım penceresinde elle yapılıyor" - yama imajın yeniden
   derlenmesi, yani hat üzerinden
 
 **Yer değiştirenler:**
 
 - *Parola düz metin dosyada* → Kubernetes `Secret` nesnesinde. Daha iyi, ama
-  `Secret` varsayılan olarak yalnızca base64 — şifreli değil. Tehdit
+  `Secret` varsayılan olarak yalnızca base64 - şifreli değil. Tehdit
   kaybolmadı, **etcd'ye** ve **RBAC'a** taşındı.
 - *İç ağdaki herkes SQL'e bağlanabiliyor* → küme içi ağ politikası sorusu.
   Politika yazılmadıysa durum **aynı**, hatta daha geniş.
@@ -350,33 +350,33 @@ hangileri **yeni**?
 ### Buradan çıkan sonuç
 
 Container'a geçmek güvenliği otomatik olarak artırmıyor. Bazı tehdit
-sınıflarını gerçekten yok ediyor — bunlar çoğunlukla *makine bakımıyla*
+sınıflarını gerçekten yok ediyor - bunlar çoğunlukla *makine bakımıyla*
 ilgili olanlar. Karşılığında **yeni ve tanıdık olmayan** bir yüzey açıyor:
 imajın nereden geldiği, hattın kime ait olduğu, kümenin kime ne yetki
 verdiği.
 
 Bu eğitimdeki modüllerin neden o sırayla dizildiğini de açıklıyor: imaj
-derleme, registry, tarama, altın imaj, GitOps, politika zorlama — hepsi
+derleme, registry, tarama, altın imaj, GitOps, politika zorlama - hepsi
 yukarıdaki "yeniler" listesine verilmiş cevaplar.
 
 ## Lab
 
 Modeli tamamlayın.
 
-**Birinci bölüm — mevcut sistem.** `app-01` için STRIDE tablosunu doldurun.
+**Birinci bölüm - mevcut sistem.** `app-01` için STRIDE tablosunu doldurun.
 Yukarıdaki `web-01` ve `sql-01` tablolarını örnek alın. En az altı tehdit
 yazın; her harf için en az bir satır zorlamayın, bazı harfler o bileşen için
-boş kalabilir — ama boş bıraktığınızı bilerek bırakın.
+boş kalabilir - ama boş bıraktığınızı bilerek bırakın.
 
-**İkinci bölüm — kararlar.** Çıkardığınız tehditlerden **üç tanesini**
+**İkinci bölüm - kararlar.** Çıkardığınız tehditlerden **üç tanesini**
 seçip karar biçimini doldurun: etki, karar, nasıl, sahibi, son tarih.
-Üçünden en az biri "Kabul et" olsun — gerekçesini yazmak zorunda kalın.
+Üçünden en az biri "Kabul et" olsun - gerekçesini yazmak zorunda kalın.
 
-**Üçüncü bölüm — yeni mimari.** Container'lı kurulumda **CI/CD hattını**
+**Üçüncü bölüm - yeni mimari.** Container'lı kurulumda **CI/CD hattını**
 modelleyin. Hat bir bileşen; STRIDE'ı ona uygulayın. İpucu: hattın üretime
 yazma yetkisi var ve kodu bir git deposundan alıyor.
 
-Sonucu sınıfla paylaşın. Bu atölyenin asıl çıktısı tablo değil, tartışma —
+Sonucu sınıfla paylaşın. Bu atölyenin asıl çıktısı tablo değil, tartışma -
 aynı sisteme bakan iki kişi farklı tehditler görüyor ve asıl değer orada.
 
 > Takıldınız mı? [İpuçlarına](hints.tr.md) bakın veya

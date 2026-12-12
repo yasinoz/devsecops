@@ -11,10 +11,10 @@ upstream: labs/jaeger
 ---
 # Jaeger Çalıştırmak
 
-[Jaeger](https://www.jaegertracing.io) bir dağıtık izleme sistemi — izleri
+[Jaeger](https://www.jaegertracing.io) bir dağıtık izleme sistemi - izleri
 toplayıp saklıyor ve onları bulup görselleştirmeniz için bir web arayüzü
 veriyor. Jaeger başlangıçta kendi veri biçimini kullanıyordu, ama
-OpenTelemetry'yi de destekliyor — ve Jaeger 2 doğrudan OpenTelemetry
+OpenTelemetry'yi de destekliyor - ve Jaeger 2 doğrudan OpenTelemetry
 Collector *üzerine* kurulu.
 
 Jaeger'ı üretim yapılandırmasında, farklı özellikler farklı süreçlerde
@@ -87,12 +87,12 @@ bırakana kadar bekleyin.
 
 ## Kaynaklar
 
-- [Jaeger mimarisi](https://www.jaegertracing.io/docs/latest/architecture/) —
+- [Jaeger mimarisi](https://www.jaegertracing.io/docs/latest/architecture/) -
   OpenTelemetry terminolojisiyle eşleme
 
 - [Jaeger'a başlangıç](https://www.jaegertracing.io/docs/latest/getting-started/)
 
-- [Uygulamaları OpenTelemetry ile ölçümlemek](https://opentelemetry.io/docs/concepts/instrumentation/) —
+- [Uygulamaları OpenTelemetry ile ölçümlemek](https://opentelemetry.io/docs/concepts/instrumentation/) -
   Jaeger tarafından toplanabilir
 
 ## Jaeger'ı çalıştırmak
@@ -100,7 +100,7 @@ bırakana kadar bekleyin.
 Jaeger'ı basit bir yapılandırmayla, tüm bileşenleri tek bir Docker
 container'ında çalışacak şekilde çalıştıracağız:
 
-- [jaeger.yml](./jaeger.yml) — bir tracing ağına bağlı ve varsayılan web
+- [jaeger.yml](./jaeger.yml) - bir tracing ağına bağlı ve varsayılan web
   arayüzü portu olan 16686'yı yayınlayan bir Jaeger container'ı tanımlıyor
 
 Jaeger'ı çalıştırın:
@@ -120,11 +120,11 @@ adlandırılmış işlemleri listeliyor.
 > başlıyordu. Jaeger 2 kendisi hakkında çok daha az şey raporluyor: yeni
 > açılmış bir container'da servis listesi gerçekten boş ve `jaeger` servisi
 > ancak gerçek span'ler akmaya başlayınca beliriyor. Yani ona span
-> göndermeden bakacak bir şey yok — sırada bunu yapacağız.
+> göndermeden bakacak bir şey yok - sırada bunu yapacağız.
 
 Jaeger span'leri birkaç farklı biçimde kabul ediyor. Varsayılan
 yapılandırması OTLP (OpenTelemetry protokolü), eski Jaeger protokolleri ve
-Zipkin için alıcıları açık tutuyor — yani bunlardan herhangi biriyle
+Zipkin için alıcıları açık tutuyor - yani bunlardan herhangi biriyle
 ölçümlenmiş uygulamalar ek yapılandırma gerekmeden ona rapor edebiliyor.
 
 ## Jaeger'a iz göndermek
@@ -132,7 +132,7 @@ Zipkin için alıcıları açık tutuyor — yani bunlardan herhangi biriyle
 Kullanacağımız demo uygulamasının, hepsi OpenTelemetry ile dağıtık izleme
 kurulmuş üç bileşeni var:
 
-- [apps.yml](./apps.yml) — web uygulaması, döküman servisi API'si ve bir
+- [apps.yml](./apps.yml) - web uygulaması, döküman servisi API'si ve bir
   yetkilendirme servisi API'si için container'ları tanımlıyor. Hepsi iz
   span'lerini Jaeger container'ına gönderecek şekilde yapılandırılmış.
 
@@ -165,7 +165,7 @@ verilen sunucu yanıtı.
 beklendiğine dair önceden bir bilgi yok; her şey Jaeger'a ulaşan span'lerden
 geriye dönük kuruluyor.
 
-Tek span'li bir iz tamamen geçerli — çağrı zincirinde başka HTTP isteği
+Tek span'li bir iz tamamen geçerli - çağrı zincirinde başka HTTP isteği
 olmadığı anlamına geliyor.
 
 Şimdi [döküman listesi sayfasına](http://localhost:8070/) dönüp, kullanıcı
@@ -198,16 +198,16 @@ görmek için genişletebilirsiniz.
 
 Etiketler, ek ayrıntı kaydetmek için span'lerinize koyduğunuz anahtar-değer
 çiftleri. Bazıları gelenekseldir ve bileşenler arasında ortak görürsünüz
-(`http.method`, `http.status_code`, `span.kind`), ama koleksiyon serbest —
+(`http.method`, `http.status_code`, `span.kind`), ama koleksiyon serbest -
 faydalı olan her şeyi ekleyebilirsiniz.
 
 İz zaman çizelgesi en faydalı görünüm, ama sağ üstteki açılır listeden
 diğerlerine geçebilirsiniz:
 
-- _Trace Statistics_ — span'ler hakkında düşük seviyeli zamanlama ayrıntıları
-- _Trace JSON_ — tam ham veri
+- _Trace Statistics_ - span'ler hakkında düşük seviyeli zamanlama ayrıntıları
+- _Trace JSON_ - tam ham veri
 
-📋 Döküman listesini aldığınızda çağrı izi nasıl — ve çağrının hangi kısmı en
+📋 Döküman listesini aldığınızda çağrı izi nasıl - ve çağrının hangi kısmı en
 çok zaman alıyor?
 
 <details>
@@ -219,7 +219,7 @@ Tüm span'leri genişletin ve bol ayrıntı göreceksiniz:
     - bu en üstteki span; istemciye verilen sunucu yanıtı
 
 - web uygulaması yetkilendirme servisini çağırıyor
-    - burada iki span var çünkü iki bileşen de iz yakalıyor — web
+    - burada iki span var çünkü iki bileşen de iz yakalıyor - web
       uygulamasından gelen client çağrısı ve yetkilendirme servisinden gelen
       sunucu yanıtı
 

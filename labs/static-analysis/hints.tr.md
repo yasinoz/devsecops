@@ -4,7 +4,7 @@
 container'ın beklendiği gibi çalıştığını kontrol edebilirsiniz.
 
 Sonra analizi çalıştırmak için build argümanları geçirmeniz gerekecek.
-SonarQube token'ınız sunucuyla kimlik doğrulaması için — bu yeni proje için de
+SonarQube token'ınız sunucuyla kimlik doğrulaması için - bu yeni proje için de
 ilk token'ınızı kullanabilirsiniz.
 
 İlk analiz çalışmasından sonra projeyi SonarQube arayüzünde bulup kalite

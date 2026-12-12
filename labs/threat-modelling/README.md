@@ -92,20 +92,20 @@ ports and container names, so leftovers from one lab break the next one.
 
 - [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)
 
-- [Microsoft — Threat modelling with STRIDE](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
+- [Microsoft - Threat modelling with STRIDE](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
 
-- [NIST SSDF (SP 800-218) PW.1 — security requirements in design](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.1 - security requirements in design](https://csrc.nist.gov/pubs/sp/800/218/final)
 
-- [OWASP ASVS — V1 Architecture, Design and Threat Modeling](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP ASVS - V1 Architecture, Design and Threat Modeling](https://owasp.org/www-project-application-security-verification-standard/)
 
 ## Four questions
 
 Threat modelling looks complicated, but at its core it is four questions:
 
-1. **What are we building?** — the diagram, the parts, the flows between them
-2. **What can go wrong?** — the threats
-3. **What are we going to do about it?** — a decision per threat
-4. **Did we do a good job?** — reviewing the model itself
+1. **What are we building?** - the diagram, the parts, the flows between them
+2. **What can go wrong?** - the threats
+3. **What are we going to do about it?** - a decision per threat
+4. **Did we do a good job?** - reviewing the model itself
 
 Most teams try to do the second and skip the first, and then fall apart. Do
 not break the order.
@@ -114,7 +114,7 @@ not break the order.
 
 The system we are going to model is the enterprise version of the order
 service you have seen in the labs throughout this course. We will work with
-today's setup first — httpd, application server, SQL server.
+today's setup first - httpd, application server, SQL server.
 
 ```
   Internet
@@ -149,7 +149,7 @@ Details you need to know:
 - httpd on `web-01` starts as `root`, then drops to the `apache` user
 - `app-01` connects to the database as `siparis_app`; the password is in the
   application's `config.properties` in plain text
-- `sql-01` is reachable only from the internal network — but from **all** of
+- `sql-01` is reachable only from the internal network - but from **all** of
   the internal network
 - Backups are taken nightly as a LUN copy on the SAN, unencrypted
 - Administrators connect directly to all three VMs over RDP/SSH
@@ -191,7 +191,7 @@ by another team.
 
 ## 2. What can go wrong: STRIDE
 
-Relying on imagination to produce threats does not work — everybody names the
+Relying on imagination to produce threats does not work - everybody names the
 attack they already know and the list goes no further. STRIDE gives you a
 **checklist** instead. For each component you ask the same six questions in
 order:
@@ -219,17 +219,17 @@ order:
 Those six rows took ten minutes, and finding none of them needed a tool.
 
 📋 Now fill in the same table for `sql-01`. Pay attention to the details in
-the system description — particularly where the password lives.
+the system description - particularly where the password lives.
 
 <details>
   <summary>Answer</summary>
 
 | Letter | For `sql-01` |
 |---|---|
-| **S** | The `siparis_app` password is in plain text on `app-01`. Anyone who reaches app-01 can connect to the database as the application — and as far as the database is concerned that is a legitimate connection. |
+| **S** | The `siparis_app` password is in plain text on `app-01`. Anyone who reaches app-01 can connect to the database as the application - and as far as the database is concerned that is a legitimate connection. |
 | **T** | The same account has write permission; order records can be altered. If the application has `DDL` rights, so can the schema. |
 | **R** | Is database auditing on? If not, there is no answer to "who changed this record". |
-| **I** | Customer data lives here. The backups are **unencrypted** — the easiest way to take the data is not the live database but the nightly backup. |
+| **I** | Customer data lives here. The backups are **unencrypted** - the easiest way to take the data is not the live database but the nightly backup. |
 | **D** | A single instance, no failover. And because any machine on the internal network can reach 1433, exhausting the connection pool is possible. |
 | **E** | If the application account is `db_owner`, a SQL injection turns directly into database administrator rights. |
 
@@ -243,13 +243,13 @@ component, but threats live between components.
 
 There are four options for each threat. "Fix it" is only one of them:
 
-- **Mitigate** — add the control. Move the password to a vault, restrict the
+- **Mitigate** - add the control. Move the password to a vault, restrict the
   account, encrypt the backups.
-- **Eliminate** — remove the feature or the path. Close database access from
+- **Eliminate** - remove the feature or the path. Close database access from
   the whole internal network and allow only app-01.
-- **Transfer** — hand the risk to someone else. Do not hold payment data at
+- **Transfer** - hand the risk to someone else. Do not hold payment data at
   all; leave it to the provider.
-- **Accept** — live with it deliberately. **Written down**, with an owner and
+- **Accept** - live with it deliberately. **Written down**, with an owner and
   a date.
 
 That last option is exactly the exception lines from the DAST and IaC labs.
@@ -318,18 +318,18 @@ What happened to the threats?
 
 **Disappeared:**
 
-- httpd starting as `root` — the image runs as a specific user and Pod
+- httpd starting as `root` - the image runs as a specific user and Pod
   Security Standards enforce it
-- "get onto the server and change the configuration" — the container's file
+- "get onto the server and change the configuration" - the container's file
   system is read-only and comes from the image on restart; a change does not
   persist
-- "patching is done by hand in the maintenance window" — patching means
+- "patching is done by hand in the maintenance window" - patching means
   rebuilding the image, so it goes through the pipeline
 
 **Moved:**
 
 - *Password in a plain-text file* → into a Kubernetes `Secret`. Better, but a
-  `Secret` is base64 by default — not encrypted. The threat did not
+  `Secret` is base64 by default - not encrypted. The threat did not
   disappear; it moved to **etcd** and to **RBAC**.
 - *Everyone on the internal network can reach SQL* → a question of in-cluster
   network policy. If no policy is written the situation is **the same**, or
@@ -358,34 +358,34 @@ What happened to the threats?
 ### What follows from this
 
 Moving to containers does not automatically improve security. It genuinely
-eliminates some classes of threat — mostly the ones about *maintaining
+eliminates some classes of threat - mostly the ones about *maintaining
 machines*. In exchange it opens a **new and unfamiliar** surface: where the
 image came from, who owns the pipeline, who the cluster grants what.
 
 It also explains why the modules in this course are ordered the way they are:
 image building, registries, scanning, golden images, GitOps, policy
-enforcement — every one of them is an answer to something on that "new" list.
+enforcement - every one of them is an answer to something on that "new" list.
 
 ## Lab
 
 Complete the model.
 
-**Part one — the current system.** Fill in the STRIDE table for `app-01`. Use
+**Part one - the current system.** Fill in the STRIDE table for `app-01`. Use
 the `web-01` and `sql-01` tables above as examples. Write at least six
-threats; do not force a row for every letter — some letters may be empty for a
+threats; do not force a row for every letter - some letters may be empty for a
 component, but leave them empty knowingly.
 
-**Part two — decisions.** Pick **three** of the threats you produced and fill
+**Part two - decisions.** Pick **three** of the threats you produced and fill
 in the decision shape: impact, decision, how, owner, due date. Make at least
-one of the three an "Accept" — so that you have to write the justification.
+one of the three an "Accept" - so that you have to write the justification.
 
-**Part three — the new architecture.** In the containerised setup, model the
+**Part three - the new architecture.** In the containerised setup, model the
 **CI/CD pipeline**. The pipeline is a component; apply STRIDE to it. A hint:
 the pipeline has permission to write to production, and it takes its code from
 a git repository.
 
 Share the result with the class. The real output of this workshop is not the
-table but the discussion — two people looking at the same system see different
+table but the discussion - two people looking at the same system see different
 threats, and that is where the value is.
 
 > Stuck? Take a look at the [hints](hints.md) or the

@@ -3,13 +3,13 @@
 Dockerfile'da son aşamada altın imajı kullanmak için basit bir güncelleme
 yeterli:
 
-- [lab/Dockerfile](lab/Dockerfile) — çalışma ortamı için
+- [lab/Dockerfile](lab/Dockerfile) - çalışma ortamı için
   `courselabs/java:jre-26.10` kullanıyor
 
 POM dosyası, Micrometer'ın aralık yerine açık bir sürüm, JAR eklentisinin ise
 en güncel sürümü kullanacağı şekilde güncellenmeli:
 
-- [lab/pom.xml](lab/pom.xml) — yazıldığı tarihteki en güncel sürümleri
+- [lab/pom.xml](lab/pom.xml) - yazıldığı tarihteki en güncel sürümleri
   kullanıyor :)
 
 Örnek çözümü yeni bir etiketle derleyebilirsiniz:
@@ -41,7 +41,7 @@ docker inspect app-3:v1
 docker inspect app-3:v2
 ```
 
-v1'in farklı bir katman kümesine sahip olduğunu göreceksiniz — derlediğimiz
+v1'in farklı bir katman kümesine sahip olduğunu göreceksiniz - derlediğimiz
 diğer Java uygulamalarının hiçbiriyle ortaklığı yok. v2, app-1 ve app-2'nin v2
 imajlarıyla aynı temel katmanları paylaşıyor; yani onaylı bir temel imajı
 zorunlu kılarken katman önbelleğini de en iyi şekilde kullanıyoruz.

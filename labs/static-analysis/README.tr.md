@@ -27,7 +27,7 @@ kılmasını yapılandırabiliyorsunuz.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-En ucuz hata, birleştirilmeden önce yakalanandır. Statik analiz kaynağı çalıştırmadan okuyup sonradan güvenlik bildirimine dönüşecek desenleri işaretliyor. Bunu derlemeye bağlamak kalıcı kılan şey — kimsenin okumadığı rapor hiçbir şeyi değiştirmiyor.
+En ucuz hata, birleştirilmeden önce yakalanandır. Statik analiz kaynağı çalıştırmadan okuyup sonradan güvenlik bildirimine dönüşecek desenleri işaretliyor. Bunu derlemeye bağlamak kalıcı kılan şey - kimsenin okumadığı rapor hiçbir şeyi değiştirmiyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -102,7 +102,7 @@ bırakana kadar bekleyin.
 
 ## SonarQube'ü çalıştırmak
 
-SonarQube'ü çalıştırarak başlayın — şu
+SonarQube'ü çalıştırarak başlayın - şu
 [Docker Compose dosyası](./infra/docker-compose.yml) Docker Hub'daki resmi
 imajı kullanıyor ve makinenizde 9000 portunu yayınlıyor:
 
@@ -117,11 +117,11 @@ bilgileriyle giriş yapın:
 - kullanıcı: `admin`
 - parola: `admin`
 
-Yeni bir parola belirlemenizi isteyecek — `admin` olmayan herhangi bir şey
+Yeni bir parola belirlemenizi isteyecek - `admin` olmayan herhangi bir şey
 olur.
 
 > ⚠️ Container SonarQube 26 çalıştırıyor (upstream lab 9.2 için yazılmıştı).
-> Kavramlar değişmedi ama bazı ekranlar yer değiştirdi — özellikle proje
+> Kavramlar değişmedi ama bazı ekranlar yer değiştirdi - özellikle proje
 > oluşturma sihirbazı. Aşağıdaki adımlar gördüğünüzle birebir örtüşmezse,
 > arayüzdeki etiketler takip etmeye yetecek kadar yakın;
 > [SonarQube dökümanları](https://docs.sonarsource.com/sonarqube-server/latest/)
@@ -138,13 +138,13 @@ gezebilirsiniz.
 Arayüzdeki kodlama kuralları tüm kurallar için faydalı dökümantasyon
 gösteriyor:
 
-- http://localhost:9000/coding_rules — çok sayıda dil ve analiz tipi için
+- http://localhost:9000/coding_rules - çok sayıda dil ve analiz tipi için
   kodlama kuralları
 
-- http://localhost:9000/coding_rules?languages=cs&types=VULNERABILITY — C#
+- http://localhost:9000/coding_rules?languages=cs&types=VULNERABILITY - C#
   uygulamaları için güvenlik açıkları
 
-- http://localhost:9000/coding_rules?languages=cs&open=csharpsquid%3AS5445&types=VULNERABILITY —
+- http://localhost:9000/coding_rules?languages=cs&open=csharpsquid%3AS5445&types=VULNERABILITY -
   C# için bilinen bir OWASP güvenlik açığı
 
 </details>
@@ -168,10 +168,10 @@ yapılandırın:
 
 - yeni kod için referans çizgisi sorulduğunda genel ayar yeterli
 
-- projeyi **yerel olarak** analiz etmeyi seçip bir token üretin — adını
+- projeyi **yerel olarak** analiz etmeyi seçip bir token üretin - adını
   herhangi bir şey yapabilirsiniz, örneğin `devops`
 
-- SonarQube token'ı gösteriyor — kimlik doğrulaması için sonra kullanacağız,
+- SonarQube token'ı gösteriyor - kimlik doğrulaması için sonra kullanacağız,
   bu yüzden token'ı kopyalayın (`d19405a6925267bbcd52221c407bc01c2010c82b`
   gibi görünür ama sizinki farklı olacak)
 
@@ -229,16 +229,16 @@ docker build -t hello-world-cs --build-arg SONAR_TOKEN=$SONAR_TOKEN --build-arg 
 Build tamamlandığında sonuçları SonarQube sunucusuna gönderiyor ve orada proje
 için saklanıyorlar.
 
-📋 SonarQube'de projeyi kontrol edin — nasıl görünüyor?
+📋 SonarQube'de projeyi kontrol edin - nasıl görünüyor?
 
 <details>
   <summary>Takıldınız mı?</summary>
 
 Tüm ayrıntıları arayüzde görebilirsiniz:
 
-- genel proje durumu — http://localhost:9000/dashboard?id=hello-world-cs
-- sorunlar — http://localhost:9000/project/issues?id=hello-world-cs&resolved=false
-- güvenlik odakları — http://localhost:9000/security_hotspots?id=hello-world-cs
+- genel proje durumu - http://localhost:9000/dashboard?id=hello-world-cs
+- sorunlar - http://localhost:9000/project/issues?id=hello-world-cs&resolved=false
+- güvenlik odakları - http://localhost:9000/security_hotspots?id=hello-world-cs
 
 </details>
 
@@ -252,7 +252,7 @@ gereken koşulları belirtiyor.
 
 http://localhost:9000/quality_gates/ adresini açın. _Sonar way_ adında
 varsayılan bir kapının zaten orada olduğunu göreceksiniz. Bu yalnızca yeni
-kod üzerinde çalışıyor — önceki analizden bu yana yapılan değişiklikler. Biz
+kod üzerinde çalışıyor - önceki analizden bu yana yapılan değişiklikler. Biz
 tüm kod üzerinde çalışan bir kalite kapısı istiyoruz:
 
 - varsayılan kapıyı kopyalamak için _Copy_ tıklayın
@@ -312,15 +312,15 @@ ve güvenlik analizini geçmiş olmak zorunda.
 
 ## Lab
 
-Sıra bir projeyi analiz etmede sizde — Hello World uygulamasının Java
+Sıra bir projeyi analiz etmede sizde - Hello World uygulamasının Java
 sürümünü kullanacağız:
 
-- [hello-world-java/Dockerfile](./hello-world-java/Dockerfile) — Maven
+- [hello-world-java/Dockerfile](./hello-world-java/Dockerfile) - Maven
   kullanan çok aşamalı bir build. Alıştırmalardaki .NET uygulamasıyla aynı
   build argümanı kümesini kullanarak SonarQube çalıştıracak şekilde
   yapılandırılmış
 
-Analizi etkinleştirerek build'i çalıştırmakla başlayın — **SonarQube'de proje
+Analizi etkinleştirerek build'i çalıştırmakla başlayın - **SonarQube'de proje
 oluşturmanız gerekmiyor**, analiz Docker'dan tetiklendiğinde projeyi kendisi
 oluşturacak. Uygulama nasıl görünüyor? Sonra yeni projeyi `courselabs` kalite
 kapınızı kullanacak şekilde ayarlayıp build'i kontroller zorunlu halde

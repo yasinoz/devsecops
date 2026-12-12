@@ -19,7 +19,7 @@ kaynak koda kadar izlemenizi sağlayan etiketler koymanıza imkân verir.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Gerçek bir uygulama birden çok imaj demek ve bunların her seferinde aynı şekilde derlenmesi gerekiyor — hem sizin dizüstünüzde hem derleme sunucusunda. Compose hepsini tek dosyada tarif etmenizi, override dosyaları da aynı tanımdan kopyala-yapıştır yapmadan hem geliştirme hem sürüm derlemesi üretmenizi sağlıyor.
+Gerçek bir uygulama birden çok imaj demek ve bunların her seferinde aynı şekilde derlenmesi gerekiyor - hem sizin dizüstünüzde hem derleme sunucusunda. Compose hepsini tek dosyada tarif etmenizi, override dosyaları da aynı tanımdan kopyala-yapıştır yapmadan hem geliştirme hem sürüm derlemesi üretmenizi sağlıyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -107,7 +107,7 @@ docker compose push --help
 Boyunca kullandığımız rastgele sayı uygulamasının tüm kaynak kodu, Dockerfile
 ve bir Compose dosyasıyla birlikte `rng` klasöründe:
 
-- [rng/docker-compose.yml](./rng/docker-compose.yml) — context ve Dockerfile
+- [rng/docker-compose.yml](./rng/docker-compose.yml) - context ve Dockerfile
   yollarını içeriyor
 
 Compose'daki tüm yollar, Compose dosyasının bulunduğu konuma göredir.
@@ -126,7 +126,7 @@ docker compose build
 </details><br/>
 
 > Build komutu, belirtimde `build` bölümü olan tüm imajları derler.
-> Yapılandırdığınız derleme motorunun çıktısını göreceksiniz — bu lab için
+> Yapılandırdığınız derleme motorunun çıktısını göreceksiniz - bu lab için
 > eski motoru da BuildKit'i de kullanabilirsiniz.
 
 Bu imajların etiketi `21.05-local`. Uygulamayı yerel imajlarınızdan
@@ -155,17 +155,17 @@ ama çalıştırma ve derleme seçenekleri birbirinden çok farklı; Compose
 belirtimlerinizi okunur ve bakımı kolay tutmak için ikisini ayırmak genellikle
 daha iyi:
 
-- [core.yml](./rng/core.yml) — rastgele sayı uygulaması için çekirdek
+- [core.yml](./rng/core.yml) - rastgele sayı uygulaması için çekirdek
   servisleri ve ağları tanımlıyor
 
-- [build.yml](./rng/build.yml) — servislerin derleme seçeneklerini tanımlıyor;
+- [build.yml](./rng/build.yml) - servislerin derleme seçeneklerini tanımlıyor;
   build context yolu ve Dockerfile yolu dahil
 
 Birkaç ek yapılandırmayla imajlarınıza faydalı bir denetim izi
 ekleyebilirsiniz:
 
 - [rng API Dockerfile'ı](./rng/docker/api/Dockerfile) `ARG` komutlarını
-  kullanıyor — bunlar build argümanı olarak verebileceğiniz değerler — ve
+  kullanıyor - bunlar build argümanı olarak verebileceğiniz değerler - ve
   imaja metadata ekliyor; build sürümünü ve Git commit ID'sini etiketlerle
   kaydediyor
 
@@ -225,7 +225,7 @@ docker image inspect --format '{{.Config.Labels}}' courselabs/rng-api:2021.07-12
 > Farklı build argümanı değerleri bu derleme için önbelleği geçersiz kıldığı
 > için Dockerfile komutlarının yeniden çalıştığını göreceksiniz.
 
-Bu etiket değerleri yerelde derlerken pek işe yaramıyor — ama bir Sürekli
+Bu etiket değerleri yerelde derlerken pek işe yaramıyor - ama bir Sürekli
 Entegrasyon (CI) derlemesinde build servisi tarafından doğru değerlerle
 doldurulurlar.
 
@@ -240,7 +240,7 @@ derleyebilirsiniz.
 Bu repoda, yerelde kullandığınız aynı Docker Compose dosyalarıyla RNG
 imajlarını derleyen bir GitHub Actions iş akışı da var:
 
-- [rng-build.yml](./github/rng-build.yml) — GitHub iş akışları YAML belirtimi
+- [rng-build.yml](./github/rng-build.yml) - GitHub iş akışları YAML belirtimi
   kullanır; aşina değilseniz bile aynı `docker compose` komutlarının
   çalıştığını göreceksiniz.
 
@@ -283,7 +283,7 @@ kaynak kodun tam sürümüne geri izlemenize yardımcı olur.
 ## Lab
 
 GitHub iş akışına dikkatli bakın; iki ayrı derleme ve gönderme kümesi
-çalıştırdığını göreceksiniz — ikinci küme bir Compose override dosyası daha
+çalıştırdığını göreceksiniz - ikinci küme bir Compose override dosyası daha
 kullanıyor.
 
 Ekstra Compose dosyasını kullandığınızda fark ne oluyor ve iş akışı bu ikinci

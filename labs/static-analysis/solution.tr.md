@@ -1,6 +1,6 @@
 # Lab Çözümü
 
-Dockerfile `SONAR_TOKEN` argümanını bir bayrak olarak kullanıyor — doluysa
+Dockerfile `SONAR_TOKEN` argümanını bir bayrak olarak kullanıyor - doluysa
 derlemeden sonra analiz çalıştırılıyor:
 
 ```
@@ -20,7 +20,7 @@ böylece kalite kontrolleri zorunlu olacak:
 docker build -t hello-world-java --build-arg SONAR_TOKEN=$SONAR_TOKEN --build-arg SONAR_ENFORCE_GATE=true  ./labs/static-analysis/hello-world-java
 ```
 
-Projeyi açın; kodda kritik bir güvenlik sorunu olduğunu göreceksiniz —
+Projeyi açın; kodda kritik bir güvenlik sorunu olduğunu göreceksiniz -
 http://localhost:9000/project/issues?id=hello-world-java&resolved=false&severities=BLOCKER%2CCRITICAL%2CMAJOR%2CMINOR&types=VULNERABILITY
 
 ___

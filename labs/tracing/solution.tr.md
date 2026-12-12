@@ -10,7 +10,7 @@ var, onlardan birini kullanabilirsiniz:
 curl -H "traceparent: 00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01" localhost:8070/index?all
 ```
 
-> Döküman ID'lerini içeren bir HTML yanıtı göreceksiniz — web uygulamasının
+> Döküman ID'lerini içeren bir HTML yanıtı göreceksiniz - web uygulamasının
 > döküman API'sini çağırması için doğru URL'yi kullandığınızdan emin olun.
 
 Web uygulamasının loglarını kontrol edin:

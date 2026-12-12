@@ -84,16 +84,16 @@ bırakana kadar bekleyin.
 
 ## Kaynaklar
 
-- [Kibana Sorgu Dili (KQL)](https://www.elastic.co/guide/en/kibana/current/kuery-query.html) — basit aramalar için
-- [Data view oluşturmak](https://www.elastic.co/guide/en/kibana/current/data-views.html) — birden fazla index üzerinde arama yapmak için
-- [Discover sekmesini kullanmak](https://www.elastic.co/guide/en/kibana/current/discover.html) — Kibana'da veriyi keşfetme yolunuz
+- [Kibana Sorgu Dili (KQL)](https://www.elastic.co/guide/en/kibana/current/kuery-query.html) - basit aramalar için
+- [Data view oluşturmak](https://www.elastic.co/guide/en/kibana/current/data-views.html) - birden fazla index üzerinde arama yapmak için
+- [Discover sekmesini kullanmak](https://www.elastic.co/guide/en/kibana/current/discover.html) - Kibana'da veriyi keşfetme yolunuz
 
 ## Kibana'yı Elasticsearch ve Logstash ile çalıştırmak
 
 Tüm ELK yığınını (Elasticsearch, Logstash ve Kibana) container'larda
 çalıştıracağız:
 
-- [compose.yml](./compose.yml) — Kibana'yı varsayılan port 5601'de yayınlıyor
+- [compose.yml](./compose.yml) - Kibana'yı varsayılan port 5601'de yayınlıyor
   ve Logstash'i yapılandırma ile veri dizinleri bağlanmış halde kuruyor
 
 Container'ları başlatıp Kibana loglarını izleyin:
@@ -113,7 +113,7 @@ Elasticsearch açılırken birkaç hata logu göreceksiniz, ama son log satırı
 
 > Bunlar yapılandırılmış loglar. Biçimin kendisi Kibana 8'de değişti (artık
 > ECS alanları kullanıyor), dolayısıyla sizdeki satır bununla harfi harfine
-> aynı olmayacak — önemli olan JSON olması, düz metin olmaması.
+> aynı olmayacak - önemli olan JSON olması, düz metin olmaması.
 
 Kibana veriyi saklamak için Elasticsearch'ü kullanıyor; yani birden fazla
 Kibana sunucusuyla yatay ölçeklenebilirsiniz ve hepsi aynı veri deposunu
@@ -139,10 +139,10 @@ kullanmaya hazırız.
 
 http://localhost:5601 adresini açın. Birkaç başlangıç kılavuzu içeren bir
 karşılama sayfası ve sol üstte bir menü göreceksiniz. Menüyü açıp _Dev Tools_
-bölümüne gidin — bu,
+bölümüne gidin - bu,
 [Kibana Console](http://localhost:5601/app/dev_tools#/console)'u açıyor.
 
-Bu, Elasticsearch ile etkileşmenin çok daha hoş bir yolu — hantal curl
+Bu, Elasticsearch ile etkileşmenin çok daha hoş bir yolu - hantal curl
 komutları olmadan API'ye istek yapabiliyorsunuz, API sözdizimi için otomatik
 tamamlama var ve önceki sorgularınız saklanıyor.
 
@@ -171,7 +171,7 @@ Bunlar yalnızca basitleştirilmiş sözdizimiyle yapılan HTTP istekleri. HTTP
 fiilini ve API yolunu belirtiyorsunuz; JSON biçiminde bir istek gövdesi de
 ekleyebiliyorsunuz.
 
-Birkaç yeni döküman oluşturun — bu, ayrıştırılmış bir CSV log kaydı:
+Birkaç yeni döküman oluşturun - bu, ayrıştırılmış bir CSV log kaydı:
 
 ```
 POST /logs-parsed/_doc
@@ -201,7 +201,7 @@ POST /logs-structured/_doc
 }
 ```
 
-Otomatik tamamlama istek gövdesinin içinde de çalışıyor — şu satırları yazmaya
+Otomatik tamamlama istek gövdesinin içinde de çalışıyor - şu satırları yazmaya
 başlayın ve DSL'de bir match sorgusunun kurulduğunu göreceksiniz:
 
 - `GET`
@@ -211,7 +211,7 @@ başlayın ve DSL'de bir match sorgusunun kurulduğunu göreceksiniz:
 - `q <tab> <enter>`
 - `m <tab>`
 
-Kibana, değerler için şablonlar sunarak sorgu kurmanıza yardım ediyor — şuna
+Kibana, değerler için şablonlar sunarak sorgu kurmanıza yardım ediyor - şuna
 benzer bir şey göreceksiniz:
 
 ```
@@ -251,7 +251,7 @@ index'teki mevcut alanların listesini göreceksiniz.
 
 </details><br/>
 
-Veriyi keşfetmenize yardım eden bir arayüzle sorgulamak çok daha kolay —
+Veriyi keşfetmenize yardım eden bir arayüzle sorgulamak çok daha kolay -
 console'daki otomatik tamamlama bunun bir parçası, ama Kibana data view'larla
 daha da ileri gidiyor.
 
@@ -281,14 +281,14 @@ yılın tüm logları üzerinde arama yapacak data view'lar oluşturabilirdik.
 
 İki data view oluşturun:
 
-- `logs-*` — tüm yeni index'lerdeki dökümanlar üzerinde çalışıyor
-- `logs-structured` — yalnızca yapılandırılmış log index'iyle eşleşiyor
+- `logs-*` - tüm yeni index'lerdeki dökümanlar üzerinde çalışıyor
+- `logs-structured` - yalnızca yapılandırılmış log index'iyle eşleşiyor
 
 Her data view için Kibana'nın filtre olarak kullandığı bir _timestamp field_
 belirtmeniz gerekiyor. Bu index'lerin ikisinde de kullanabileceğiniz bir
 `timestamp` alanı var.
 
-Data view oluşturulduğunda alan listesi gösteriliyor — bu, eşleşen tüm
+Data view oluşturulduğunda alan listesi gösteriliyor - bu, eşleşen tüm
 index'lerdeki tüm dökümanlardaki tüm alanların birleşimi.
 
 Ana menüden _Discover_ sekmesini açın. `logs-*` data view'ınız varsayılan
@@ -316,8 +316,8 @@ Arama kutusunda:
 
 Ya da _+ Add filter_ tıklayabilirsiniz:
 
-- alan `event_type`, operatör `is` — bir değer yazmanız gerekir
-- alan `event_type.keyword`, operatör `is` — bir değer seçebilirsiniz,
+- alan `event_type`, operatör `is` - bir değer yazmanız gerekir
+- alan `event_type.keyword`, operatör `is` - bir değer seçebilirsiniz,
   `Fulfilment.Completed` seçin
 
 </details><br/>
@@ -326,7 +326,7 @@ Ya da _+ Add filter_ tıklayabilirsiniz:
 > tipleriyle diğerlerinden daha fazla şey yapabiliyor.
 
 Sayısal alanlarda bir değer aralığına göre filtreleyebilirsiniz. _+Add filter_
-tıklayıp `document_id` `is between` seçin — aralığı `21000000` başlangıç ve
+tıklayıp `document_id` `is between` seçin - aralığı `21000000` başlangıç ve
 `21500000` bitiş olarak girin.
 
 Belirli bir tipte, belirli bir ID aralığında ve log mesajında belirli terimler

@@ -48,7 +48,7 @@ FAIL-NEW: 0   FAIL-INPROG: 0   WARN-NEW: 2   WARN-INPROG: 0   INFO: 0   IGNORE: 
 10055	IGNORE	(CSP)	CSP'yi kademeli siklastiriyoruz; form-action/frame-src bir sonraki surumde. Sahibi: portal ekibi, son tarih 2026-12-31.
 ```
 
-`IGNORE` yerine `WARN` yazın ve gerekçeyi silin — artık bir gerekçeye gerek
+`IGNORE` yerine `WARN` yazın ve gerekçeyi silin - artık bir gerekçeye gerek
 yok, sorun düzeldi:
 
 ```
@@ -79,7 +79,7 @@ FAIL-NEW: 0   FAIL-INPROG: 0   WARN-NEW: 0   WARN-INPROG: 0   INFO: 0   IGNORE: 
 yanına yazılan gerekçe ve birinin o tarihte dönüp bakması.
 
 Bu labda sorunu düzelttik ve istisnayı kaldırdık. Kaldırmasaydık ne olurdu?
-CSP ileride yanlışlıkla gevşetildiğinde `10055` yine çıkacaktı — ama kural
+CSP ileride yanlışlıkla gevşetildiğinde `10055` yine çıkacaktı - ama kural
 dosyası onu hâlâ `IGNORE` ettiği için **hiç görünmeyecekti**. Kapı yerinde
 duruyor gibi görünürken aslında o konuda kör olacaktı.
 

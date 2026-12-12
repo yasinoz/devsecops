@@ -11,7 +11,7 @@ upstream: labs/tracing
 ---
 # Uygulama İzleri
 
-İzleme (tracing), gözlemlenebilirliğin üçüncü ayağı — metrikler genel sağlığı
+İzleme (tracing), gözlemlenebilirliğin üçüncü ayağı - metrikler genel sağlığı
 gösterir, loglar ayrıntıya inmenizi sağlar, izler ise bileşenler arasındaki
 iletişimi anlamanıza yardım eder.
 
@@ -85,19 +85,19 @@ bırakana kadar bekleyin.
 
 ## Kaynaklar
 
-- [OpenTelemetry belirtimi](https://opentelemetry.io/docs/specs/otel/overview/) —
+- [OpenTelemetry belirtimi](https://opentelemetry.io/docs/specs/otel/overview/) -
   bu lablar yazıldığında yükselen standarttı; artık *the* standart ve mezun
   olmuş bir CNCF projesi
 
-- [Trace Context](https://www.w3.org/TR/trace-context/) — iz ayrıntılarını HTTP
+- [Trace Context](https://www.w3.org/TR/trace-context/) - iz ayrıntılarını HTTP
   başlıklarında taşımak için W3C standardı
 
 ## İz yayınlamak
 
-Yeni bir demo uygulamamız var — (uydurma) döküman işleme çözümünün parçası olan
+Yeni bir demo uygulamamız var - (uydurma) döküman işleme çözümünün parçası olan
 çok basit bir web arayüzü:
 
-- [web.yml](./web.yml) — web uygulamasını tanımlıyor; bir Docker ağına bağlı ve
+- [web.yml](./web.yml) - web uygulamasını tanımlıyor; bir Docker ağına bağlı ve
   8070 portunu yayınlıyor
 
 Uygulamayı çalıştırıp logları kontrol ederek başlayın:
@@ -139,7 +139,7 @@ Resource associated with Activity:
 ```
 
 > Bu uygulama .NET istemci kütüphanesini kullanıyor. Kütüphane OpenTelemetry
-> standartlarını kullanıyor ama kendi adlandırma geleneği var — OpenTelemetry'nin
+> standartlarını kullanıyor ama kendi adlandırma geleneği var - OpenTelemetry'nin
 > _span_ dediği şeye _activity_ diyor.
 
 📋 Bu activity neyi temsil ediyor ve hakkında hangi ayrıntılar kaydediliyor?
@@ -152,7 +152,7 @@ Bu activity, web sunucusuna yapılan bir çağrıyı temsil ediyor.
 Her durumda span'i (activity'yi) tanımlayan bir ID var; yanında işin türü,
 başlangıç zamanı ve süre bulunuyor.
 
-Span hakkındaki önemli ayrıntıları saklamak için etiketler kullanılıyor —
+Span hakkındaki önemli ayrıntıları saklamak için etiketler kullanılıyor -
 bunlar sunucu çağrıları olduğu için HTTP metodu, URL yolu, yanıt kodu vb.
 kaydediliyor.
 
@@ -215,7 +215,7 @@ isteklere kopyalayarak iz bilgisini taşıyor.
 Bileşenler arası izlemeyi görebilmek için döküman fulfilment API sunucusunu
 başlatın:
 
-- [api.yml](./api.yml) — API container'ını, izlemeyi etkinleştiren bir bayrakla
+- [api.yml](./api.yml) - API container'ını, izlemeyi etkinleştiren bir bayrakla
   tanımlıyor; web container'ıyla aynı ağa bağlanıyor ve 8071 portunu
   yayınlıyor.
 
@@ -233,7 +233,7 @@ docker compose -f labs/tracing/api.yml logs -f fulfilment-api
 
 > Bu bir Java Spring Boot uygulaması. Bol miktarda açılış logu göreceksiniz.
 
-Uygulama kökünü http://localhost:8071/documents adresinde açın — bu, sitenin
+Uygulama kökünü http://localhost:8071/documents adresinde açın - bu, sitenin
 kullandığı döküman listesi.
 
 📋 Bu loglarda hangi span bilgisini görüyorsunuz?
@@ -279,7 +279,7 @@ URL'sini doğrudan tarayıcınızdan çağırdığınız zamandan farklı
 <details>
   <summary>Biraz yardım lazım mı?</summary>
 
-Bu kez ilk istemci çağrısı API değildi — zincirdeki ilk çağrı site, API ise
+Bu kez ilk istemci çağrısı API değildi - zincirdeki ilk çağrı site, API ise
 sonraki.
 
 API logunuzdaki iz ID'sini bulmak için web container'ının iz loglarını
@@ -330,9 +330,9 @@ span'lerden kurulabilir:
    numaradaki iz ID'sini kendi span ID'sinde koruyacak.
 
 En basit seviyede dağıtık izleme, bileşenlerinizin yaptıkları ve aldıkları tüm
-HTTP çağrılarının ayrıntılarını kaydetmesidir — _span_'ler. Bileşenler,
+HTTP çağrılarının ayrıntılarını kaydetmesidir - _span_'ler. Bileşenler,
 çağrıların aynı işleme ait olduğunu belirlemek için HTTP başlığındaki bir
-ID'yi kullanır — _trace_ (iz).
+ID'yi kullanır - _trace_ (iz).
 
 ## Lab
 

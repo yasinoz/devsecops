@@ -15,7 +15,7 @@ track:
     tr: DevSecOps Laboratuvarları
   summaries:
     en: Hands-on labs for DevOps and DevSecOps practices - CI/CD, observability and security in depth.
-    tr: DevOps ve DevSecOps pratikleri için uygulamalı laboratuvarlar — CI/CD, gözlemlenebilirlik ve katmanlı güvenlik.
+    tr: DevOps ve DevSecOps pratikleri için uygulamalı laboratuvarlar - CI/CD, gözlemlenebilirlik ve katmanlı güvenlik.
   repo:
     owner: yasinoz
     name: devsecops
@@ -81,7 +81,7 @@ sections:
       tr: Gözlemlenebilirlik
     summaries:
       en: Metrics, logs and distributed traces - knowing what your system is doing.
-      tr: Metrikler, loglar ve dağıtık izler — sisteminizin ne yaptığını bilmek.
+      tr: Metrikler, loglar ve dağıtık izler - sisteminizin ne yaptığını bilmek.
     labs:
       - slug: prometheus
         order: 1
@@ -140,7 +140,7 @@ sections:
       tr: Katmanlı Güvenlik
     summaries:
       en: Shifting security left - static analysis, scanning, golden images and policy enforcement.
-      tr: Güvenliği öne almak — statik analiz, tarama, altın imajlar ve politika uygulama.
+      tr: Güvenliği öne almak - statik analiz, tarama, altın imajlar ve politika uygulama.
     labs:
       - slug: static-analysis
         order: 1

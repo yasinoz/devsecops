@@ -23,7 +23,7 @@ Why is that a separate thing? Because an application's behaviour is not
 necessarily what the source says. A configuration file looks right but the
 server does not apply it the way you expected; a reverse proxy overwrites a
 header; a setting is lost during the build. In this lab you will run into
-exactly such a case — and that moment is the answer to why DAST exists.
+exactly such a case - and that moment is the answer to why DAST exists.
 
 The tool we will use is [OWASP ZAP](https://www.zaproxy.org/). Its *baseline*
 scan spiders the application and passively inspects the responses; it does not
@@ -94,17 +94,17 @@ ports and container names, so leftovers from one lab break the next one.
 
 ## Reference
 
-- [OWASP ZAP — Baseline scan](https://www.zaproxy.org/docs/docker/baseline-scan/)
+- [OWASP ZAP - Baseline scan](https://www.zaproxy.org/docs/docker/baseline-scan/)
 
-- [OWASP Top 10 — A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+- [OWASP Top 10 - A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
-- [OWASP ASVS — V14 Configuration](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP ASVS - V14 Configuration](https://owasp.org/www-project-application-security-verification-standard/)
 
-- [NIST SSDF (SP 800-218) PW.8 — testing the software](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.8 - testing the software](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Running the application
 
-Our target is a small order portal — a page served by nginx and a login
+Our target is a small order portal - a page served by nginx and a login
 endpoint:
 
 ```
@@ -112,7 +112,7 @@ docker compose -f labs/dast/docker-compose.yml up -d
 ```
 
 Open http://localhost:8085 in your browser and take a look. An ordinary page:
-a form and a "Giris yap" link. Looking at it tells you nothing is wrong —
+a form and a "Giris yap" link. Looking at it tells you nothing is wrong -
 which is precisely the point.
 
 ## The first scan
@@ -154,21 +154,21 @@ missing headers, which are about cookies, and which one leaks information?
 <details>
   <summary>Answer</summary>
 
-**Missing security headers** — response headers that tell the browser how to
+**Missing security headers** - response headers that tell the browser how to
 treat this page are absent:
 
-- `10020` Anti-clickjacking — the page can be placed in someone else's iframe
-- `10021` X-Content-Type-Options — the browser guesses the content type
-- `10038` CSP — no rule about which sources may be loaded
-- `10063` Permissions Policy — capabilities like camera and location are not
+- `10020` Anti-clickjacking - the page can be placed in someone else's iframe
+- `10021` X-Content-Type-Options - the browser guesses the content type
+- `10038` CSP - no rule about which sources may be loaded
+- `10063` Permissions Policy - capabilities like camera and location are not
   restricted
-- `90004` Cross-Origin-Embedder-Policy — no cross-origin isolation
+- `90004` Cross-Origin-Embedder-Policy - no cross-origin isolation
 
-**Cookie problems** — `/giris` hands out the session cookie with no flags:
+**Cookie problems** - `/giris` hands out the session cookie with no flags:
 
-- `10010` no HttpOnly — JavaScript can read the cookie, so an XSS turns
+- `10010` no HttpOnly - JavaScript can read the cookie, so an XSS turns
   directly into session theft
-- `10054` no SameSite — the cookie is also sent with requests from other sites
+- `10054` no SameSite - the cookie is also sent with requests from other sites
 
 **Information leak:**
 
@@ -181,7 +181,7 @@ them separately.
 </details><br/>
 
 Note this: **none of those findings is in the source code.** There is no flaw
-in `index.html`. They are all about how the server is configured — that is,
+in `index.html`. They are all about how the server is configured - that is,
 in the place static analysis does not look.
 
 ## The first attempt at a fix
@@ -261,7 +261,7 @@ The home page was fixed. `/giris` was not.
 ### Why `/giris` was not fixed
 
 Look at the configuration again. There is a separate `location` block for
-`/giris`, and inside it there are `add_header` lines — the cookie and cache
+`/giris`, and inside it there are `add_header` lines - the cookie and cache
 headers.
 
 nginx's rule is this: **if you use `add_header` in a `location` block, that
@@ -278,7 +278,7 @@ Now think about what this bug looks like:
 - Static analysis says nothing; there is nothing badly written in the file.
 - Whoever opens the home page in a browser and checks the headers sees the
   **right** answer.
-- Only the user who logs in is left unprotected — that is, the request that
+- Only the user who logs in is left unprotected - that is, the request that
   most needs protecting.
 
 The only thing that caught this bug was sending a request to **every**
@@ -312,11 +312,11 @@ FAIL-NEW: 0   FAIL-INPROG: 0   WARN-NEW: 3   WARN-INPROG: 0   INFO: 0   IGNORE: 
 
 The remaining three are not real defects:
 
-- `10049 Non-Storable Content` — it is reporting that content can no longer be
+- `10049 Non-Storable Content` - it is reporting that content can no longer be
   cached. The other face of the same rule; informational.
-- `10112 Session Management Response Identified` — ZAP is saying it saw a
+- `10112 Session Management Response Identified` - ZAP is saying it saw a
   session cookie. Informational.
-- `10055 CSP: Failure to Define Directive` — this one is a genuine gap: our
+- `10055 CSP: Failure to Define Directive` - this one is a genuine gap: our
   CSP defines `default-src`, but some directives such as `form-action` do not
   fall back to it and have to be written separately. That is exactly this
   lab's exercise.
@@ -330,7 +330,7 @@ The remaining three are not real defects:
 A report on its own changes nothing. For the pipeline to stop, the scan has to
 return a non-zero **exit code**.
 
-Put the application back to its first (vulnerable) state — change the line in
+Put the application back to its first (vulnerable) state - change the line in
 the compose file to `nginx.conf` and restart. Then run the scan and look at
 the exit code:
 
@@ -345,12 +345,12 @@ In that raw form it is useless. Every new informational rule breaks the
 pipeline, and a week later the team switches the check off. What we need is a
 threshold: a statement of **what should stop it**.
 
-ZAP does this with a rules file. Open `labs/dast/kurallar.conf` and look —
+ZAP does this with a rules file. Open `labs/dast/kurallar.conf` and look -
 every rule has one of three settings next to it:
 
-- `FAIL` — stops the pipeline
-- `WARN` — goes in the report, does not stop it
-- `IGNORE` — does not appear at all
+- `FAIL` - stops the pipeline
+- `WARN` - goes in the report, does not stop it
+- `IGNORE` - does not appear at all
 
 The ones marked `FAIL` in that file are the cookie flags and the basic
 headers; the ones marked `IGNORE` have **the reason, the owner and the expiry
@@ -387,7 +387,7 @@ and what decides which findings stop it is the rules file.
 ## Lab
 
 Close the `10055 CSP: Failure to Define Directive with No Fallback` finding
-that remains after the full fix — not by writing an exception but by
+that remains after the full fix - not by writing an exception but by
 **actually fixing it**.
 
 ZAP is telling you this: our CSP has `default-src`, but some directives do not
@@ -401,7 +401,7 @@ What you need to do:
   covers the missing directives
 - scan, and watch the `10055` finding disappear
 - then change the **`IGNORE` line written for `10055` in `kurallar.conf` to
-  `WARN`** and run the gate again — does it still pass?
+  `WARN`** and run the gate again - does it still pass?
 
 That last step is the real point of this lab: an exception is meant to be
 temporary. When the problem is fixed the exception should go too, otherwise

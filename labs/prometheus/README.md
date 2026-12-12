@@ -182,7 +182,7 @@ Prometheus calls this result an _instant vector_, because it's just showing the 
 Switch to the _Graph_ tab and you'll see the results over a range of time, plotted into a graph where you can select the time range:
 
 > The _Graph_ tab draws one line per series. With a counter the line
-> only ever climbs — that is what makes `rate()` useful.
+> only ever climbs - that is what makes `rate()` useful.
 
 That metric is a counter, so the graph continually increases. 
 

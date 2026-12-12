@@ -11,7 +11,7 @@ upstream: labs/pipeline
 ---
 # Jenkins ile Docker İmajı Derlemek
 
-Docker motoruna erişimi olan container'lar çalıştırabilirsiniz — böylece
+Docker motoruna erişimi olan container'lar çalıştırabilirsiniz - böylece
 container içindeki uygulama, başka container'lar çalıştırmak veya imaj
 derlemek için Docker komut satırını kullanabilir. Bu, temiz bir CI/CD kurulumu
 sağlıyor: Jenkins'i bir container içinde çalıştırıp, uygulamalarınızı çok
@@ -29,7 +29,7 @@ kimlik doğrulaması yapıp pipeline'dan Docker Hub'a imaj gönderebilir ya da
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Container tabanlı CI'ın bütün amacı, derleme sunucusunda hiçbir şeyin kurulu olmaması — ne JDK, ne .NET SDK, ne Node. Derleme araçları container içinde geliyor. Bu da pipeline'ınızı taşınabilir ve tekrarlanabilir yapıyor; modern CI sistemlerinin çoğunun arkasındaki desen bu.
+Container tabanlı CI'ın bütün amacı, derleme sunucusunda hiçbir şeyin kurulu olmaması - ne JDK, ne .NET SDK, ne Node. Derleme araçları container içinde geliyor. Bu da pipeline'ınızı taşınabilir ve tekrarlanabilir yapıyor; modern CI sistemlerinin çoğunun arkasındaki desen bu.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -178,18 +178,18 @@ göreceksiniz.
 </details>
 
 Bu basit bir örnek, ama amacımız yalnızca ikili dosyaları imajlara paketlemek
-değil — onları kaynak koddan derlemek istiyoruz; bunu da çok aşamalı build ile
+değil - onları kaynak koddan derlemek istiyoruz; bunu da çok aşamalı build ile
 yapabiliriz.
 
 ## Jenkins'te Çok Aşamalı Build
 
-Çok aşamalı build'in özel bir tarafı yok — dizüstünde çalıştırabildiğimiz her
+Çok aşamalı build'in özel bir tarafı yok - dizüstünde çalıştırabildiğimiz her
 Docker build'i Jenkins container'ında da aynı şekilde çalışır:
 
-- [multi-stage/Dockerfile](./multi-stage/Dockerfile) — aynı Java uygulamasını
+- [multi-stage/Dockerfile](./multi-stage/Dockerfile) - aynı Java uygulamasını
   kaynaktan derliyor, dolayısıyla ayrı bir derleme adımına ihtiyacımız kalmıyor
 
-- [multi-stage/Jenkinsfile](./multi-stage/Jenkinsfile) — etiketi üretmek için
+- [multi-stage/Jenkinsfile](./multi-stage/Jenkinsfile) - etiketi üretmek için
   ortam değişkenleri kullanarak imajı derliyor, sonra bir test container'ı
   çalıştırıyor
 
@@ -248,11 +248,11 @@ tek komutla birden fazla imaj derleyebiliriz.
 
 Rastgele sayı uygulamasını kaynaktan derleyeceğiz:
 
-- [compose/Jenkinsfile](./compose/Jenkinsfile) — uygulamayı
+- [compose/Jenkinsfile](./compose/Jenkinsfile) - uygulamayı
   `labs/compose-build/rng` klasöründe derliyor; _Push_ aşaması yorum
   satırına alındığı için yalnızca _Build_ aşaması çalışacak
 
-- [API Dockerfile'ı](../compose-build/rng/docker/api/Dockerfile) — .NET SDK ve
+- [API Dockerfile'ı](../compose-build/rng/docker/api/Dockerfile) - .NET SDK ve
   çalışma ortamı imajlarını kullanan çok aşamalı bir build
 
 Yani bu bir .NET uygulaması. Hile yapmadığımızdan emin olmak için, .NET'in
@@ -284,7 +284,7 @@ _Save_, sonra _Build Now_ tıklayın.
 
 </details>
 
-Çıktıyı kontrol edin — build başarıyla çalışıp imajlar üretmeli.
+Çıktıyı kontrol edin - build başarıyla çalışıp imajlar üretmeli.
 
 📋 Kaç imaj derlendi? İmaj etiketindeki `21.12` kısmı nereden geliyor?
 
@@ -307,7 +307,7 @@ _Build_ aşaması logları iki imajın derlendiğini gösterecek:
 Pipeline'ımızın yayınlama kısmı imajları Docker Hub'a gönderecek. Bunun için
 üç şeye ihtiyacınız var:
 
-- bir [Docker Hub hesabı](https://hub.docker.com) — yoksa oluşturun, ücretsiz
+- bir [Docker Hub hesabı](https://hub.docker.com) - yoksa oluşturun, ücretsiz
   katman yeterli
 - Docker Hub kimlik bilgilerinizin Jenkins'te saklanması
 - Jenkinsfile'da bir değişiklik: imaj etiketlerinin sizin Docker Hub kullanıcı
@@ -315,7 +315,7 @@ Pipeline'ımızın yayınlama kısmı imajları Docker Hub'a gönderecek. Bunun 
 
 Docker Hub hesabınız olduğunda [ayarlarınıza](https://hub.docker.com/settings/security)
 gidip bir erişim belirteci (access token) üretebilirsiniz. Belirteci
-kopyalayın — gerçek parolanızı Jenkins'te saklamamak için giriş yaparken onu
+kopyalayın - gerçek parolanızı Jenkins'te saklamamak için giriş yaparken onu
 kullanacaksınız.
 
 Şimdi Jenkins'te bir kimlik bilgisi oluşturun:
@@ -335,7 +335,7 @@ Sonra [Jenkinsfile](compose/Jenkinsfile)'ı düzenleyin:
   ID'nizle değiştirin
 - _örneğin benim Hub ID'm `sixeyed`, dolayısıyla benim ayarım
   `REPOSITORY="sixeyed"` olacak_
-- _Push_ aşamasını yorumdan çıkarın — baştaki `/*` ve sondaki `*/`
+- _Push_ aşamasını yorumdan çıkarın - baştaki `/*` ve sondaki `*/`
   işaretlerini silin
 
 Değişikliklerinizi gönderin:
@@ -381,9 +381,9 @@ Docker imaj etiketleri tipik olarak sürümleme için kullanılır. Bizim
 imajlarımız, imaj sürümü olarak bir sürüm döngüsü ve bir build numarası
 taşıyor. İmajın daha az belirgin sürümlerini de sunmak istiyoruz, örneğin:
 
-- `courselabs/rng-api:21.12-3` — 21.12 sürümünün 3 numaralı build'i
-- `courselabs/rng-api:21.12` — 21.12 sürümünün en son build'i
-- `ghcr.io/yasinoz/courselabs/rng-api:latest` — en son sürümün en son build'i
+- `courselabs/rng-api:21.12-3` - 21.12 sürümünün 3 numaralı build'i
+- `courselabs/rng-api:21.12` - 21.12 sürümünün en son build'i
+- `ghcr.io/yasinoz/courselabs/rng-api:latest` - en son sürümün en son build'i
 
 `latest` varsayılan etiket olduğu için kullanıcılar en güncel sürümü almak
 için `courselabs/rng-api`, sürümün en son build'ini almak için

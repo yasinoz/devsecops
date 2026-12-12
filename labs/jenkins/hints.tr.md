@@ -1,6 +1,6 @@
 # Lab İpuçları
 
-Yeni job'ınız az önce oluşturduğunuz `manual-gate` job'ına çok benzeyecek —
+Yeni job'ınız az önce oluşturduğunuz `manual-gate` job'ına çok benzeyecek -
 aynı tip job, farklı bir script yolunu gösteriyor. Hepsini yeniden yazmak
 yazık olur; yeni job'ı oluştururken mevcut bir job'ı kopyalamanın bir yolunu
 arayın.
@@ -9,7 +9,7 @@ arayın.
 bölümünde. Git sunucusuna belirli aralıklarla "değişen bir şey var mı?" diye
 soran seçeneği arıyorsunuz.
 
-Build çalıştığında bol miktarda konsol çıktısı üretiyor. Hata orada — en alta
+Build çalıştığında bol miktarda konsol çıktısı üretiyor. Hata orada - en alta
 kaydırmak yerine kırmızıya dönen aşamanın logunu okuyun.
 
 Jenkinsfile'ı düzelttikten sonra commit ve push yapmanız gerekecek.

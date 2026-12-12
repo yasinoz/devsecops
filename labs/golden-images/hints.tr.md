@@ -5,7 +5,7 @@ Maven bağımlılıklarına aşina değilseniz
 yardımcı olacak.
 
 Tüm kütüphaneler ve mevcut sürümleri
-[Maven Central](https://mvnrepository.com) üzerinde listeli — POM dosyasındaki
+[Maven Central](https://mvnrepository.com) üzerinde listeli - POM dosyasındaki
 _artifactId_ ile arayabilirsiniz.
 
 Dockerfile'ı ve POM dosyasını düzenleyip build'i tekrarlamanız gerekecek.

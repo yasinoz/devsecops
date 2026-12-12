@@ -23,7 +23,7 @@ Bu neden ayrı bir şey? Çünkü bir uygulamanın davranışı kaynak kodunda
 yazanla aynı olmayabilir. Yapılandırma dosyası doğru görünür ama sunucu onu
 beklediğiniz gibi uygulamaz; ters vekil sunucu bir başlığı ezer; derleme
 sırasında bir ayar kaybolur. Bu labda tam olarak böyle bir durumla
-karşılaşacaksınız — ve o an, DAST'ın neden var olduğunun cevabı olacak.
+karşılaşacaksınız - ve o an, DAST'ın neden var olduğunun cevabı olacak.
 
 Kullanacağımız araç [OWASP ZAP](https://www.zaproxy.org/). *Baseline* taraması
 uygulamayı gezip (spider) gelen yanıtları pasif olarak inceliyor; saldırı
@@ -49,7 +49,7 @@ bırakana kadar bekleyin.
 
 ## Bu lab ne işe yarıyor
 
-Bu eğitimdeki diğer güvenlik kontrollerinin hepsi duran bir şeyi okuyor — kaynak, paketler, geçmiş. Hiçbiri uygulamayı çalıştırmıyor, dolayısıyla sunucunun gerçekte ne cevap verdiğini görmüyor. Bir yapılandırma dosyada doğru, hatta yanlış olabilir; hangisi olduğunu yalnızca çalışan uygulamaya gönderilen bir istek söylüyor.
+Bu eğitimdeki diğer güvenlik kontrollerinin hepsi duran bir şeyi okuyor - kaynak, paketler, geçmiş. Hiçbiri uygulamayı çalıştırmıyor, dolayısıyla sunucunun gerçekte ne cevap verdiğini görmüyor. Bir yapılandırma dosyada doğru, hatta yanlış olabilir; hangisi olduğunu yalnızca çalışan uygulamaya gönderilen bir istek söylüyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -95,17 +95,17 @@ portları ve container adlarını paylaşıyor; birinden kalan artık diğerini 
 
 ## Kaynaklar
 
-- [OWASP ZAP — Baseline taraması](https://www.zaproxy.org/docs/docker/baseline-scan/)
+- [OWASP ZAP - Baseline taraması](https://www.zaproxy.org/docs/docker/baseline-scan/)
 
-- [OWASP Top 10 — A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+- [OWASP Top 10 - A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
-- [OWASP ASVS — V14 Configuration](https://owasp.org/www-project-application-security-verification-standard/)
+- [OWASP ASVS - V14 Configuration](https://owasp.org/www-project-application-security-verification-standard/)
 
-- [NIST SSDF (SP 800-218) PW.8 — yazılımın test edilmesi](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.8 - yazılımın test edilmesi](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Uygulamayı çalıştırmak
 
-Hedefimiz küçük bir sipariş portalı — nginx üzerinde duran bir sayfa ve bir
+Hedefimiz küçük bir sipariş portalı - nginx üzerinde duran bir sayfa ve bir
 giriş uç noktası:
 
 ```
@@ -114,7 +114,7 @@ docker compose -f labs/dast/docker-compose.yml up -d
 
 Tarayıcınızdan http://localhost:8085 adresini açıp bakın. Sıradan bir sayfa:
 bir form, bir de "Giris yap" bağlantısı. Gözle bakarak bir sorun
-göremezsiniz — zaten mesele de o.
+göremezsiniz - zaten mesele de o.
 
 ## İlk tarama
 
@@ -154,20 +154,20 @@ her bulgunun açıklaması, hangi adreste görüldüğü ve çözüm önerisi or
 <details>
   <summary>Cevap</summary>
 
-**Eksik güvenlik başlıkları** — tarayıcıya "bu sayfayı nasıl ele al" diyen
+**Eksik güvenlik başlıkları** - tarayıcıya "bu sayfayı nasıl ele al" diyen
 yanıt başlıkları yok:
 
-- `10020` Anti-clickjacking — sayfa başkasının iframe'ine konabiliyor
-- `10021` X-Content-Type-Options — tarayıcı içerik türünü tahmin ediyor
-- `10038` CSP — hangi kaynakların yüklenebileceğine dair kural yok
-- `10063` Permissions Policy — kamera, konum gibi yetenekler kısıtlanmamış
-- `90004` Cross-Origin-Embedder-Policy — çapraz kaynak yalıtımı yok
+- `10020` Anti-clickjacking - sayfa başkasının iframe'ine konabiliyor
+- `10021` X-Content-Type-Options - tarayıcı içerik türünü tahmin ediyor
+- `10038` CSP - hangi kaynakların yüklenebileceğine dair kural yok
+- `10063` Permissions Policy - kamera, konum gibi yetenekler kısıtlanmamış
+- `90004` Cross-Origin-Embedder-Policy - çapraz kaynak yalıtımı yok
 
-**Çerez sorunları** — `/giris` oturum çerezini bayraksız veriyor:
+**Çerez sorunları** - `/giris` oturum çerezini bayraksız veriyor:
 
-- `10010` HttpOnly yok — JavaScript çerezi okuyabiliyor, yani bir XSS
+- `10010` HttpOnly yok - JavaScript çerezi okuyabiliyor, yani bir XSS
   doğrudan oturum hırsızlığına dönüşüyor
-- `10054` SameSite yok — çerez başka siteden gelen isteklerle de gidiyor
+- `10054` SameSite yok - çerez başka siteden gelen isteklerle de gidiyor
 
 **Bilgi sızıntısı:**
 
@@ -180,7 +180,7 @@ ayrıca döneceğiz.
 </details><br/>
 
 Şuna dikkat edin: bu bulguların **hiçbiri kaynak kodda değil**. `index.html`
-dosyasında bir açık yok. Hepsi sunucunun nasıl yapılandırıldığıyla ilgili —
+dosyasında bir açık yok. Hepsi sunucunun nasıl yapılandırıldığıyla ilgili -
 yani statik analizin bakmadığı yerde.
 
 ## İlk düzeltme denemesi
@@ -260,7 +260,7 @@ Ana sayfa düzeldi. `/giris` düzelmedi.
 ### Neden `/giris` düzelmedi
 
 Yapılandırmaya tekrar bakın. `/giris` için ayrı bir `location` bloğu var ve
-içinde `add_header` satırları duruyor — çerez ve önbellek başlıkları.
+içinde `add_header` satırları duruyor - çerez ve önbellek başlıkları.
 
 nginx'in kuralı şu: **bir `location` bloğunda `add_header` kullanırsanız, o
 blok üst seviyedeki bütün `add_header` satırlarını kaybeder.** Miras yok. Ya
@@ -276,7 +276,7 @@ görünmesini sağlıyor, mirasla ilgisi yok.
 - Statik analiz bir şey demiyor; dosyada yanlış yazılmış bir şey yok.
 - Ana sayfayı tarayıcıda açıp başlıkları kontrol eden kişi **doğru**
   sonucu görüyor.
-- Yalnızca oturum açan kullanıcı korumasız kalıyor — yani en çok korunması
+- Yalnızca oturum açan kullanıcı korumasız kalıyor - yani en çok korunması
   gereken istek.
 
 Bu hatayı yakalayan tek şey, çalışan uygulamanın **her** uç noktasına istek
@@ -310,11 +310,11 @@ FAIL-NEW: 0   FAIL-INPROG: 0   WARN-NEW: 3   WARN-INPROG: 0   INFO: 0   IGNORE: 
 
 Kalan üçü gerçek birer kusur değil:
 
-- `10049 Non-Storable Content` — artık önbelleğe alınamıyor olmasını
+- `10049 Non-Storable Content` - artık önbelleğe alınamıyor olmasını
   bildiriyor. Kuralın diğer yüzü; bilgi.
-- `10112 Session Management Response Identified` — ZAP bir oturum çerezi
+- `10112 Session Management Response Identified` - ZAP bir oturum çerezi
   gördüğünü söylüyor. Bilgi.
-- `10055 CSP: Failure to Define Directive` — bu gerçek bir eksik: CSP'miz
+- `10055 CSP: Failure to Define Directive` - bu gerçek bir eksik: CSP'miz
   `default-src` tanımlıyor ama `form-action` gibi bazı yönergeler
   `default-src`'ye düşmüyor, ayrı yazılmaları gerekiyor. Bu labın
   alıştırması tam olarak bu.
@@ -328,7 +328,7 @@ Kalan üçü gerçek birer kusur değil:
 Rapor tek başına bir şey değiştirmiyor. Hattın durması için taramanın sıfırdan
 farklı bir **çıkış kodu** döndürmesi gerekiyor.
 
-Uygulamayı ilk (açık) hâline geri alın — compose dosyasındaki satırı
+Uygulamayı ilk (açık) hâline geri alın - compose dosyasındaki satırı
 `nginx.conf` yapıp yeniden başlatın. Sonra taramayı çalıştırıp çıkış koduna
 bakın:
 
@@ -344,11 +344,11 @@ bir hafta sonra kontrolü devre dışı bırakır. İhtiyacımız olan şey bir 
 **neyin durduracağını** söylemek.
 
 ZAP bunu bir kural dosyasıyla yapıyor. `labs/dast/kurallar.conf` dosyasını
-açıp bakın — her kuralın karşısında üç seçenekten biri var:
+açıp bakın - her kuralın karşısında üç seçenekten biri var:
 
-- `FAIL` — hattı durdurur
-- `WARN` — rapora girer, durdurmaz
-- `IGNORE` — hiç görünmez
+- `FAIL` - hattı durdurur
+- `WARN` - rapora girer, durdurmaz
+- `IGNORE` - hiç görünmez
 
 Dosyada `FAIL` verilenler çerez bayrakları ve temel başlıklar; `IGNORE`
 verilenlerin **yanında gerekçesi, sahibi ve son tarihi** yazıyor.
@@ -387,7 +387,7 @@ Tam düzeltmede kalan `10055 CSP: Failure to Define Directive with No Fallback`
 bulgusunu, istisna yazarak değil **gerçekten düzelterek** kapatın.
 
 ZAP şunu söylüyor: CSP'mizde `default-src` var ama bazı yönergeler ona
-düşmüyor — tarayıcı onlar için kural bulamıyor ve politikada delik kalıyor.
+düşmüyor - tarayıcı onlar için kural bulamıyor ve politikada delik kalıyor.
 
 Yapmanız gerekenler:
 
@@ -396,7 +396,7 @@ Yapmanız gerekenler:
   eksik yönergeleri de kapsayacak şekilde genişletin
 - tarayın, `10055` bulgusunun kaybolduğunu görün
 - sonra `kurallar.conf` dosyasından `10055` için yazılmış **`IGNORE`
-  satırını `WARN` yapın** ve kapıyı tekrar çalıştırın — hâlâ geçiyor mu?
+  satırını `WARN` yapın** ve kapıyı tekrar çalıştırın - hâlâ geçiyor mu?
 
 Son adım bu labın asıl noktası: istisna geçici bir şey olmalı. Sorun
 düzeldiğinde istisnanın da kalkması gerekiyor, yoksa bir dahaki sefere aynı

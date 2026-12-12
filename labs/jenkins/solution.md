@@ -19,7 +19,7 @@ box:
 > Five stars means every minute. Jenkins checks the repo, and if anything has
 > changed since the last build it triggers a new one. Polling is wasteful
 > compared to a webhook, but it works without the Git server needing to reach
-> Jenkins — which is why it's still common.
+> Jenkins - which is why it's still common.
 
 Change the _Script Path_ to `labs/jenkins/hello-world/Jenkinsfile`, then save
 and build. It **fails**.
@@ -30,7 +30,7 @@ Open the build and read the console output. The _Test_ stage fails with:
 Error: Could not find or load main class HelloWorkd
 ```
 
-`HelloWorkd`. That's a typo — the class is `HelloWorld`.
+`HelloWorkd`. That's a typo - the class is `HelloWorld`.
 
 Fix the `java HelloWorkd` line in `labs/jenkins/hello-world/Jenkinsfile` so it
 reads `java HelloWorld`. A corrected copy is in
@@ -50,7 +50,7 @@ Back in Jenkins, wait up to a minute for the SCM poll to trigger the build (or
 click _Build Now_ if you're impatient).
 
 This time it passes. On the build page you'll see an **Archived Artifacts**
-section containing `HelloWorld.class` — that comes from the `archiveArtifacts`
+section containing `HelloWorld.class` - that comes from the `archiveArtifacts`
 step in the `post { success { ... } }` block of the Jenkinsfile. Archiving is
 how you keep the output of a build after the workspace is cleaned up.
 

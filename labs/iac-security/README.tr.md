@@ -18,7 +18,7 @@ kuruyor.
 
 Ama tekrarlanabilirlik iki yönlü çalışıyor. Arayüzden yapılan yanlış bir
 ayar bir sunucuyu etkiliyor; **kodda duran yanlış bir ayar, o kod her
-uygulandığında yeniden üretiliyor.** Üç ortam, on hesap, otomatik ölçekleme —
+uygulandığında yeniden üretiliyor.** Üç ortam, on hesap, otomatik ölçekleme -
 hepsi aynı hatayı taşıyor. Hatanın kendisi de aynı kalıyor, çünkü kimse artık
 elle düzeltmiyor.
 
@@ -26,7 +26,7 @@ elle düzeltmiyor.
 okunabiliyor**. Bu labda yazdığımız Terraform kodu hiçbir yere
 uygulanmayacak. AWS hesabı yok, kimlik bilgisi yok, `terraform apply` yok.
 Tarayıcı dosyayı okuyacak ve kurulacak olan kovanın halka açık olacağını
-söyleyecek — kova daha var olmadan.
+söyleyecek - kova daha var olmadan.
 
 Aracımız yine [Trivy](https://trivy.dev/). İmaj taramasında paketlere
 bakmıştı; `config` komutuyla Terraform, CloudFormation, Kubernetes ve
@@ -52,7 +52,7 @@ bırakana kadar bekleyin.
 
 ## Bu lab ne işe yarıyor
 
-Arayüzden yapılan yanlış bir tık bir sunucuyu etkiliyor; altyapı kodundaki yanlış bir satır, o kod her uygulandığında her ortamda yeniden kuruluyor. Buna karşılık altyapı artık bir metin dosyası, yani hiçbir şey kurulmadan okunabiliyor — halka açık olacak kova hiç var olmuyor.
+Arayüzden yapılan yanlış bir tık bir sunucuyu etkiliyor; altyapı kodundaki yanlış bir satır, o kod her uygulandığında her ortamda yeniden kuruluyor. Buna karşılık altyapı artık bir metin dosyası, yani hiçbir şey kurulmadan okunabiliyor - halka açık olacak kova hiç var olmuyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -98,13 +98,13 @@ portları ve container adlarını paylaşıyor; birinden kalan artık diğerini 
 
 ## Kaynaklar
 
-- [Trivy — Yanlış yapılandırma taraması](https://trivy.dev/latest/docs/scanner/misconfiguration/)
+- [Trivy - Yanlış yapılandırma taraması](https://trivy.dev/latest/docs/scanner/misconfiguration/)
 
-- [AWS Vulnerability Database — kontrol listesi](https://avd.aquasec.com/misconfig/)
+- [AWS Vulnerability Database - kontrol listesi](https://avd.aquasec.com/misconfig/)
 
-- [OWASP Top 10 — A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+- [OWASP Top 10 - A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
-- [NIST SSDF (SP 800-218) PW.9 — güvenli varsayılan yapılandırma](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.9 - güvenli varsayılan yapılandırma](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Altyapıyı okumak
 
@@ -115,7 +115,7 @@ Okurken şunu arayın: **kasıtlı olarak eklenmiş bir açık görüyor musunuz
 
 Göremezsiniz, çünkü yok. Bu dosya bir Terraform dosyasının sıradan hâli.
 Kovayı tanımlıyor, grubu açıyor, çalışıyor. Söylenmeyen her şey sağlayıcının
-varsayılanına düşüyor — ve bulutta varsayılanlar güvenli değil, *kolay*.
+varsayılanına düşüyor - ve bulutta varsayılanlar güvenli değil, *kolay*.
 
 ## İlk tarama
 
@@ -150,7 +150,7 @@ AWS-0132 (HIGH):     Bucket does not encrypt data with a customer managed key.
 
 Çıktıda her bulgunun altında dosya adı, satır numarası ve ilgili kod
 parçası duruyor. Bir de `https://avd.aquasec.com/misconfig/aws-0086` gibi bir
-bağlantı — açın, kuralın neden var olduğu orada yazıyor.
+bağlantı - açın, kuralın neden var olduğu orada yazıyor.
 
 ### Burada ne oldu
 
@@ -158,14 +158,14 @@ Bu taramada **hiçbir şey kurulmadı**. Terraform çalışmadı, bir API çağr
 yapılmadı, bir hesaba bağlanılmadı. Trivy HCL dosyasını okudu ve "bu kod
 uygulanırsa ortaya çıkacak kaynak şu kurallara uymuyor" dedi.
 
-Aynı bulguyu çalışan altyapıda bulmanın yolu da var — bulut güvenlik duruşu
+Aynı bulguyu çalışan altyapıda bulmanın yolu da var - bulut güvenlik duruşu
 araçları bunu yapıyor. Ama o noktada kova çoktan kurulmuş, belki veriyi
 almış, belki internete açık kalmış oluyor. Buradaki fark saatler değil,
 **kaynağın hiç var olmamış olması.**
 
 ## Önem derecesi öncelik değildir
 
-📋 Listedeki tek `CRITICAL` bulgu `AWS-0104` — sınırsız çıkış trafiği. İlk
+📋 Listedeki tek `CRITICAL` bulgu `AWS-0104` - sınırsız çıkış trafiği. İlk
 onu mu düzeltirsiniz?
 
 <details>
@@ -174,7 +174,7 @@ onu mu düzeltirsiniz?
 Muhtemelen hayır.
 
 `AWS-0104` **sınırsız çıkış**: sunucu internetteki herhangi bir adrese
-bağlanabiliyor. Gerçek bir risk — veri sızdırmanın en kolay yolu budur. Ama
+bağlanabiliyor. Gerçek bir risk - veri sızdırmanın en kolay yolu budur. Ama
 çoğu mimaride bu bilerek açık bırakılıyor: paket indirme, dış API çağrısı,
 güncelleme. Kapatmak bir vekil sunucu altyapısı gerektiriyor.
 
@@ -196,7 +196,7 @@ bağlı olduğunu bilmiyor.
 
 `labs/iac-security/altyapi-duzeltilmis/main.tf` dosyası aynı altyapıyı
 düzeltilmiş hâliyle tanımlıyor. Açıp okuyun: her bloğun yanında hangi
-bulguyu kapattığı yazıyor — şifreleme için bir KMS anahtarı, sürümleme,
+bulguyu kapattığı yazıyor - şifreleme için bir KMS anahtarı, sürümleme,
 erişim kaydı, halka açıklığın dört ayarı, SSH için daraltılmış aralık,
 açıklamalar.
 
@@ -232,7 +232,7 @@ AWS-0132 (HIGH):     Bucket does not encrypt data with a customer managed key.
 Sekizi **yeni bir kova** hakkında: `arsiv_kayitlari`.
 
 `AWS-0089` "erişim kaydı kapalı" diyordu. Düzeltmek için kayıtların
-yazılacağı bir kova açmamız gerekti. O kova da bir S3 kovası — yani onun da
+yazılacağı bir kova açmamız gerekti. O kova da bir S3 kovası - yani onun da
 şifrelemesi, sürümlemesi, halka açıklık engeli ve erişim kaydı yok.
 
 İlk taramadaki mesajlar "`Public access block does not block...`" diyordu;
@@ -240,7 +240,7 @@ yazılacağı bir kova açmamız gerekti. O kova da bir S3 kovası — yani onun
 blok vardı ama `false`'tu; ikincisinde blok hiç yok.
 
 Dokuzuncusu `AWS-0104`: çıkışı 443'e daralttık ama hedef hâlâ `0.0.0.0/0`.
-Port kısıtlandı, adres kısıtlanmadı — kural "herhangi bir IP" diyor ve haklı.
+Port kısıtlandı, adres kısıtlanmadı - kural "herhangi bir IP" diyor ve haklı.
 
 </details><br/>
 
@@ -248,7 +248,7 @@ Port kısıtlandı, adres kısıtlanmadı — kural "herhangi bir IP" diyor ve h
 
 Altyapı kodunda **düzeltme yeni altyapı doğuruyor.** Bir kuralı sağlamak
 için eklediğiniz kaynak, kendisi de aynı kurallara tabi. Kayıt kovası,
-yedek kovası, KMS anahtarı, vekil sunucu — hepsi yeni yüzey.
+yedek kovası, KMS anahtarı, vekil sunucu - hepsi yeni yüzey.
 
 Bu yüzden IaC taraması bir kerelik bir temizlik değil, **her değişiklikte
 çalışan bir kontrol** olmak zorunda. Elle "düzelttik, tamam" demek burada
@@ -264,7 +264,7 @@ belirliyor.
 docker run --rm -v ./labs/iac-security:/is aquasec/trivy:0.76.0 config /is/altyapi -q --severity HIGH,CRITICAL --exit-code 1
 ```
 
-Çıkış koduna bakın — Windows PowerShell'de `echo $LASTEXITCODE`, macOS veya
+Çıkış koduna bakın - Windows PowerShell'de `echo $LASTEXITCODE`, macOS veya
 Linux'ta `echo $?`. **1** göreceksiniz.
 
 Neden `HIGH,CRITICAL`? Çünkü bu listede dört tane `LOW` var ve üçü
@@ -273,7 +273,7 @@ değmezler. Hepsini kapıya koyarsanız ekip bir hafta içinde kapıyı kapatır
 
 > Kapının eşiği, düzeltilmesi beklenen şeyle hattın durmasına değecek şey
 > arasındaki kesişim. `LOW` bulgular rapora girer, birikir, sırası
-> geldiğinde temizlenir — ama sürümü beklettirmez.
+> geldiğinde temizlenir - ama sürümü beklettirmez.
 
 ## İstisna: tarihli bir karar
 
@@ -352,12 +352,12 @@ Report Summary
 Yapmanız gerekenler:
 
 - kayıt kovasına da ana kovadaki korumaların aynısını verin
-- kayıt kovasının kendi erişim kaydı sorusunu çözün — bir kova kendi
+- kayıt kovasının kendi erişim kaydı sorusunu çözün - bir kova kendi
   kayıtlarını nereye yazar?
 - `AWS-0104` için istisna yazmayı değil, **çıkışı gerçekten daraltmayı**
   deneyin
 - sıfıra ulaştığınızda `istisna.yaml` dosyasındaki kaydı silin ve kapıyı
-  tekrar çalıştırın — hâlâ geçiyor mu?
+  tekrar çalıştırın - hâlâ geçiyor mu?
 
 > Takıldınız mı? [İpuçlarına](hints.tr.md) bakın veya
 > [çözümü](solution.tr.md) inceleyin.
@@ -389,7 +389,7 @@ temiz bir makineyle baştan yapabilirsiniz.
 
 ## Temizlik
 
-Bu lab hiçbir şey çalıştırmadı — ne container kaldı, ne ağ, ne volume.
+Bu lab hiçbir şey çalıştırmadı - ne container kaldı, ne ağ, ne volume.
 Terraform da uygulanmadı, yani bulutta da bir şey oluşmadı.
 
 Değiştirdiğiniz dosyaları geri almak isterseniz:

@@ -70,7 +70,7 @@ Report Summary
 ```
 
 Sıfır bulgu. Sonra `istisna.yaml` içindeki `AWS-0104` kaydını silip kapıyı
-çalıştırın — çıkış kodu `0`, çünkü bulgu artık hiç çıkmıyor. İstisnaya gerek
+çalıştırın - çıkış kodu `0`, çünkü bulgu artık hiç çıkmıyor. İstisnaya gerek
 kalmadı.
 
 ## Kayıt kovasının kendini kaydetmesi
@@ -80,7 +80,7 @@ yazıyor. Tarayıcıyı memnun ediyor ve sonsuz kova zincirini kırıyor, ama
 bilmeniz gereken bir tarafı var:
 
 - kayıtlar hakkında kayıt üretiyor, yani kova kendi kendine büyüyor
-- kovaya erişimi olan biri kendi izini de silebiliyor — denetim kaydının
+- kovaya erişimi olan biri kendi izini de silebiliyor - denetim kaydının
   bütün amacı buydu
 
 Gerçek kurulumlarda bunun yerine **kayıtlar ayrı bir hesaba** gönderiliyor;

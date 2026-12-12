@@ -10,7 +10,7 @@ upstream: index.md
 # DevSecOps Labs
 
 Hands-on labs for DevOps and DevSecOps practices. Everything runs on your own
-machine with Docker — no cloud account, no credit card.
+machine with Docker - no cloud account, no credit card.
 
 > 🇹🇷 [Türkçe sürüm](index.tr.md)
 
@@ -18,7 +18,7 @@ machine with Docker — no cloud account, no credit card.
 
 Work through these **before** the first lab:
 
-1. **[Set up your environment](setup/README.md)** — Docker, Git and a terminal.
+1. **[Set up your environment](setup/README.md)** - Docker, Git and a terminal.
 2. **Get the labs:**
 
    ```
@@ -35,7 +35,7 @@ Work through these **before** the first lab:
    docker login
    ```
 
-4. _Optional but recommended_ — [Visual Studio Code](https://code.visualstudio.com)
+4. _Optional but recommended_ - [Visual Studio Code](https://code.visualstudio.com)
    to browse the repo and edit files.
 
 Some labs in the last section need a **Kubernetes cluster**. The setup guide
@@ -95,13 +95,13 @@ Shifting security left - static analysis, scanning, golden images and policy enf
 
 Every lab follows the same shape:
 
-- **Reference** — links to the real documentation. Use these at work, not the lab.
-- **Walkthrough** — guided steps. Commands are copy-pasteable.
-- 📋 **Tasks** — you work these out yourself. The answer is hidden in a
+- **Reference** - links to the real documentation. Use these at work, not the lab.
+- **Walkthrough** - guided steps. Commands are copy-pasteable.
+- 📋 **Tasks** - you work these out yourself. The answer is hidden in a
   `Not sure?` block right underneath, so try first and then check.
-- **Lab** — a harder exercise with no walkthrough. `hints.md` nudges you,
+- **Lab** - a harder exercise with no walkthrough. `hints.md` nudges you,
   `solution.md` gives the answer.
-- **Cleanup** — always run it, or the next lab will fight for the same ports.
+- **Cleanup** - always run it, or the next lab will fight for the same ports.
 
 ## Status and known gaps
 
@@ -110,7 +110,7 @@ The labs were modernised from a 2021 source; see
 and what still needs a hands-on run. Labs marked `beta` on the website have
 been updated but not yet run end to end.
 
-Found something broken? Open an issue — that is genuinely useful, because a
+Found something broken? Open an issue - that is genuinely useful, because a
 lab that fails in class is worse than no lab.
 
 ## Credits
@@ -120,4 +120,4 @@ Derived from [courselabs/devsecops](https://github.com/courselabs/devsecops) by
 CC BY-SA 4.0. See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 Turkish translation, modernisation and lab tooling by
-[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) — `sudo2go`.
+[Mehmet Yasin Özkasapoğlu](https://github.com/yasinoz) - `sudo2go`.

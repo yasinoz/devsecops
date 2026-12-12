@@ -64,10 +64,10 @@ portları ve container adlarını paylaşıyor; birinden kalan artık diğerini 
 
 ## Kaynaklar
 
-- [Prometheus yayın (exposition) biçimi](https://prometheus.io/docs/instrumenting/exposition_formats/) — en yaygın metrik biçimi
-- [Metrik tipleri](https://prometheus.io/docs/concepts/metric_types/) — Prometheus'taki dört metrik tipi
-- [İstemci kütüphaneleri](https://prometheus.io/docs/instrumenting/clientlibs/) — uygulamalara ölçümleme eklemek
-- [Exporter'lar](https://prometheus.io/docs/instrumenting/exporters/) — üçüncü parti sistemler için ölçümleme
+- [Prometheus yayın (exposition) biçimi](https://prometheus.io/docs/instrumenting/exposition_formats/) - en yaygın metrik biçimi
+- [Metrik tipleri](https://prometheus.io/docs/concepts/metric_types/) - Prometheus'taki dört metrik tipi
+- [İstemci kütüphaneleri](https://prometheus.io/docs/instrumenting/clientlibs/) - uygulamalara ölçümleme eklemek
+- [Exporter'lar](https://prometheus.io/docs/instrumenting/exporters/) - üçüncü parti sistemler için ölçümleme
 
 ## Uygulama metrikleri
 
@@ -185,7 +185,7 @@ process_cpu_seconds_total 0.47
 <details>
   <summary>Biraz yardım lazım mı?</summary>
 
-Sıfırlandı — bu, uygulamanın yeni bir örneği ve yeni bir metrik kümesi var.
+Sıfırlandı - bu, uygulamanın yeni bir örneği ve yeni bir metrik kümesi var.
 
 Prometheus sıfırlanmaları anlıyor; bu metriği sorgularsanız güncel sayaç
 değerlerini uygulamanın önceki örneğinden gelen veriye ekler.
@@ -220,7 +220,7 @@ kendi uygulama platformuna dair ayrıntıları kaydediyorlar.
 <details>
   <summary>Biraz yardım lazım mı?</summary>
 
-Exporter Go ile yazılmış — Go çalışma ortamıyla ilgili bir sürü metrik
+Exporter Go ile yazılmış - Go çalışma ortamıyla ilgili bir sürü metrik
 göreceksiniz (sizdeki Go sürümü farklı olacak):
 
 ```
@@ -268,9 +268,9 @@ parçası.
 
 Birkaç uygulama uç noktasını açmayı deneyin:
 
-- http://localhost:8080/documents — işlenen dökümanların taklit bir listesini
+- http://localhost:8080/documents - işlenen dökümanların taklit bir listesini
   gösteriyor
-- http://localhost:8080/notfound — 404 bulunamadı sayfası döndürüyor
+- http://localhost:8080/notfound - 404 bulunamadı sayfası döndürüyor
 
 📋 Metrikleri yenileyin. Uygulamanın sunduğu HTTP istekleri hakkında ne
 öğrenebiliyorsunuz?

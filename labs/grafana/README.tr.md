@@ -18,13 +18,13 @@ arayüzünü kullanıp, sonra PromQL'i alıp Grafana'da kullanabilirsiniz.
 
 > Bu lab'daki ekran görüntüleri de yazılı adımlar da container'ların
 > çalıştırdığı sürümde, Grafana 13.2.4'te alındı. Menü etiketleri Grafana
-> sürümleri arasında yer değiştirebiliyor — bir şey yine kaymışsa
+> sürümleri arasında yer değiştirebiliyor - bir şey yine kaymışsa
 > [Grafana dökümanları](https://grafana.com/docs/grafana/latest/) bağlayıcıdır.
 
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Kimsenin bakmadığı metrik, kimsenin harekete geçmediği metriktir. Dashboard, bir ekibin sisteme dair tek bir resmi paylaşma yolu — ve birini kurmak, hangi sayıların gerçekten önemli olduğuna karar vermenizi zorunlu kılıyor.
+Kimsenin bakmadığı metrik, kimsenin harekete geçmediği metriktir. Dashboard, bir ekibin sisteme dair tek bir resmi paylaşma yolu - ve birini kurmak, hangi sayıların gerçekten önemli olduğuna karar vermenizi zorunlu kılıyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -88,9 +88,9 @@ bırakana kadar bekleyin.
 ## Kaynaklar
 
 - [Prometheus'u veri kaynağı olarak kullanmak](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
-- [Panel'ler](https://grafana.com/docs/grafana/latest/panels/) — tek tek sorgu
+- [Panel'ler](https://grafana.com/docs/grafana/latest/panels/) - tek tek sorgu
   görselleştirmeleri
-- [Dashboard'lar](https://grafana.com/docs/grafana/latest/panels/add-a-panel/) —
+- [Dashboard'lar](https://grafana.com/docs/grafana/latest/panels/add-a-panel/) -
   birden fazla paneli birleştirmek
 
 ## Grafana'yı çalıştırmak
@@ -99,9 +99,9 @@ Grafana, Go ile yazılmış çok platformlu bir uygulama. Farklı platformlar i�
 [Grafana'yı indirebilirsiniz](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1)
 ama biz Docker container'ında çalıştıracağız:
 
-- [grafana.yml](./grafana.yml) — Prometheus ve Grafana container'larını
+- [grafana.yml](./grafana.yml) - Prometheus ve Grafana container'larını
   tanımlıyor
-- [prometheus.yml](./config/prometheus.yml) — kullanacağımız Prometheus
+- [prometheus.yml](./config/prometheus.yml) - kullanacağımız Prometheus
   yapılandırması; çeşitli uygulamalar için veri toplamayı kuruyor ve `tier`
   etiketini ekliyor
 
@@ -120,7 +120,7 @@ da işletim sistemi ve CPU mimarisini dahil edebilirsiniz.
 
 > Grafana'yı http://localhost:3000 adresinde açın
 
-Varsayılan kimlik bilgileriyle giriş yapın — yeni parola oluşturmanız
+Varsayılan kimlik bilgileriyle giriş yapın - yeni parola oluşturmanız
 istenecek ama bu adımı atlayabilirsiniz:
 
 - kullanıcı: `admin`
@@ -149,7 +149,7 @@ http://localhost:3000/connections/datasources/new adresine gidin).
 
 </details><br/>
 
-Kurulum için gereken bu kadar — artık Prometheus'u sorgulayan panellerle bir
+Kurulum için gereken bu kadar - artık Prometheus'u sorgulayan panellerle bir
 dashboard oluşturabilirsiniz.
 
 ## Uptime paneli oluşturmak
@@ -244,7 +244,7 @@ başlattığımızda devreye girdikçe tablonun güncellendiğini göreceksiniz.
 
 Prometheus'un toplayacak metriği olsun diye uygulamaları başlatın:
 
-- [apps.yml](./apps.yml) — node exporter'ı, döküman API'sini ve üç döküman
+- [apps.yml](./apps.yml) - node exporter'ı, döküman API'sini ve üç döküman
   işleyiciyi tanımlıyor; işleyicilerden biri sürekli çıkıp yeniden başlayacak
   şekilde yapılandırılmış.
 
@@ -254,7 +254,7 @@ Uygulamaları çalıştırın:
 docker compose -f labs/grafana/apps.yml up -d
 ```
 
-> Grafana'ya geri dönün — instance'lar devreye girdikçe tablonun
+> Grafana'ya geri dönün - instance'lar devreye girdikçe tablonun
 > güncellendiğini göreceksiniz.
 
 Yeterince uzun izlerseniz 1 numaralı işleyici instance'ının `ok` ve `OFFLINE`
@@ -303,14 +303,14 @@ _Back_ tıklayın.
 
 </details><br/>
 
-Böyle daha iyi — dashboard artık tüm instance'lar için güncel ve geçmiş
+Böyle daha iyi - dashboard artık tüm instance'lar için güncel ve geçmiş
 durumu gösteriyor. 1 numaralı işleyicide tekrarlayan bir sorun olduğunu
 görebiliyoruz; bu, yalnızca tablodan anlaşılmıyordu.
 
 
 ## Gerçek Bir Dashboard
 
-Grafana ile çalışmak zahmetli olabiliyor — ama dashboard'ınızı bir kez
+Grafana ile çalışmak zahmetli olabiliyor - ama dashboard'ınızı bir kez
 tasarladığınızda onu herhangi bir Grafana sunucusuna yükleyebilirsiniz.
 
 Lab'da özel bir dashboard ile devam edeceğiz, ama gerçek bir dashboard'ın

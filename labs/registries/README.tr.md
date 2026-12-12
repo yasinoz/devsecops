@@ -23,7 +23,7 @@ erişilebilir kılmak için.
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-İmaj, ancak başka makineler ona ulaşabiliyorsa işinize yarıyor. Registry bu dağıtım noktası — ve gerçek bir pipeline'da aynı zamanda sürüm geçmişinin tutulduğu, erişim denetiminin uygulandığı yer. Bu adımı atlayan ekipler sonunda tar dosyası taşımaya başlıyor.
+İmaj, ancak başka makineler ona ulaşabiliyorsa işinize yarıyor. Registry bu dağıtım noktası - ve gerçek bir pipeline'da aynı zamanda sürüm geçmişinin tutulduğu, erişim denetiminin uygulandığı yer. Bu adımı atlayan ekipler sonunda tar dosyası taşımaya başlıyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -89,7 +89,7 @@ bırakana kadar bekleyin.
 - [İmaj çekmek (pull)](https://docs.docker.com/engine/reference/commandline/image_pull/)
 - [İmaj göndermek (push)](https://docs.docker.com/engine/reference/commandline/image_push/)
 - [Registry API belirtimi](https://github.com/opencontainers/distribution-spec/blob/main/spec.md#endpoints)
-- [Docker Registry](https://docs.docker.com/registry/) — kendi registry'nizi
+- [Docker Registry](https://docs.docker.com/registry/) - kendi registry'nizi
   container içinde çalıştırmak için :)
 
 <details>
@@ -115,7 +115,7 @@ docker tag --help
 
 Derlediğiniz imajlar yalnızca sizin makinenizde saklanır.
 
-İmajları paylaşmak için onları bir *registry*'ye göndermeniz gerekiyor — Docker
+İmajları paylaşmak için onları bir *registry*'ye göndermeniz gerekiyor - Docker
 Hub gibi. Docker Hub'da imaj adının kullanıcı adınızı içermesi gerekir; Docker
 Hub sahipliği bununla belirliyor.
 
@@ -168,11 +168,11 @@ echo "https://hub.docker.com/r/${dockerId}/curl/tags"
 İmaj adları (doğru adıyla *referans*) üç parçadan oluşur:
 
 - container registry'nin alan adı
-- repository adı — uygulamayı ve sahibini belirtir
-- etiket (tag) — herhangi bir şey olabilir ama genellikle sürümleme için
+- repository adı - uygulamayı ve sahibini belirtir
+- etiket (tag) - herhangi bir şey olabilir ama genellikle sürümleme için
   kullanılır
 
-Tek bir imajın birden fazla referansı olabilir; bunlar takma ad gibidir —
+Tek bir imajın birden fazla referansı olabilir; bunlar takma ad gibidir -
 imajın kopyası değil, aynı imajın farklı adlarıdır.
 
 Etiketler tipik olarak sürümleme için kullanılır; yani `sixeyed/curl:26.09` ve
@@ -204,12 +204,12 @@ docker push --all-tags ${dockerId}/curl
 
 </details><br/>
 
-> Bol miktarda `Layer already exists` çıktısı göreceksiniz — registry'ler de
+> Bol miktarda `Layer already exists` çıktısı göreceksiniz - registry'ler de
 > Docker motoruyla aynı katman önbellekleme yaklaşımını kullanıyor.
 
 ## Yerel registry çalıştırmak
 
-Gerçek uygulamaların Docker imajları büyük olabilir — yüzlerce megabayt, hatta
+Gerçek uygulamaların Docker imajları büyük olabilir - yüzlerce megabayt, hatta
 gigabaytlar. Büyük imajları indirmek container'ların başlama süresine
 ekleniyor, bu yüzden kurumlar genellikle kendi registry'lerini bulutta veya
 veri merkezinde çalıştırıyor.
@@ -246,14 +246,14 @@ docker tag ghcr.io/yasinoz/library/alpine:3.24 alpine
 ```
 
 > **Ayna neden?** Docker Hub anonim çekmeyi IP adresi başına altı saatte 100
-> istekle sınırlıyor ve bir sınıf tek bir adresi paylaşıyor — ilk birkaç
+> istekle sınırlıyor ve bir sınıf tek bir adresi paylaşıyor - ilk birkaç
 > öğrenci herkesin hakkını tüketirdi. GHCR'daki ders aynasında böyle bir
 > sınır yok.
 >
 > **İkinci komut ne yaptı?** O sizin ilk etiketinizdi. Aynı imaja ikinci ve
 > daha kısa bir ad veriyor. Hiçbir şey kopyalanmadı, disk alanı da
 > harcanmadı: iki ad da tek bir imaj ID'sini gösteriyor. Etiket zaten
-> bundan ibaret — bir yafta.
+> bundan ibaret - bir yafta.
 
 📋 Alpine imajını etiketleyip yerel registry'nize gönderin.
 
@@ -285,7 +285,7 @@ curl --head localhost:5000/v2/
 curl localhost:5000/v2/alpine/tags/list
 ```
 
-> Her imajın bir etiketi vardır — siz vermezseniz Docker varsayılanı kullanır.
+> Her imajın bir etiketi vardır - siz vermezseniz Docker varsayılanı kullanır.
 
 Yerel imajınızı kaldırıp registry'den yeniden çekebilirsiniz:
 
@@ -295,7 +295,7 @@ docker image rm localhost:5000/alpine
 docker pull localhost:5000/alpine
 ```
 
-📋 Alpine imajı için birkaç etiket daha oluşturup gönderin — registry'de
+📋 Alpine imajı için birkaç etiket daha oluşturup gönderin - registry'de
 mevcut olduklarını kontrol edin.
 
 <details>

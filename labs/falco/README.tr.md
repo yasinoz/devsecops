@@ -10,13 +10,13 @@ status: updated
 ---
 # Falco ile Çalışma Zamanı Güvenliği
 
-Tarama, yayına çıkmadan önce sorunları bulur — ama temiz bir imaj bile çalışmaya
+Tarama, yayına çıkmadan önce sorunları bulur - ama temiz bir imaj bile çalışmaya
 başladıktan sonra saldırıya uğrayabilir. Biri bir web uygulamasını sömürür,
 container içinde bir kabuk açar, bir sır dosyasını okur, bir araç kurar. Bunların
 hiçbiri imaj taramasında görünmez, çünkü imaj iyiydi; saldırı olan *davranış*.
 
 [Falco](https://falco.org) bir çalışma zamanı güvenlik aracı. Linux çekirdeğinin
-sistem çağrılarını izler ve bir kurala uyan bir şey olduğunda uyarı üretir —
+sistem çağrılarını izler ve bir kurala uyan bir şey olduğunda uyarı üretir -
 container içinde açılan bir kabuk, `/etc` altına bir yazma, asla dışarı
 bağlantı kurmaması gereken bir süreçten çıkan bağlantı. CNCF'in mezun olmuş bir
 projesi ve hem Kubernetes hem de düz Docker üzerinde çalışma zamanı tehdit
@@ -119,7 +119,7 @@ docker compose -f labs/falco/docker-compose.yml up
 Falco başlangıç günlüğünü yazdırır. Satırlar arasında modern eBPF sürücüsünü
 yüklediğini ve ardından kural dizinini okuduğunu görmelisiniz. Son işe yarar
 satır `Rules match: ...` ya da `Loading rules from file /etc/falco/rules.d/...`
-gibi görünür, ardından `Starting health webserver` gelir ve sonra sessizlik —
+gibi görünür, ardından `Starting health webserver` gelir ve sonra sessizlik -
 sessizlik iyidir, henüz şüpheli bir şey olmadığı anlamına gelir.
 
 📋 Falco'nun temiz başladığını ve tam olarak bir kural yüklediğini doğrulayın.
@@ -153,7 +153,7 @@ docker exec -it falco-target sh
 ```
 
 Falco'nun çalıştığı terminale geri dönün. Kabuk açıldığı anda yeni bir satır
-belirmeli — container adını, imajı ve komut satırını içeren bir `Warning`.
+belirmeli - container adını, imajı ve komut satırını içeren bir `Warning`.
 
 📋 Falco'nun ürettiği uyarıyı bulun ve hangi container ile süreci adlandırdığını okuyun.
 
@@ -173,7 +173,7 @@ size söylemesidir. Kabuktan çıkmak için ikinci terminalde `exit` yazın.
 
 > Asıl fikir bu: imajı değiştirmediniz, bir port açmadınız. Bir süreç çalıştırdınız
 > ve bir kural o sürecin ilginç olduğunu söylediği için Falco bildirdi. Falco'nun
-> yaptığı her şey bu kalıp — syscall alanları üzerinde bir koşul ve bir çıktı satırı.
+> yaptığı her şey bu kalıp - syscall alanları üzerinde bir koşul ve bir çıktı satırı.
 
 ## Bir Falco Kuralını Okumak
 
@@ -194,7 +194,7 @@ size söylemesidir. Kabuktan çıkmak için ikinci terminalde `exit` yazın.
 ## Lab
 
 Bir container'ın çalışma zamanında kurcalandığının klasik bir işareti, **içinde
-bir paket yöneticisinin çalışmasıdır** — günler önce derlenmiş bir container'da
+bir paket yöneticisinin çalışmasıdır** - günler önce derlenmiş bir container'da
 kimsenin `apk add` yapmaması gerekir. Bu tam olarak bir çalışma zamanı kuralının
 yakalaması gereken türden bir davranış.
 

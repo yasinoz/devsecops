@@ -1,7 +1,7 @@
 # Lab İpuçları
 
 Önce bulgunun ne dediğini okuyun. ZAP raporunda `10055` bulgusunun açıklaması
-hangi yönergelerin eksik olduğunu adlarıyla yazıyor — tahmin etmenize gerek
+hangi yönergelerin eksik olduğunu adlarıyla yazıyor - tahmin etmenize gerek
 yok.
 
 Sorunun kaynağı şu: `default-src` bir *geri düşme* (fallback) kuralı, ama
@@ -16,7 +16,7 @@ Değişikliği yaptıktan sonra container'ı `--force-recreate` ile yeniden
 başlatmayı unutmayın; yoksa nginx eski yapılandırmayla çalışmaya devam eder.
 
 İkinci adımda `kurallar.conf` dosyasındaki `10055` satırını `IGNORE` yerine
-`WARN` yapıyorsunuz. Bunu yaptıktan sonra kapının hâlâ geçmesini bekliyoruz —
+`WARN` yapıyorsunuz. Bunu yaptıktan sonra kapının hâlâ geçmesini bekliyoruz -
 çünkü bulgu artık hiç çıkmıyor. Geçmiyorsa CSP düzeltmeniz eksik kalmış
 demektir.
 

@@ -18,7 +18,7 @@ file builds the same infrastructure.
 
 But repeatability cuts both ways. A wrong setting made in a console affects
 one server; **a wrong setting sitting in code is reproduced every time that
-code is applied.** Three environments, ten accounts, autoscaling — all of them
+code is applied.** Three environments, ten accounts, autoscaling - all of them
 carry the same mistake. And the mistake stays, because nobody fixes anything
 by hand any more.
 
@@ -26,7 +26,7 @@ The good news: because infrastructure is now a text file, it can be **read
 before it is built**. The Terraform code in this lab will never be applied
 anywhere. There is no AWS account, no credentials, no `terraform apply`. The
 scanner will read the file and tell you that the bucket about to be created
-would be public — before the bucket exists.
+would be public - before the bucket exists.
 
 Our tool is [Trivy](https://trivy.dev/) again. In image scanning it looked at
 packages; with the `config` command it looks for misconfigurations in
@@ -97,13 +97,13 @@ ports and container names, so leftovers from one lab break the next one.
 
 ## Reference
 
-- [Trivy — Misconfiguration scanning](https://trivy.dev/latest/docs/scanner/misconfiguration/)
+- [Trivy - Misconfiguration scanning](https://trivy.dev/latest/docs/scanner/misconfiguration/)
 
-- [AWS Vulnerability Database — check list](https://avd.aquasec.com/misconfig/)
+- [AWS Vulnerability Database - check list](https://avd.aquasec.com/misconfig/)
 
-- [OWASP Top 10 — A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+- [OWASP Top 10 - A05:2021 Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
 
-- [NIST SSDF (SP 800-218) PW.9 — secure default configuration](https://csrc.nist.gov/pubs/sp/800/218/final)
+- [NIST SSDF (SP 800-218) PW.9 - secure default configuration](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ## Reading the infrastructure
 
@@ -115,7 +115,7 @@ vulnerability?**
 
 You cannot, because there is none. This file is what a Terraform file
 ordinarily looks like. It defines the bucket, opens the group, and works.
-Everything left unsaid falls back to the provider's default — and in the cloud
+Everything left unsaid falls back to the provider's default - and in the cloud
 defaults are not secure, they are *easy*.
 
 ## The first scan
@@ -151,7 +151,7 @@ AWS-0132 (HIGH):     Bucket does not encrypt data with a customer managed key.
 
 Under each finding the output shows the file name, the line number and the
 relevant piece of code. There is also a link like
-`https://avd.aquasec.com/misconfig/aws-0086` — open it, and you will find why
+`https://avd.aquasec.com/misconfig/aws-0086` - open it, and you will find why
 the rule exists.
 
 ### What just happened
@@ -160,14 +160,14 @@ the rule exists.
 made, no account was contacted. Trivy read the HCL file and said "the resource
 this code would create does not meet these rules".
 
-There is also a way to find the same finding in running infrastructure — cloud
+There is also a way to find the same finding in running infrastructure - cloud
 security posture tools do that. But by then the bucket has been created, has
 perhaps taken data, has perhaps been open to the internet. The difference here
 is not hours; it is that **the resource never existed**.
 
 ## Severity is not priority
 
-📋 The only `CRITICAL` in the list is `AWS-0104` — unrestricted egress. Would
+📋 The only `CRITICAL` in the list is `AWS-0104` - unrestricted egress. Would
 you fix that one first?
 
 <details>
@@ -176,7 +176,7 @@ you fix that one first?
 Probably not.
 
 `AWS-0104` is **unrestricted egress**: the server can connect to any address
-on the internet. It is a real risk — it is the easiest route for data
+on the internet. It is a real risk - it is the easiest route for data
 exfiltration. But in most architectures it is left open deliberately: package
 downloads, external API calls, updates. Closing it requires proxy
 infrastructure.
@@ -201,7 +201,7 @@ what that resource is connected to.
 
 The file `labs/iac-security/altyapi-duzeltilmis/main.tf` describes the same
 infrastructure in a fixed form. Open it and read: each block is annotated with
-the finding it closes — a KMS key for encryption, versioning, access logging,
+the finding it closes - a KMS key for encryption, versioning, access logging,
 the four public-access settings, a narrowed range for SSH, descriptions.
 
 Scan that folder:
@@ -236,7 +236,7 @@ AWS-0132 (HIGH):     Bucket does not encrypt data with a customer managed key.
 Eight of them are about a **new bucket**: `arsiv_kayitlari`.
 
 `AWS-0089` said "logging is disabled". To fix it we had to create a bucket for
-the logs to be written to. That bucket is an S3 bucket too — so it has no
+the logs to be written to. That bucket is an S3 bucket too - so it has no
 encryption, no versioning, no public-access block and no access logging of its
 own.
 
@@ -246,7 +246,7 @@ the first case the block existed but was `false`; in the second there is no
 block at all.
 
 The ninth is `AWS-0104`: we narrowed egress to 443, but the destination is
-still `0.0.0.0/0`. The port was restricted, the address was not — the rule
+still `0.0.0.0/0`. The port was restricted, the address was not - the rule
 says "any IP address", and it is right.
 
 </details><br/>
@@ -255,7 +255,7 @@ says "any IP address", and it is right.
 
 In infrastructure code, **a fix gives birth to new infrastructure.** The
 resource you add to satisfy one rule is itself subject to the same rules. A
-log bucket, a backup bucket, a KMS key, a proxy — every one of them is new
+log bucket, a backup bucket, a KMS key, a proxy - every one of them is new
 surface.
 
 This is why IaC scanning cannot be a one-off cleanup; it has to be **a check
@@ -271,7 +271,7 @@ non-zero code when there are findings, and `--severity` decides what counts.
 docker run --rm -v ./labs/iac-security:/is aquasec/trivy:0.76.0 config /is/altyapi -q --severity HIGH,CRITICAL --exit-code 1
 ```
 
-Check the exit code — `echo $LASTEXITCODE` in Windows PowerShell, `echo $?` on
+Check the exit code - `echo $LASTEXITCODE` in Windows PowerShell, `echo $?` on
 macOS or Linux. You will see **1**.
 
 Why `HIGH,CRITICAL`? Because there are four `LOW` findings in this list and
@@ -281,7 +281,7 @@ team will switch the gate off within a week.
 
 > The gate's threshold is the intersection of what is expected to be fixed and
 > what is worth stopping the pipeline for. `LOW` findings go into the report,
-> accumulate, and get cleaned up when their turn comes — but they do not hold
+> accumulate, and get cleaned up when their turn comes - but they do not hold
 > up a release.
 
 ## Exceptions: a decision with a date
@@ -360,12 +360,12 @@ Report Summary
 What you need to do:
 
 - give the log bucket the same protections the main bucket has
-- solve the log bucket's own access-logging question — where does a bucket
+- solve the log bucket's own access-logging question - where does a bucket
   write its own logs?
 - for `AWS-0104`, try **actually narrowing egress** instead of writing an
   exception
 - once you reach zero, delete the entry from `istisna.yaml` and run the gate
-  again — does it still pass?
+  again - does it still pass?
 
 > Stuck? Take a look at the [hints](hints.md) or the
 > [solution](solution.md).
@@ -398,7 +398,7 @@ the lab again from a clean machine.
 
 ## Cleanup
 
-This lab ran nothing — no containers, no networks, no volumes are left behind.
+This lab ran nothing - no containers, no networks, no volumes are left behind.
 Terraform was never applied either, so nothing was created in any cloud.
 
 If you want to undo the files you changed:

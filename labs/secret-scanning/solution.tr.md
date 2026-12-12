@@ -54,7 +54,7 @@ Bu, alıştırmanın asıl öğrettiği yer. Yapılandırma dosyasını `[extend
 bölümü olmadan yazarsanız gitleaks **yalnızca sizin kuralınızı** kullanıyor,
 yerleşik olanların hepsini bırakıyor.
 
-Farkı görmek için depoda bir de GitHub jetonu bulundurun — `ci.yml` dosyasını
+Farkı görmek için depoda bir de GitHub jetonu bulundurun - `ci.yml` dosyasını
 geri koyun:
 
 ```

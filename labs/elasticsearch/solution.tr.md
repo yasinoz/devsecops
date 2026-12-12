@@ -15,7 +15,7 @@ Başarılı isteklerin log mesajı `Fulfilment completed` ifadesini içeriyor.
 Yalnızca `completed` kelimesine göre eşleştirebilirsiniz, çünkü başka hiçbir
 log kaydında kullanılmıyor:
 
-- [match-completed.json](./lab/queries/match-completed.json) — sorguyu
+- [match-completed.json](./lab/queries/match-completed.json) - sorguyu
   gösteriyor
 - sorgu sonuçlarını dökümanların kendisi olmadan görmek için isteğe `size=0`
   ekleyin
@@ -31,7 +31,7 @@ curl -H 'Content-Type: application/json' 'localhost:9200/logs/_search?size=0&pre
 Error seviyesindeki logların çoğu `document service unavailable` ifadesini
 içeren bir mesaja sahip:
 
-- [match-error.json](./lab/queries/match-error.json) — seviyenin error olduğu
+- [match-error.json](./lab/queries/match-error.json) - seviyenin error olduğu
   ve mesajın döküman servisi ifadesini içermemesi gereken bir boolean sorgu
   kullanıyor
 

@@ -1,7 +1,7 @@
 # Lab İpuçları
 
 Bu, sıradan bir Docker build'i. Son uygulama aşaması, tarama aşamasından bir
-metin dosyası kopyalıyor — bu, BuildKit kullanırken taramanın çalışmasını
+metin dosyası kopyalıyor - bu, BuildKit kullanırken taramanın çalışmasını
 garanti etmek için.
 
 Uygulama aşamasının `FROM` imajı .NET çalışma ortamını kullanıyor ama minimal

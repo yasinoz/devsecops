@@ -3,7 +3,7 @@
 Aralık sorgularının URL sorgu dizesinde `start`, `end` ve `step`
 parametrelerini içermesi gerekiyor.
 
-Şu örnek çalışır ama hiç veri döndürmez — çünkü bu tarihler için kayıtlı
+Şu örnek çalışır ama hiç veri döndürmez - çünkü bu tarihler için kayıtlı
 metriğiniz olmayacak:
 
 ```
@@ -37,7 +37,7 @@ end=$(date -d $now +%s)
 start="$(date -d "$now - 1 hours" +%s)"
 ```
 
-Sonra URL'de bu değişkenleri kullanarak API'yi sorgulayın — bu hem PowerShell
+Sonra URL'de bu değişkenleri kullanarak API'yi sorgulayın - bu hem PowerShell
 hem Bash için çalışır:
 
 ```

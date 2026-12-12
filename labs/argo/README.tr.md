@@ -17,14 +17,14 @@ reposunu izleyip değişiklikleri çekiyor.
 
 Bu, kümenizin daha temiz biçimde güvenceye alınabileceği anlamına geliyor;
 çünkü otomasyon sunucusu için küme yöneticisi bir kullanıcıya ihtiyacınız
-kalmıyor. Ayrıca uygulama tanımlarınız — hatta bulut servislerinin altyapı
-kurulumu — kesin olarak Git repolarında saklanabiliyor. Tüm dağıtımınızı
+kalmıyor. Ayrıca uygulama tanımlarınız - hatta bulut servislerinin altyapı
+kurulumu - kesin olarak Git repolarında saklanabiliyor. Tüm dağıtımınızı
 sıfırdan yeniden oluşturabilirsiniz.
 
 <!-- outcomes:auto -->
 ## Bu lab ne işe yarıyor
 
-Derleme sunucusuna küme yöneticisi yetkisi vermek, CI pipeline'ını altyapınızın en yumuşak hedefi yapmanın yolu. GitOps bunu tersine çeviriyor: kümenin içindeki bir aracı Git'ten çekiyor, yani dışarıda hiçbir şeye yazma yetkisi gerekmiyor — ve depo, gerçekte neyin dağıtıldığının kaydı haline geliyor.
+Derleme sunucusuna küme yöneticisi yetkisi vermek, CI pipeline'ını altyapınızın en yumuşak hedefi yapmanın yolu. GitOps bunu tersine çeviriyor: kümenin içindeki bir aracı Git'ten çekiyor, yani dışarıda hiçbir şeye yazma yetkisi gerekmiyor - ve depo, gerçekte neyin dağıtıldığının kaydı haline geliyor.
 
 **Bu labdan sonra şunları yapabileceksiniz:**
 
@@ -98,16 +98,16 @@ tekrar deneyin.
 
 ## Kaynaklar
 
-- [GitOps](https://www.gitops.tech) — yaklaşımı ve benimsenmesini anlatıyor
+- [GitOps](https://www.gitops.tech) - yaklaşımı ve benimsenmesini anlatıyor
 
-- [ArgoCD](https://argo-cd.readthedocs.io/en/stable/) — CNCF'deki GitOps
+- [ArgoCD](https://argo-cd.readthedocs.io/en/stable/) - CNCF'deki GitOps
   projesi
 
 - [ArgoCD komut satırı](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd/)
 
 - [Application CRD belirtimi](https://argo-cd.readthedocs.io/en/stable/operator-manual/application.yaml)
 
-- [Kubernetes ve Argo ile GitOps](https://eltons.show/episodes/ecs-c3/) —
+- [Kubernetes ve Argo ile GitOps](https://eltons.show/episodes/ecs-c3/) -
   YouTube anlatımı
 
 ## ArgoCD kurulumu
@@ -116,7 +116,7 @@ ArgoCD'nin kümede çalışan ve projeleriniz için yapılandırılmış Git rep
 izleyen bir sunucu tarafı bileşeni var. Projeleri kurmak ve yönetmek için
 kullanabileceğiniz bir komut satırı aracı da var.
 
-Komut satırını kurarak başlayın —
+Komut satırını kurarak başlayın -
 [tam kurulum dökümanlarını](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
 kullanın ya da şu hızlı seçeneklerden birini:
 
@@ -138,12 +138,12 @@ Kurulumunuzu kontrol edin:
 argocd version
 ```
 
-> İstemci sürümünü, ardından bir sunucu hatası göreceksiniz — komut satırı
+> İstemci sürümünü, ardından bir sunucu hatası göreceksiniz - komut satırı
 > ArgoCD sunucusuna bağlanamıyor, çünkü onu henüz dağıtmadık.
 
 Argo CD belirtiminin yerel bir kopyası burada:
 
-- [argocd/v3.5.5.yaml](./specs/argocd/v3.5.5.yaml) — bol miktarda kaynak
+- [argocd/v3.5.5.yaml](./specs/argocd/v3.5.5.yaml) - bol miktarda kaynak
   kuruyor; Kubernetes'in işlevselliğini genişleten CustomResourceDefinition'lar
   (CRD'ler) dahil. ArgoCD kümeye bir `Application` kaynağı ekliyor.
 
@@ -175,7 +175,7 @@ kubectl get applications
 </details><br/>
 
 Bu ArgoCD kurulumu bir web arayüzü içeriyor. İlk yönetici parolası bir
-Secret'ta saklanıyor — parolayı düz metin olarak görmek için şunu çalıştırın:
+Secret'ta saklanıyor - parolayı düz metin olarak görmek için şunu çalıştırın:
 
 ```
 kubectl -n argocd get secret argocd-initial-admin-secret -o go-template="{{.data.password | base64decode}}"
@@ -187,7 +187,7 @@ Secret'tan aldığınız parolayla giriş yapın.
 > Kendinden imzalı bir sertifikayla HTTPS'e yönlendirileceksiniz, dolayısıyla
 > tarayıcınızdaki güvenlik uyarısını kabul etmeniz gerekecek.
 
-https://localhost:30881/settings/clusters adresini açın — ArgoCD yerel kümeye
+https://localhost:30881/settings/clusters adresini açın - ArgoCD yerel kümeye
 kayıtlı, dolayısıyla uygulamaları yönetebiliyor, ama henüz hiç uygulama yok.
 
 ## Git sunucusunu yapılandırmak
@@ -196,8 +196,8 @@ ArgoCD uygulamaları, izlenecek bir kaynak kod reposuyla yapılandırılmış
 birimler olarak dağıtıyor. Reponun içeriği standart Kubernetes YAML'ı, Helm
 chart'ı veya Kustomize olabiliyor.
 
-ArgoCD repoyu izliyor ve bir değişiklik olduğunda — yani çalışan uygulama
-kaynak repodaki belirtimlerle senkron olmaktan çıktığında — değişiklikleri
+ArgoCD repoyu izliyor ve bir değişiklik olduğunda - yani çalışan uygulama
+kaynak repodaki belirtimlerle senkron olmaktan çıktığında - değişiklikleri
 çekip uygulamayı güncelliyor.
 
 Dağıtımı basit tutmak için yerel bir Git sunucusu çalıştıracağız:
@@ -226,7 +226,7 @@ git push labs-argo main
 
 > Bu lab'ın eski sürümü `main:master` gönderiyordu, çünkü o günün ArgoCD
 > sürümü varsayılan olarak `master` dalını bekliyordu. ArgoCD artık varsayılan
-> olarak `HEAD`'i — yani Git sunucusunun kendi varsayılan dalını — izliyor;
+> olarak `HEAD`'i - yani Git sunucusunun kendi varsayılan dalını - izliyor;
 > dolayısıyla `main` göndermek yeterli ve ikinci bir dal adına gerek yok.
 
 Şimdi ArgoCD komut satırını ArgoCD sunucusuna bağlayın, **Secret'tan aldığınız
@@ -244,17 +244,17 @@ argocd cluster list
 ## Uygulama dağıtmak
 
 `labs/argo/project/whoami` klasöründeki uygulama için bir application
-oluşturun — o klasör basit bir whoami uygulama belirtimi içeriyor:
+oluşturun - o klasör basit bir whoami uygulama belirtimi içeriyor:
 
 ```
 argocd app create whoami --repo http://gitea.infra.svc.cluster.local:3000/student/labs.git --path labs/argo/project/whoami --dest-server https://kubernetes.default.svc --dest-namespace default --sync-policy auto --self-heal
 ```
 
 > Application oluşturmak tanımı Kubernetes'te saklıyor ve senkronizasyon
-> politikasını _auto_ olarak ayarladık — dolayısıyla hemen dağıtılacak.
+> politikasını _auto_ olarak ayarladık - dolayısıyla hemen dağıtılacak.
 
 Uygulamaları Kubernetes YAML'ı dağıtarak da oluşturabilirsiniz. Aynı
-uygulamanın [Application nesnesi](./specs/apps/whoami.yaml) hâli burada —
+uygulamanın [Application nesnesi](./specs/apps/whoami.yaml) hâli burada -
 `targetRevision: HEAD` kullanıyor, dolayısıyla Git sunucusunun varsayılan
 dalının adı ne olursa olsun onu izliyor.
 
@@ -263,7 +263,7 @@ dalının adı ne olursa olsun onu izliyor.
 <details>
   <summary>Nasıl yapılacağını bilmiyor musunuz?</summary>
 
-Application'lar da birer Kubernetes nesnesi — onları Kubectl ile
+Application'lar da birer Kubernetes nesnesi - onları Kubectl ile
 sorgulayabilirsiniz. Ama temel bilgiyi okunabilir biçimde Argo komut
 satırından alıyorsunuz:
 
@@ -280,7 +280,7 @@ Yeni application'ı arayüzde de görebilirsiniz:
 https://localhost:30881/applications. Durumun _Synced_ olduğunu göreceksiniz
 ve uygulamayı açarsanız tüm Kubernetes kaynaklarını göreceksiniz.
 
-ArgoCD uygulamayı repodaki YAML belirtimlerinden dağıtıyor — bakımı gereken
+ArgoCD uygulamayı repodaki YAML belirtimlerinden dağıtıyor - bakımı gereken
 pipeline veya script yok. Uygulamayı http://localhost:30010/ adresinde test
 edebilirsiniz.
 
@@ -338,7 +338,7 @@ temiz bir kümeyle baştan yapabilirsiniz.
 
 ## Temizlik
 
-ArgoCD'de uygulamaları silmek çalışan uygulamayı kaldırmıyor — cascade
+ArgoCD'de uygulamaları silmek çalışan uygulamayı kaldırmıyor - cascade
 bayrağını kullanmazsanız:
 
 ```

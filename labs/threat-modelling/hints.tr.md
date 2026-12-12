@@ -10,7 +10,7 @@ Sistem tanımındaki şu üç ayrıntı en az üç tehdit üretiyor: parolanın
 erişilebilir olması, ve günlüklerin sunucunun kendi diskinde durması.
 
 Bir harf için satır bulamıyorsanız zorlamayın. "Bu bileşende inkâr tehdidi
-yok" demek geçerli bir cevap — ama nedenini yazın. Boş bırakılan harf ile
+yok" demek geçerli bir cevap - ama nedenini yazın. Boş bırakılan harf ile
 "baktık, yok" arasındaki fark, modeli altı ay sonra okuyan kişi için çok
 büyük.
 

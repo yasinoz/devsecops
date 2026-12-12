@@ -90,9 +90,9 @@ bırakana kadar bekleyin.
 
 Prometheus'u bir Docker container'ında çalıştıracağız:
 
-- [prometheus.yml](./prometheus.yml) — container kurulumu, 9090 portunu
+- [prometheus.yml](./prometheus.yml) - container kurulumu, 9090 portunu
   yayınlıyor
-- [config/prometheus.yml](./config/prometheus.yml) — Prometheus yapılandırma
+- [config/prometheus.yml](./config/prometheus.yml) - Prometheus yapılandırma
   dosyası
 
 Container'ı başlatın:
@@ -103,12 +103,12 @@ docker compose -f labs/prometheus/prometheus.yml up -d
 
 > Prometheus arayüzünü http://localhost:9090 adresinde açın
 
-Varsayılan sayfa metrik sorgulamanıza imkân veriyor — biraz sonra bunu
+Varsayılan sayfa metrik sorgulamanıza imkân veriyor - biraz sonra bunu
 yapacağız. Önce birkaç başka sayfaya bakın:
 
-- http://localhost:9090/config (_Status...Configuration_ menüsünden) —
+- http://localhost:9090/config (_Status...Configuration_ menüsünden) -
   Prometheus'un kullandığı yapılandırmayı gösteriyor
-- http://localhost:9090/targets (_Status...Targets_ menüsünden) — veri
+- http://localhost:9090/targets (_Status...Targets_ menüsünden) - veri
   toplama (scrape) hedeflerinin durumunu gösteriyor
 
 İzlemek istediğimiz hedeflerin hiçbiri çalışmıyor ama Prometheus onları
@@ -167,9 +167,9 @@ uygulama ve çalışma ortamı sürüm numaralarını gösteriyorlar.
 
 Prometheus bir hedeften veri toplarken her metriğe iki etiket ekliyor:
 
-- `job` — yapılandırılmış job'ın adı, genellikle tek bir bileşeni belirtmek
+- `job` - yapılandırılmış job'ın adı, genellikle tek bir bileşeni belirtmek
   için kullanılır, örneğin döküman işleyici
-- `instance` — hedefin belirli örneği, genellikle bir sunucu veya bir
+- `instance` - hedefin belirli örneği, genellikle bir sunucu veya bir
   container; örneğin `fulfilment-processor:9110` işleyici hedefinin DNS adı ve
   portu
 
@@ -208,13 +208,13 @@ sayısını gösteriyor.
 </details><br/>
 
 Prometheus bu sonuca _instant vector_ (anlık vektör) diyor; çünkü yalnızca tek
-bir an için veriyi gösteriyor — toplanan en güncel değeri.
+bir an için veriyi gösteriyor - toplanan en güncel değeri.
 
 _Graph_ sekmesine geçin; sonuçları bir zaman aralığı boyunca, zaman aralığını
 seçebileceğiniz bir grafikte göreceksiniz:
 
 > _Graph_ sekmesi her seri için bir çizgi çizer. Bir counter (sayaç) ile çizgi
-> yalnızca yükselir — `rate()` fonksiyonunu faydalı kılan şey de budur.
+> yalnızca yükselir - `rate()` fonksiyonunu faydalı kılan şey de budur.
 
 Bu metrik bir counter, dolayısıyla grafik sürekli artıyor.
 
@@ -292,7 +292,7 @@ biçimlendirilmemiş):
 }
 ```
 
-Bu bir anlık vektör. Gerçek değer bir metin olarak dönüyor — bu örnekte `71` —
+Bu bir anlık vektör. Gerçek değer bir metin olarak dönüyor - bu örnekte `71` -
 ve değerin kaydedildiği zaman damgasını da içeriyor (Linux epoch olarak;
 `1626510033.385`, 17 Temmuz 2021 Cumartesi 08:20:33.385).
 
@@ -307,7 +307,7 @@ Sorgu yalnızca metrik adını kullanabilir:
 curl 'localhost:9090/api/v1/query?query=up'
 ```
 
-Şuna benzer bir yanıt alacaksınız; sonuçta birden fazla metrik var — her veri
+Şuna benzer bir yanıt alacaksınız; sonuçta birden fazla metrik var - her veri
 toplama hedefi için bir tane:
 
 ```

@@ -7,7 +7,7 @@ Lab klasöründe örnek bir çözüm var: `lab/uptime-dashboard.json`. Onu
 
 Üst menüden _Add_ tıklayıp _Row_ seçin.
 
-Satır adının üzerine gelin, bir dişli simgesi çıkacak — ona tıklayıp satır
+Satır adının üzerine gelin, bir dişli simgesi çıkacak - ona tıklayıp satır
 adını _Infrastructure_ yapın.
 
 Orijinal durum tablonuzun üzerine gelin, panel menüsünü (üç nokta) açıp _Edit_
@@ -19,7 +19,7 @@ PromQL'e bir etiket ekleyin:
 sum without(job, tier) (up{tier="infrastructure"})
 ```
 
-_Back_ tıklayın — aynısını zaman çizelgesi paneli için de yapın
+_Back_ tıklayın - aynısını zaman çizelgesi paneli için de yapın
 (ikisi de aynı sorguyu kullanabilir).
 
 ### Backend satırı
